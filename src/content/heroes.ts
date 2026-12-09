@@ -22,10 +22,10 @@ export const INIQUITY_CLASSES: Record<IniquityClass, ClassInfo> = {
   Rogue: {
     name: "Rogue",
     keyAbility: "DEX",
-    title: "Rogue of the Snack Cupboard",
+    title: "Rogue of the Sweaty Lobby",
     ability: {
-      name: "Sneak Attack (Snack Edition)",
-      text: "Once per turn, steals loot, snacks or the last word with uncanny speed. Arty always notices. Always.",
+      name: "Sneak Attack: The Sweat Never Misses",
+      text: "Once per turn, lands a shot so clean the enemy reports it. Plays every fight like it's the final circle. Arty pretends not to be impressed.",
     },
     flavour: "Moves silently, except when he laughs at his own jokes, which is always.",
   },
@@ -57,10 +57,10 @@ export const ARTY_CLASSES: Record<ArtyClass, ClassInfo> = {
     keyAbility: "DEX",
     title: "Ranger of the Southern Peaks",
     ability: {
-      name: "Hunter's Mark: Fleefer Edition",
-      text: "Marks a target (usually Ian) and always knows exactly where it is and exactly what nonsense it's up to.",
+      name: "Sticky Fingers (Finders Keepers)",
+      text: "Once per turn, steals loot, snacks or the last word with uncanny speed. Iniquity always notices. Always.",
     },
-    flavour: "Never misses a shot. Will remind you that she never misses a shot.",
+    flavour: "Never misses a loot drop. Will remind you that it's finders keepers.",
   },
   Sorcerer: {
     name: "Sorcerer",
@@ -80,7 +80,7 @@ export const ARTY_CLASSES: Record<ArtyClass, ClassInfo> = {
       name: "Song of Rest (Lobby Music)",
       text: "Hums the lobby music so faithfully that all allies regain hit points and lose the will to argue.",
     },
-    flavour: "Has a song for every occasion, most of them about Ian's aim.",
+    flavour: "Has a song for every occasion, most of them about Ian's complaining.",
   },
   Cleric: {
     name: "Cleric",
@@ -117,7 +117,7 @@ export const HEROES = {
     attributes: { STR: 13, DEX: 16, CON: 14, INT: 12, WIS: 9, CHA: 17 } as Attributes,
     attributeNotes: {
       STR: "Can carry the team. Chooses not to.",
-      DEX: "Slides first, thinks later. Zero Build, zero hesitation.",
+      DEX: "The sweat that never misses. Zero Build, zero hesitation.",
       CON: "Survives on snacks and spite.",
       INT: "Brilliant, in bursts.",
       WIS: "'I have a plan.' (He does not.)",
@@ -126,12 +126,14 @@ export const HEROES = {
     strengths: [
       "Unshakeable confidence, regardless of evidence",
       "Always shows up for the daily game",
+      "The sweat that never misses: try-hard energy, deadly aim",
       "Elite-tier banter",
       "World-class complainer (it's basically a sport)",
       "Loyal to the bone (will deny this)",
     ],
     weaknesses: [
       "Says 'Birdie, I have a plan'",
+      "Sweats in casual lobbies. Every lobby is the final circle",
       "Cannot resist pressing the shiny button",
       "Geese",
       "Has not kept a single piece of his own loot since meeting Arty",
@@ -146,7 +148,7 @@ export const HEROES = {
       { icon: "cocoa", name: "Thermos of Hot Cocoa", tip: "Restores 2d6 morale. Shares it. Eventually." },
     ],
     personality:
-      "A cheeky, confident adventurer from the snowy north, with the swagger of a hero and the decision-making skills of a golden retriever. He'll walk into a dragon's lair, crack a joke, and somehow walk out with the dragon's phone number. Underneath the chaos: the most dependable squadmate in any realm.",
+      "A cheeky, confident adventurer from the snowy north, with the swagger of a hero, the aim of a sweat who never misses, and the decision-making skills of a golden retriever. He'll walk into a dragon's lair, crack a joke, and somehow walk out with the dragon's phone number. Underneath the chaos: the most dependable squadmate in any realm.",
     quote: "Birdie, I have a plan.",
     quoteReply: "That's genuinely concerning, bro.",
   },
@@ -161,14 +163,14 @@ export const HEROES = {
     attributes: { STR: 11, DEX: 17, CON: 13, INT: 15, WIS: 16, CHA: 15 } as Attributes,
     attributeNotes: {
       STR: "Carries the team. Mentions it.",
-      DEX: "Headshots. Constantly.",
+      DEX: "Fastest hands in the realm. Your loot is already gone.",
       CON: "Survives Ian's plans. Remarkable.",
       INT: "Sees the trap. Says so. Is ignored.",
       WIS: "The responsible one. Allegedly.",
       CHA: "Lethal one-word replies. 'Fleefer.'",
     } as Record<Ability, string>,
     strengths: [
-      "Aim like a hawk (hence: Birdie)",
+      "Eyes like a hawk: spots every loot drop first (hence: Birdie)",
       "Revives Ian with only mild judgement",
       "Unmatched deadpan",
       "Steals ALL of Ian's loot. All of it. Every time.",
@@ -183,14 +185,14 @@ export const HEROES = {
     ],
     gear: [
       { icon: "bracelet", name: "Friendship Bracelet", tip: "Matching set. She'd never admit she checks it's still on." },
-      { icon: "bow", name: "Longbow of Headshots", tip: "Never misses. Has a tally carved into it labelled 'times I saved Ian'. It's running out of room." },
+      { icon: "bow", name: "Longbow of Loot Retrieval", tip: "Mostly used to point at loot that is about to become hers. Has a tally carved into it labelled 'times I saved Ian'. It's running out of room." },
       { icon: "protea", name: "Protea Charm", tip: "A king protea from the southern realm. Grants +1 to resilience in any season." },
       { icon: "feather-quill", name: "Bird-Feather Quill", tip: "For writing down every terrible plan Ian has ever had. Volume IV in progress." },
       { icon: "controller", name: "Ancient Controller", tip: "The other half of a legendary pair. Fewer sticky buttons." },
       { icon: "rusk", name: "Tin of Rusks", tip: "Dunk in coffee for +3 to patience. Not shared with Fleefers." },
     ],
     personality:
-      "A sharp-eyed adventurer from the sun-drenched south, where Christmas comes in summer and the braai is sacred. Arty is the brains, the aim and the long-suffering voice of reason in a two-person party with no reason at all. She will roast you, revive you and roast you again for needing the revive.",
+      "A sharp-eyed adventurer from the sun-drenched south, where Christmas comes in summer and the braai is sacred. Arty is the brains, the bottomless loot bag and the long-suffering voice of reason in a two-person party with no reason at all. She will roast you, revive you and roast you again for needing the revive.",
     quote: "Good boy. You managed not to get us killed.",
     quoteReply: "Bra, that was ONE time.",
   },

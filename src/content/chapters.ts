@@ -264,7 +264,7 @@ const ch1: Chapter = {
       id: "c1-birdie",
       lines: [
         { speaker: "arty", text: "Birdie?" },
-        { speaker: "iniquity", text: "You've got eyes like a hawk and you won't stop chirping at me when I miss. Birdie." },
+        { speaker: "iniquity", text: "You've got eyes like a hawk for my loot and you won't stop chirping at me while you take it. Birdie." },
         { speaker: "arty", text: "…I'll allow it. Good night, bro." },
       ],
       next: "c1-end",
