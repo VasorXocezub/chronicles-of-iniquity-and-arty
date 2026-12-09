@@ -78,7 +78,7 @@ Legend: ✅ implemented and tested · 🟡 implemented, needs your live credenti
 ## Audio
 - ✅ Sound effects are on by default and stay on until turned off (speaker button or Settings); the setting is remembered. They only play in response to clicks, and the audio unlocks on the first click or key press, so nothing autoplays on page load
 - ✅ Synthesised sound effects: dice, page turns, chest creak and chimes, achievement fanfare, natural 20 and natural 1 stings, goose honks
-- ✅ Ambient beds per scene: winter wind, fireplace crackle, tavern murmur, original music-box melody; off by default, switched on separately in Settings
+- ✅ Ambient beds per scene: winter wind, fireplace crackle, tavern murmur, original music-box melody; on by default, starting on the first click, and switched off separately in Settings
 - 🟡 Sound quality is a matter of taste. The audio code runs without errors, but a headless browser can't listen to it, so please give it a listen
 
 ## Quality

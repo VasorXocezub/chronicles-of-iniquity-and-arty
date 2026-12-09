@@ -13,9 +13,9 @@ export type MotionPref = "system" | "reduced" | "full";
 
 export interface GameSettings {
   sound: boolean; // sound effects (dice, pages, chest…): on by default, only ever on a click
-  ambient: boolean; // ambient atmosphere and music box: off until switched on
-  /** settings migrated to "sound effects on by default" */
-  sfxDefault?: boolean;
+  ambient: boolean; // ambient atmosphere and music box: on by default, starts on the first click
+  /** version of the audio defaults this save has been migrated to */
+  audioV?: number;
   motion: MotionPref;
 }
 

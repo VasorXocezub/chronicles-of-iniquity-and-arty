@@ -1,8 +1,9 @@
 /**
  * A tiny procedural sound engine built on the Web Audio API.
  * Every sound is synthesised in the browser, so there are no audio files to
- * license or download. Sound effects are on by default but only ever play in
- * response to a click; the ambient atmosphere is off until switched on.
+ * license or download. Sound effects and the ambient music are on by default,
+ * but nothing can play until the visitor's first click (effects only ever play
+ * in response to clicks). Both can be turned off in Settings.
  * Browsers keep the audio context locked until the first interaction, so
  * `unlock()` is called on the visitor's first click or key press.
  */
@@ -19,7 +20,7 @@ class SoundEngine {
   private current: Ambience = "none";
   private noiseBuffer: AudioBuffer | null = null;
   enabled = true;
-  ambientEnabled = false;
+  ambientEnabled = true;
   private unlocked = false;
 
   private ensure() {

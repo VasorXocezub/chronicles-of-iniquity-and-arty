@@ -35,7 +35,7 @@ Always available (top-right): Book, Map, Heroes, **Satchel** (inventory), **Ques
 
 **Art:** every illustration is original, hand-built layered SVG in `src/components/art/` (no stock images, no emoji, nothing copied from D&D). Snow and magic particles are a single canvas.
 
-**Audio:** everything is synthesised live with the Web Audio API (winter wind, fire crackle, tavern murmur, an original music-box melody, dice, pages, chest, honks). Sound effects are on by default (they only ever play in response to a click, and the speaker button or Settings turns them off). The ambient atmosphere and music box stay off until switched on in Settings. Nothing autoplays on page load.
+**Audio:** everything is synthesised live with the Web Audio API (winter wind, fire crackle, tavern murmur, an original music-box melody, dice, pages, chest, honks). Sound effects are on by default (they only ever play in response to a click, and the speaker button or Settings turns them off). The ambient atmosphere and music box are also on by default and start on the visitor's first click; both can be switched off in Settings. Nothing plays before that first click.
 
 ---
 
