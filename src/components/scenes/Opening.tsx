@@ -1,0 +1,195 @@
+"use client";
+
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { FastForward } from "lucide-react";
+import { useRouter } from "next/navigation";
+import { useEffect, useState } from "react";
+import { KingdomScene } from "@/components/art/KingdomScene";
+import { Atmosphere } from "@/components/ui/Atmosphere";
+import { Divider } from "@/components/ui/Ornaments";
+import { OrnateButton } from "@/components/ui/OrnateButton";
+import { SoundToggle } from "@/components/game/Hud";
+import { useGame } from "@/components/game/Providers";
+import { useAmbience } from "@/components/game/useAmbience";
+import { hasProgress } from "@/lib/game";
+import { sound } from "@/lib/audio";
+
+const TITLE_TOP = "THE CHRONICLES OF";
+const TITLE_MAIN = "INIQUITY & ARTY";
+
+function BookTransition({ onDone }: { onDone: () => void }) {
+  return (
+    <motion.div className="fixed inset-0 z-50 grid place-items-center bg-midnight-950/70" initial={{ opacity: 0 }} animate={{ opacity: 1 }} style={{ perspective: 1800 }}>
+      <motion.div
+        className="relative h-[min(78vh,640px)] w-[min(92vw,900px)]"
+        initial={{ scale: 0.7, y: 60 }}
+        animate={{ scale: [0.7, 1, 1, 2.4], y: [60, 0, 0, 0], opacity: [1, 1, 1, 0] }}
+        transition={{ duration: 3, times: [0, 0.25, 0.7, 1], ease: "easeInOut" }}
+        onAnimationComplete={onDone}
+      >
+        {/* glowing pages revealed underneath */}
+        <div className="parchment absolute inset-0 grid place-items-center overflow-hidden rounded-sm">
+          <div className="absolute inset-y-0 left-1/2 w-px bg-ink/30 shadow-[0_0_30px_10px_rgba(80,50,20,.25)]" />
+          <motion.div className="text-center" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.3 }}>
+            <p className="font-fell text-2xl italic text-ink-soft">Once upon a time, in two very distant lands…</p>
+          </motion.div>
+          <motion.div className="absolute inset-0 bg-[radial-gradient(circle,rgba(255,240,190,.9),transparent_60%)]" initial={{ opacity: 0 }} animate={{ opacity: [0, 0.9, 0.4] }} transition={{ delay: 0.9, duration: 1.4 }} />
+        </div>
+        {/* left cover */}
+        <motion.div
+          className="absolute inset-y-0 left-0 w-1/2 origin-left rounded-l-md border-4 border-gold-700 bg-[linear-gradient(135deg,#6e2a35,#3d141c)] shadow-2xl [backface-visibility:hidden]"
+          initial={{ rotateY: 0 }}
+          animate={{ rotateY: -170 }}
+          transition={{ delay: 0.75, duration: 1.3, ease: [0.6, 0, 0.3, 1] }}
+        >
+          <div className="absolute inset-4 border-2 border-gold-500/70" />
+        </motion.div>
+        {/* right cover */}
+        <motion.div
+          className="absolute inset-y-0 right-0 w-1/2 origin-right rounded-r-md border-4 border-gold-700 bg-[linear-gradient(225deg,#6e2a35,#3d141c)] shadow-2xl [backface-visibility:hidden]"
+          initial={{ rotateY: 0 }}
+          animate={{ rotateY: 170 }}
+          transition={{ delay: 0.75, duration: 1.3, ease: [0.6, 0, 0.3, 1] }}
+        >
+          <div className="absolute inset-4 border-2 border-gold-500/70" />
+        </motion.div>
+        {/* emblem spanning the seam, fades as covers open */}
+        <motion.div className="pointer-events-none absolute inset-0 grid place-items-center" initial={{ opacity: 1 }} animate={{ opacity: 0 }} transition={{ delay: 0.6, duration: 0.3 }}>
+          <div className="text-center">
+            <div className="gilded-text font-display text-4xl sm:text-6xl">I &amp; A</div>
+            <Divider />
+          </div>
+        </motion.div>
+      </motion.div>
+    </motion.div>
+  );
+}
+
+export function Opening() {
+  const { state, hydrated, findGoose, findEgg, dispatch } = useGame();
+  const router = useRouter();
+  const reduce = useReducedMotion();
+  const [skip, setSkip] = useState(false);
+  const [opening, setOpening] = useState(false);
+  const [target, setTarget] = useState("/heroes");
+  useAmbience("night");
+
+  useEffect(() => {
+    // sessionStorage only exists in the browser, so this must run after mount.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    if (sessionStorage.getItem("chronicles-skip-intro") === "1") setSkip(true);
+  }, []);
+
+  const quick = skip || reduce;
+  const returning = hydrated && hasProgress(state);
+
+  const go = (dest: string) => {
+    setTarget(dest);
+    sound.play("page");
+    if (quick) router.push(dest);
+    else setOpening(true);
+  };
+
+  const letterDelay = (i: number, base: number) => (quick ? 0 : base + i * 0.05);
+
+  return (
+    <div className="relative h-dvh min-h-[560px] overflow-hidden bg-midnight-950">
+      <KingdomScene
+        onGoose={() => findGoose("goose-village", "A goose was hiding behind the cottage. It looks at you as if YOU are the one who's out of place.")}
+        onWindow={() =>
+          findEgg(
+            "castle-window",
+            "Through the glowing window…",
+            "…you see Arty, long past her bedtime, waiting in a lobby. “He said five minutes,” she mutters. It has been forty. She waits anyway.",
+          )
+        }
+      />
+      <Atmosphere snow={160} motes={30} />
+
+      {/* top controls */}
+      <div className="absolute right-3 top-3 z-20 flex items-center gap-2 sm:right-5 sm:top-5">
+        {!quick && (
+          <button
+            onClick={() => {
+              setSkip(true);
+              sessionStorage.setItem("chronicles-skip-intro", "1");
+            }}
+            className="flex items-center gap-1.5 rounded-full border border-gold-500/60 bg-midnight-900/70 px-3 py-2 font-heading text-[11px] uppercase tracking-[0.2em] text-gold-200 backdrop-blur-sm hover:border-gold-200"
+          >
+            <FastForward className="h-3.5 w-3.5" /> Skip animation
+          </button>
+        )}
+        <SoundToggle />
+      </div>
+
+      {/* title block */}
+      <div className="relative z-10 flex h-full flex-col items-center justify-center px-4 pb-[16vh] text-center">
+        <div className="absolute left-1/2 top-[40%] h-[60vh] w-[min(1100px,120vw)] -translate-x-1/2 -translate-y-1/2 rounded-[50%] bg-[radial-gradient(closest-side,rgba(7,13,24,.7),transparent)]" aria-hidden />
+        <h1 className="relative">
+          <span className="block font-heading text-sm tracking-[0.5em] text-gold-200 sm:text-lg" aria-label={TITLE_TOP}>
+            {TITLE_TOP.split("").map((ch, i) => (
+              <motion.span key={i} aria-hidden initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: letterDelay(i, 0.4), duration: 0.5 }} className="inline-block whitespace-pre">
+                {ch}
+              </motion.span>
+            ))}
+          </span>
+          <motion.span
+            className="gilded-text mt-2 block font-display text-[clamp(2.3rem,8vw,6.5rem)] font-black leading-[0.95]"
+            initial={{ opacity: 0, scale: 0.92, filter: "blur(8px)" }}
+            animate={{ opacity: 1, scale: 1, filter: "blur(0px)" }}
+            transition={{ delay: quick ? 0 : 1.3, duration: quick ? 0.2 : 1.6, ease: "easeOut" }}
+          >
+            {TITLE_MAIN}
+          </motion.span>
+        </h1>
+        <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: quick ? 0 : 2.6, duration: 0.8 }} className="relative">
+          <Divider className="mt-4" />
+          <p className="mt-2 font-heading text-xs tracking-[0.45em] text-teal-300 sm:text-base">A VERY UNWISE CHRISTMAS QUEST</p>
+        </motion.div>
+        <motion.p
+          className="relative mt-6 max-w-xl font-fell text-lg italic leading-relaxed text-cream/95 text-glow sm:text-2xl"
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: quick ? 0 : 3.3, duration: 1 }}
+        >
+          “Two adventurers. Two distant worlds. One friendship that probably shouldn&apos;t be left unsupervised.”
+        </motion.p>
+        <motion.div
+          className="relative mt-9 flex flex-col items-center gap-3 sm:flex-row"
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: quick ? 0 : 4.1, duration: 0.8 }}
+        >
+          {returning ? (
+            <>
+              <OrnateButton onClick={() => go(state.questComplete ? "/treasure" : "/quest")} className="text-base">
+                {state.questComplete ? "Return to the Treasure" : "Continue the Adventure"}
+              </OrnateButton>
+              <OrnateButton variant="ghost" onClick={() => go("/heroes")}>
+                Meet the Heroes
+              </OrnateButton>
+            </>
+          ) : (
+            <OrnateButton onClick={() => go("/heroes")} className="px-12 py-4 text-base">
+              ✦ Start Adventure ✦
+            </OrnateButton>
+          )}
+        </motion.div>
+        {returning && (
+          <button
+            className="relative mt-4 font-heading text-[10px] uppercase tracking-[0.25em] text-gold-200/60 hover:text-gold-200"
+            onClick={() => {
+              if (window.confirm("Start a brand-new adventure? Your current progress will be erased.")) {
+                dispatch({ type: "RESET" });
+              }
+            }}
+          >
+            Begin a new adventure
+          </button>
+        )}
+      </div>
+
+      <AnimatePresence>{opening && <BookTransition onDone={() => router.push(target)} />}</AnimatePresence>
+    </div>
+  );
+}

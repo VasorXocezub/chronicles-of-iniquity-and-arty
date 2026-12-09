@@ -1,36 +1,165 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# The Chronicles of Iniquity & Arty
+### *A Very Unwise Christmas Quest*
 
-## Getting Started
+> Two adventurers. Two distant worlds. One friendship that probably shouldn't be left unsupervised.
 
-First, run the development server:
+An interactive, illustrated, D&D-flavoured Christmas adventure made by **Arty** (South Africa) for **Iniquity** (Canada). Six chapters of dialogue choices, dice rolls, loot, achievements, geese, and a secret letter that only unlocks once the quest is complete.
+
+---
+
+## Contents
+1. [What's inside](#whats-inside)
+2. [Quick start](#quick-start)
+3. [Supabase setup (optional cloud saves)](#supabase-setup-optional-cloud-saves)
+4. [Deploying](#deploying)
+5. [Personalising it](#personalising-it)
+6. [Project structure](#project-structure)
+7. [Feature checklist](#feature-checklist)
+
+---
+
+## What's inside
+
+| Screen | Route | What happens |
+| --- | --- | --- |
+| **Opening** | `/` | Full-screen illustrated snowy kingdom, animated title, a book that opens into the story, skip-animation option, hidden goose, a castle window that glows a bit too brightly. |
+| **The Heroes** | `/heroes` | Parchment D&D character sheets with portraits, configurable classes, attributes, strengths, weaknesses, gear with tooltips, special abilities, quotes and a redacted alias. |
+| **World Map** | `/map` | Illustrated map of the Kingdom of Iniquity and the Realm of Arty across the Sea of Ping, with Jinglevale between them. 17 clickable landmarks, animated travel routes, and secrets. |
+| **Book of Chapters** | `/quest` | An open book showing chapter progress, previews and a margin secret. |
+| **Chapters 1–6** | `/quest/[chapter]` | The adventure itself: full-scene illustrations, dialogue, choices that change later dialogue and the ending, d20 skill checks, items that unlock options. |
+| **The Treasure** | `/treasure` | Sealed in chains until the quest is done. Then: an animated chest and Arty's letter. |
+
+Always available (top-right): Book, Map, Heroes, **Satchel** (inventory), **Quest Log**, **Achievements**, **Sound**, **Settings**.
+
+**Stack:** Next.js 16 (App Router, Turbopack, Cache Components) · TypeScript · Tailwind CSS 4 · Framer Motion · Supabase · Lucide icons.
+
+**Art:** every illustration is original, hand-built layered SVG in `src/components/art/` (no stock images, no emoji, nothing copied from D&D). Snow and magic particles are a single canvas.
+
+**Audio:** everything is synthesised live with the Web Audio API (winter wind, fire crackle, tavern murmur, an original music-box melody, dice, pages, chest, honks). Nothing ever plays until the visitor presses the speaker button.
+
+---
+
+## Quick start
+
+Requires Node.js 20+.
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev          # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+The game works immediately in **guest mode**: progress saves to the browser's `localStorage`. No account, no login, no setup.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+npm run build && npm start   # production build
+npm run lint
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+> **Developer shortcut:** when running `npm run dev`, *Settings → Complete all chapters* unlocks the ending so you can preview the letter. It does not exist in production builds.
 
-## Learn More
+---
 
-To learn more about Next.js, take a look at the following resources:
+## Supabase setup (optional cloud saves)
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Cloud saves let progress survive a cleared browser and (optionally) move between devices. If you skip this, nothing breaks.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+1. **Create a project** at [supabase.com](https://supabase.com) (free tier is fine).
+2. **Run the migration.** Either:
+   - *Dashboard:* open **SQL Editor**, paste the contents of `supabase/migrations/20261209120000_init_game_schema.sql`, and run it; or
+   - *CLI:* `npx supabase link --project-ref <your-ref>` then `npx supabase db push`.
+3. **Enable anonymous sign-ins:** *Authentication → Sign In / Providers → Anonymous sign-ins → On*. This is how guests get a private save without creating an account.
+4. *(Optional, for "restore on another device")*: make sure **Email** auth is enabled, and add your site URL under *Authentication → URL Configuration* (both `Site URL` and `Redirect URLs`, e.g. `https://your-site.vercel.app/**`).
+5. **Add environment variables.** Copy `.env.example` to `.env.local` and fill in values from *Project Settings → API*:
 
-## Deploy on Vercel
+   ```env
+   NEXT_PUBLIC_SUPABASE_URL=https://xxxx.supabase.co
+   NEXT_PUBLIC_SUPABASE_ANON_KEY=eyJ...
+   ```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+   Only the **anon / public** key is used. **Never** add the `service_role` key: this app doesn't need it, and anything prefixed `NEXT_PUBLIC_` is sent to the browser.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+### How saving works
+- Every change saves instantly to `localStorage`.
+- If Supabase is configured, the visitor is signed in **anonymously** on first load, and a debounced call to the `sync_game_state` RPC stores the full snapshot in `game_saves` and mirrors it into normalised tables.
+- On load, whichever save (local or cloud) is newer wins.
+- If the network or Supabase is down, the game keeps working locally and syncs later. Settings shows the save status.
+- In *Settings*, a player can link an email to their anonymous save, or request a magic link to restore it on another device.
+
+### Schema
+
+| Table | Purpose |
+| --- | --- |
+| `profiles` | Optional player profile: display name, chosen classes for Iniquity and Arty. |
+| `game_saves` | One row per player: the full game state (`jsonb`) plus current chapter, completion, ending, chaos/heart. |
+| `chapter_progress` | Per-chapter current story node and completion time. |
+| `inventory_items` | Items held, and items used along the way. |
+| `achievements_unlocked` | Unlocked achievements with timestamps. |
+| `story_choices` | Every dialogue choice made, in order. |
+
+All tables have Row Level Security: `auth.uid() = user_id`. The sync function is `security invoker`, so RLS applies to its writes too.
+
+---
+
+## Deploying
+
+The easiest path is **Vercel** (made by the Next.js team, free for personal projects):
+
+1. Push this repository to GitHub (already done if you're reading this there).
+2. Go to [vercel.com/new](https://vercel.com/new), sign in with GitHub, and **Import** this repository. The defaults are correct (framework: Next.js, build: `next build`).
+3. *(Optional)* Under **Environment Variables**, add `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY`.
+4. Click **Deploy**. You'll get a URL like `https://chronicles-of-iniquity-and-arty.vercel.app`.
+5. If you use Supabase email restore, add that URL to Supabase's *URL Configuration*.
+
+Any host that runs Next.js 16 on Node.js works too (Netlify, Railway, Render, a VPS with `npm run build && npm start`).
+
+The site sets `robots: noindex`, so it won't show up in search engines. Share the link only with Ian.
+
+---
+
+## Personalising it
+
+| To change… | Edit |
+| --- | --- |
+| **The secret letter** | `src/content/letter.ts` (one string per paragraph) |
+| Story, dialogue, choices, dice checks | `src/content/chapters.ts` |
+| Character sheets, stats, gear, quotes | `src/content/heroes.ts` |
+| Class options and special abilities | `INIQUITY_CLASSES` / `ARTY_CLASSES` in `src/content/heroes.ts` |
+| Portrait colours (skin, hair, eyes, cloak) | `INIQUITY_LOOK` / `ARTY_LOOK` at the top of `src/components/art/Portraits.tsx` |
+| Items, achievements, quests | `src/content/catalog.ts` |
+| Map landmarks and lore | `src/content/map.ts` |
+
+Iniquity's D&D class is deliberately **not canon**: it defaults to Rogue, and he can choose Bard, Rogue, Warlock or Ranger on the Heroes page. The class he picks gives +2 to its key ability on dice rolls and appears in the story.
+
+---
+
+## Project structure
+
+```
+src/
+  app/
+    page.tsx                 Opening experience
+    (game)/layout.tsx        HUD + save hydration for in-game screens
+    (game)/heroes|map|quest|treasure
+    (game)/quest/[chapter]   Chapter player (statically generated per chapter)
+  components/
+    art/                     All SVG illustrations (scenes, portraits, creatures, map, items, chest)
+    game/                    Providers (state, saving, toasts, secret words), HUD, panels, dice
+    scenes/                  One component per screen
+    ui/                      Parchment, ornaments, buttons, modal, toasts, snow canvas
+  content/                   Story, heroes, items, map lore, letter (plain data)
+  lib/
+    game.ts                  Reducer, effects, achievements logic, local persistence
+    audio.ts                 Web Audio sound engine
+    supabase/                Browser client + sync helpers (anon key only)
+supabase/migrations/         SQL schema, RLS policies, sync function
+```
+
+---
+
+## Feature checklist
+
+See [`CHECKLIST.md`](./CHECKLIST.md) for what's implemented and how each part was tested.
+
+---
+
+Made with an unreasonable amount of love (and a talking sword) by Arty. Merry Christmas, Fleefer. 🎄
