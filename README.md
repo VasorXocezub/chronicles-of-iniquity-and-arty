@@ -127,6 +127,7 @@ The site sets `robots: noindex`, so it won't show up in search engines. Share th
 | Portrait colours (skin, hair, eyes, beard, cloak) | `INIQUITY_LOOK` / `ARTY_LOOK` at the top of `src/components/art/Portraits.tsx` |
 | A hero's expression on a line | add `mood: "smug"` (or `annoyed`, `laugh`, `shocked`, `emote`, `soft`) to the line in `chapters.ts`; `react: { arty: "laugh" }` sets the other hero too. Without it the mood is guessed by `src/lib/mood.ts` |
 | Items, achievements, quests | `src/content/catalog.ts` |
+| Memory plates (photos and captions) | `src/content/memories.ts`, images in `src/assets/memories/` |
 | Which background shows during which part of a chapter | `src/content/scenes.ts` (art in `src/components/art/BeatScenes.tsx`) |
 | Map landmarks and lore | `src/content/map.ts` |
 

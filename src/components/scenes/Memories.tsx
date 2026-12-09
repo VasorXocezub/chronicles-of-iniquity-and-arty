@@ -1,0 +1,160 @@
+"use client";
+
+import { AnimatePresence, motion } from "framer-motion";
+import { ChevronLeft, ChevronRight, Lock, X } from "lucide-react";
+import Image from "next/image";
+import { useCallback, useEffect, useState } from "react";
+import { useGame } from "@/components/game/Providers";
+import { useAmbience } from "@/components/game/useAmbience";
+import { Atmosphere } from "@/components/ui/Atmosphere";
+import { Divider, Parchment } from "@/components/ui/Ornaments";
+import { OrnateLink } from "@/components/ui/OrnateButton";
+import { MEMORIES } from "@/content/memories";
+import { sound } from "@/lib/audio";
+
+function GoldFrame({ children }: { children: React.ReactNode }) {
+  return (
+    <div className="relative rounded-[3px] bg-gradient-to-br from-gold-200 via-gold-500 to-gold-700 p-[10px] shadow-[0_0_0_2px_#2b1d12,0_14px_30px_rgba(40,20,5,.45)]">
+      <div className="rounded-[2px] bg-gradient-to-br from-gold-700 via-gold-300 to-gold-600 p-[3px]">
+        <div className="relative overflow-hidden bg-ink shadow-[inset_0_0_18px_rgba(0,0,0,.7)]">{children}</div>
+      </div>
+      {["left-1 top-1", "right-1 top-1", "bottom-1 left-1", "bottom-1 right-1"].map((pos) => (
+        <span key={pos} className={`absolute ${pos} h-2.5 w-2.5 rotate-45 border border-ink/60 bg-gold-200`} />
+      ))}
+    </div>
+  );
+}
+
+export function Memories() {
+  const { state } = useGame();
+  useAmbience("fire");
+  const [open, setOpen] = useState<number | null>(null);
+  const unlocked = state.treasureOpened;
+
+  const step = useCallback((d: number) => {
+    sound.play("page");
+    setOpen((i) => (i === null ? i : (i + d + MEMORIES.length) % MEMORIES.length));
+  }, []);
+
+  useEffect(() => {
+    if (open === null) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setOpen(null);
+      if (e.key === "ArrowRight") step(1);
+      if (e.key === "ArrowLeft") step(-1);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open, step]);
+
+  if (!unlocked) {
+    return (
+      <div className="relative grid min-h-dvh place-items-center bg-[radial-gradient(ellipse_at_top,#1c2f4f,#070d18_70%)] px-4">
+        <Parchment className="max-w-lg p-10 text-center">
+          <Lock className="mx-auto h-10 w-10 text-burgundy-700" />
+          <h1 className="mt-2 font-display text-3xl text-ink">The Book of Memories is sealed</h1>
+          <p className="mt-2 font-fell text-lg italic text-ink-soft">Its clasp only opens for someone who has read the letter in the chest. No peeking, Fleefer.</p>
+          <OrnateLink href="/quest" className="mt-6">
+            Back to the Book of Chapters
+          </OrnateLink>
+        </Parchment>
+      </div>
+    );
+  }
+
+  const m = open !== null ? MEMORIES[open] : null;
+
+  return (
+    <div className="relative min-h-dvh bg-[radial-gradient(ellipse_at_top,#1c2f4f,#070d18_70%)] pb-16">
+      <Atmosphere snow={50} motes={16} warm />
+      <div className="relative mx-auto max-w-6xl px-3 pt-20 sm:px-6">
+        <header className="text-center">
+          <p className="font-heading text-xs tracking-[0.4em] text-teal-300">AN APPENDIX, ADDED BY HAND</p>
+          <h1 className="gilded-text font-display text-4xl sm:text-6xl">The Book of Memories</h1>
+          <Divider className="mt-2" />
+          <p className="mx-auto mt-3 max-w-2xl font-fell text-lg italic text-cream/90 sm:text-xl">Illustrated plates of true events. Every one of them really happened. Mostly in the lobby.</p>
+        </header>
+
+        <Parchment className="mt-10 px-4 py-10 sm:px-10">
+          <ul className="grid gap-x-10 gap-y-14 md:grid-cols-2">
+            {MEMORIES.map((mem, i) => (
+              <motion.li
+                key={mem.id}
+                initial={{ opacity: 0, y: 16 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "-60px" }}
+                className={`flex flex-col ${i === MEMORIES.length - 1 && MEMORIES.length % 2 ? "md:col-span-2 md:mx-auto md:w-1/2" : ""}`}
+              >
+                <button
+                  type="button"
+                  onClick={() => {
+                    sound.play("page");
+                    setOpen(i);
+                  }}
+                  className={`group block text-left transition ${i % 2 ? "md:rotate-[0.8deg]" : "md:-rotate-[0.8deg]"} hover:rotate-0`}
+                  aria-label={`Open ${mem.plate}: ${mem.title}`}
+                >
+                  <GoldFrame>
+                    <Image src={mem.image} alt={mem.alt} placeholder="blur" sizes="(min-width: 768px) 50vw, 100vw" className="h-auto w-full transition duration-500 group-hover:scale-[1.03]" />
+                  </GoldFrame>
+                </button>
+                <div className="mt-4 text-center">
+                  <div className="font-heading text-[11px] uppercase tracking-[0.3em] text-burgundy-700">{mem.plate}</div>
+                  <h2 className="font-display text-2xl text-ink">{mem.title}</h2>
+                  <p className="mx-auto mt-1 max-w-md font-hand text-xl leading-snug text-ink-soft">{mem.caption}</p>
+                </div>
+              </motion.li>
+            ))}
+          </ul>
+          <p className="mt-12 text-center font-fell text-base italic text-ink-soft">The rest of the pages are blank. We&apos;ll fill them in. Same time tomorrow.</p>
+        </Parchment>
+
+        <div className="mt-10 flex justify-center">
+          <OrnateLink href="/treasure" variant="ghost">
+            Back to the letter
+          </OrnateLink>
+        </div>
+      </div>
+
+      {/* lightbox */}
+      <AnimatePresence>
+        {m && (
+          <motion.div
+            className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-midnight-950/90 p-3 backdrop-blur-sm sm:p-8"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={() => setOpen(null)}
+            role="dialog"
+            aria-modal="true"
+            aria-label={`${m.plate}: ${m.title}`}
+          >
+            <motion.div key={m.id} initial={{ scale: 0.95, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} className="w-full max-w-5xl" onClick={(e) => e.stopPropagation()}>
+              <GoldFrame>
+                <Image src={m.image} alt={m.alt} placeholder="blur" sizes="100vw" className="h-auto max-h-[72vh] w-full object-contain" priority />
+              </GoldFrame>
+              <div className="mt-4 text-center">
+                <div className="font-heading text-[11px] uppercase tracking-[0.3em] text-gold-300">{m.plate}</div>
+                <div className="font-display text-2xl text-cream">{m.title}</div>
+                <p className="mx-auto max-w-2xl font-hand text-xl text-cream/85">{m.caption}</p>
+              </div>
+            </motion.div>
+            <button onClick={() => setOpen(null)} aria-label="Close" className="absolute right-3 top-3 grid h-11 w-11 place-items-center rounded-full border-2 border-gold-500/80 bg-midnight-900/80 text-gold-200">
+              <X className="h-5 w-5" />
+            </button>
+            {MEMORIES.length > 1 && (
+              <>
+                <button onClick={(e) => (e.stopPropagation(), step(-1))} aria-label="Previous plate" className="absolute left-2 top-1/2 grid h-11 w-11 -translate-y-1/2 place-items-center rounded-full border-2 border-gold-500/80 bg-midnight-900/80 text-gold-200">
+                  <ChevronLeft className="h-5 w-5" />
+                </button>
+                <button onClick={(e) => (e.stopPropagation(), step(1))} aria-label="Next plate" className="absolute right-2 top-1/2 grid h-11 w-11 -translate-y-1/2 place-items-center rounded-full border-2 border-gold-500/80 bg-midnight-900/80 text-gold-200">
+                  <ChevronRight className="h-5 w-5" />
+                </button>
+              </>
+            )}
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </div>
+  );
+}

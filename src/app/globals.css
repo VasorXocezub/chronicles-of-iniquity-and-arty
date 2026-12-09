@@ -40,6 +40,7 @@
   --font-serif: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
   --font-fell: var(--font-fell), "IM Fell English", Georgia, serif;
   --font-script: var(--font-script), "Pinyon Script", cursive;
+  --font-hand: var(--font-caveat), "Caveat", cursive;
 }
 
 :root {

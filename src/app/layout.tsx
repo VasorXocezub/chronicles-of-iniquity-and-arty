@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Cinzel, Cinzel_Decorative, Cormorant_Garamond, IM_Fell_English, Pinyon_Script } from "next/font/google";
+import { Caveat, Cinzel, Cinzel_Decorative, Cormorant_Garamond, IM_Fell_English, Pinyon_Script } from "next/font/google";
 import "./globals.css";
 import { Providers } from "@/components/game/Providers";
 
@@ -37,6 +37,13 @@ const script = Pinyon_Script({
   display: "swap",
 });
 
+const hand = Caveat({
+  variable: "--font-caveat",
+  subsets: ["latin"],
+  weight: ["400", "600"],
+  display: "swap",
+});
+
 export const metadata: Metadata = {
   title: "The Chronicles of Iniquity & Arty — A Very Unwise Christmas Quest",
   description:
@@ -54,7 +61,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${cinzelDeco.variable} ${cinzel.variable} ${cormorant.variable} ${fell.variable} ${script.variable} h-full`}
+      className={`${cinzelDeco.variable} ${cinzel.variable} ${cormorant.variable} ${fell.variable} ${script.variable} ${hand.variable} h-full`}
     >
       <body className="min-h-full bg-midnight-950 text-cream antialiased">
         <Providers>{children}</Providers>

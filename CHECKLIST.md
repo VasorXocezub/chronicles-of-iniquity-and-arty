@@ -67,6 +67,7 @@ Legend: ✅ implemented and tested · 🟡 implemented, needs your live credenti
 - ✅ `/treasure` shows a chained, locked chest until all six chapters are complete. The letter text isn't shown anywhere before then
 - ✅ After completion: animated chest opening with light beams, then an unrolling illustrated scroll letter with both portraits, holly, wax seal, string lights, snow and warm glow
 - ✅ Letter content covers everything requested and is signed *Your favourite Birdie, Arty ♡*. Edit it in `src/content/letter.ts`
+- ✅ **Book of Memories** (`/memories`): unlocks once the chest is opened (sealed page before that), linked from under the letter. Real moments shown as gold-framed plates in an old book with handwritten captions; click a plate for a lightbox (arrow keys, Escape, prev/next buttons). Images converted (including the HEIC) and compressed to WebP, about 160–210 KB each, served through next/image with blur placeholders. Tested on desktop and mobile with no console errors. Add plates in `src/content/memories.ts`
 
 ## Saving & backend
 - ✅ Guest mode: no login required; progress auto-saves to `localStorage` and survives reloads

@@ -209,6 +209,9 @@ export function Treasure() {
                   </OrnateButton>
                   <OrnateLink href="/quest">Back to the Book</OrnateLink>
                 </div>
+                <OrnateLink href="/memories" className="mt-2">
+                  ✦ Turn to the Book of Memories ✦
+                </OrnateLink>
               </motion.div>
             </motion.div>
           )}
