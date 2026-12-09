@@ -201,6 +201,14 @@ export function WorldMapArt({
         <path d="M0 -46 l12 4 l-12 4" fill="#8c3a46" />
       </g>
 
+      {/* the Zero Build Lands: a little island inside a shrinking storm */}
+      <g transform="translate(1000 905)">
+        <circle r="62" fill="none" stroke="#7a5ac0" strokeWidth="3" strokeDasharray="10 6" opacity="0.6" className="route-dash" />
+        <path d="M-40 6 C-36 -16 -6 -22 12 -16 C34 -10 44 2 36 14 C20 24 -30 24 -40 6Z" fill="#ecd9a8" stroke="#4a3624" strokeWidth="2" />
+        <path d="M-8 -10 l-6 10 h12z" fill="#6b7a88" stroke="#4a3624" strokeWidth="1" />
+        <Tree x={14} y={6} s={0.8} kind="round" />
+      </g>
+
       {/* ===== travel routes ===== */}
       <path d="M260 340 C380 360 480 380 560 420 C620 450 680 460 760 470" fill="none" stroke="#8c3a46" strokeWidth="4" strokeDasharray="14 10" className="route-dash" />
       <path d="M1330 690 C1250 640 1160 640 1060 600 C980 570 900 520 840 480" fill="none" stroke="#2f5f5c" strokeWidth="4" strokeDasharray="14 10" className="route-dash" />

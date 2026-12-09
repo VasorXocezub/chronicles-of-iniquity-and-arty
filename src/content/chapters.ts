@@ -26,7 +26,7 @@ const ch1: Chapter = {
       lines: [
         {
           speaker: "narrator",
-          text: "Long ago (or, depending on your time zone, tomorrow) there was a sprawling multiplayer realm. Every day, a hundred hopeful adventurers leapt from a flying omnibus onto an island that shrank whenever a magical storm got bored.",
+          text: "Long ago (or, depending on your time zone, tomorrow) there was a sprawling multiplayer realm. Every day, a hundred hopeful adventurers leapt from a flying omnibus onto an island that shrank whenever a magical storm got bored. In this particular corner of the realm, building was forbidden by ancient law. No walls. No ramps. Just running, sliding, mantling and pure nerve. They called it the Zero Build Lands.",
         },
         {
           speaker: "narrator",
@@ -109,15 +109,15 @@ const ch1: Chapter = {
     {
       id: "c1-ambush",
       lines: [
-        { speaker: "narrator", text: "Suddenly: footsteps. Three enemy adventurers in matching outfits, the Sweaty Trio, come sprinting over the hill, already building towers." },
-        { speaker: "arty", text: "Three of them. Build. Now." },
-        { speaker: "iniquity", text: "I'm building, I'm building!" },
+        { speaker: "narrator", text: "Suddenly: footsteps. Three enemy adventurers in matching outfits, the Sweaty Trio, come sprinting over the hill. There is nothing to hide behind except one very large rock." },
+        { speaker: "arty", text: "Three of them. Rock. Now." },
+        { speaker: "iniquity", text: "I'm sliding, I'm sliding!" },
       ],
       roll: {
         hero: "iniquity",
         ability: "DEX",
         dc: 12,
-        label: "Build a wall faster than physically reasonable",
+        label: "Sprint, slide and mantle into cover before the Trio spots you",
         success: "c1-ambush-win",
         failure: "c1-ambush-down",
         nat20: "c1-ambush-nat20",
@@ -127,7 +127,7 @@ const ch1: Chapter = {
     {
       id: "c1-ambush-nat20",
       lines: [
-        { speaker: "narrator", text: "NATURAL 20. In under a second, Iniquity constructs a four-storey fortress with a balcony, a turret and what appears to be a small gift shop." },
+        { speaker: "narrator", text: "NATURAL 20. Iniquity sprints, slides down the hill, mantles over the rock and lands a shot mid-air on the way down. One of the Trio is gone before he even touches the ground." },
         { speaker: "arty", text: "…Okay. That was actually sick." },
         { speaker: "iniquity", text: "Can you say that again? Slower? I want to record it." },
         { speaker: "arty", text: "No." },
@@ -138,7 +138,7 @@ const ch1: Chapter = {
     {
       id: "c1-ambush-win",
       lines: [
-        { speaker: "narrator", text: "Walls go up. Arrows fly. Arty picks off two of the Trio from Iniquity's wall like it was built for her. (It wasn't. She's taking credit anyway.)" },
+        { speaker: "narrator", text: "Iniquity slides into cover behind the rock just in time. Arrows fly. Arty picks off two of the Trio from the other side of it like she planned the whole thing. (She didn't. She's taking credit anyway.)" },
         { speaker: "arty", text: "Not bad, bro." },
         { speaker: "iniquity", text: "Not bad? I was incredible." },
         { speaker: "arty", text: "You were adequate. Incredible is a different word." },
@@ -148,7 +148,7 @@ const ch1: Chapter = {
     {
       id: "c1-ambush-down",
       lines: [
-        { speaker: "narrator", text: "Iniquity's wall has a door in it. He did not mean to build a door. The Sweaty Trio walk straight through it." },
+        { speaker: "narrator", text: "Iniquity slides, confidently, in exactly the wrong direction: away from the rock and into the middle of an open field. The Sweaty Trio cannot believe their luck." },
         { speaker: "narrator", text: "Iniquity is knocked down. Crawling. Dramatic. Doomed." },
         { speaker: "arty", text: "Get up, Fleefer." },
         { speaker: "narrator", text: "And she revives him under fire, which, if you think about it, is the whole friendship in one sentence." },
@@ -159,9 +159,9 @@ const ch1: Chapter = {
     {
       id: "c1-ambush-nat1",
       lines: [
-        { speaker: "narrator", text: "NATURAL 1. Iniquity attempts to build a wall and instead builds a perfect staircase leading directly to the enemy." },
-        { speaker: "iniquity", text: "That's… a ramp. That's a ramp for them." },
-        { speaker: "arty", text: "You built them a ramp, bro. You built them a *ramp*." },
+        { speaker: "narrator", text: "NATURAL 1. Out of pure panic, Iniquity tries to place a wall. In the Zero Build Lands. Nothing happens. He presses it again. Still nothing." },
+        { speaker: "iniquity", text: "Why isn't it… where are my walls?" },
+        { speaker: "arty", text: "Bro. We don't BUILD. We have never built. It's *Zero Build*." },
         { speaker: "narrator", text: "Arty wins the fight alone, then stands over him in silence for a very long time." },
       ],
       effects: [{ type: "chaos", amount: 1 }],

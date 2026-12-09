@@ -22,7 +22,7 @@ Legend: ✅ implemented and tested · 🟡 implemented, needs your live credenti
 ## World Map
 - ✅ Illustrated map: the Kingdom of Iniquity (Canada-inspired), the Realm of Arty (South Africa-inspired), Jinglevale in between, the Sea of Ping
 - ✅ Mountains, forests, castles, taverns, dragon territory, sea serpent, maelstrom, compass rose
-- ✅ 17 clickable markers with lore (two with extra hidden secrets); visit tracking unlocks *Cartographer of Nonsense*
+- ✅ 18 clickable markers with lore (two with extra hidden secrets); visit tracking unlocks *Cartographer of Nonsense*
 - ✅ Animated travel routes from both realms to Jinglevale
 - ✅ Secrets: message in a bottle, buried X-marks-the-spot chest (gives an item), sleeping dragon doodle with rotating lines, hidden goose
 - ✅ Scrolls sideways on small screens; lore card docks to the bottom on mobile
@@ -32,6 +32,7 @@ Legend: ✅ implemented and tested · 🟡 implemented, needs your live credenti
 - ✅ Each chapter has its own full-scene illustration, title card, and speaker portraits for every character
 - ✅ Chapters unlock in order; locked chapters show a sealed page
 - ✅ Completed chapters can be replayed
+- ✅ Origin story set in the Zero Build Lands: no building, just sprinting, sliding and mantling (with a natural-1 joke about trying to place a wall anyway)
 - ✅ Nicknames used naturally (Birdie, Bra, Bro / Ian, Bro, Fleefer, Good Boy); platonic friendship throughout
 
 ## Real interactivity

@@ -117,7 +117,7 @@ export const HEROES = {
     attributes: { STR: 13, DEX: 16, CON: 14, INT: 12, WIS: 9, CHA: 17 } as Attributes,
     attributeNotes: {
       STR: "Can carry the team. Chooses not to.",
-      DEX: "Builds faster than he thinks.",
+      DEX: "Slides first, thinks later. Zero Build, zero hesitation.",
       CON: "Survives on snacks and spite.",
       INT: "Brilliant, in bursts.",
       WIS: "'I have a plan.' (He does not.)",

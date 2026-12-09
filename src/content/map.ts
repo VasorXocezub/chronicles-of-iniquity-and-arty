@@ -158,6 +158,16 @@ export const MARKERS: MapMarker[] = [
     lore: "An enormous magical ocean between the two realms. Messages crossing it arrive slightly late and sometimes sound like a robot. Still, they always arrive.",
   },
   {
+    id: "zero-build-lands",
+    x: 1000,
+    y: 880,
+    title: "The Zero Build Lands",
+    realm: "sea",
+    kind: "landmark",
+    lore: "A shrinking island in the middle of the sea where it all began. Building is forbidden by ancient law, so adventurers survive on sprinting, sliding, mantling and pure nerve. Two of them met here and never really left.",
+    secret: "Carved into a rock: ‘I. + B. — squad up?’ Underneath, in different handwriting: ‘obviously’.",
+  },
+  {
     id: "maelstrom",
     x: 560,
     y: 760,

@@ -54,6 +54,7 @@ const TAVERN_MENU: ReactNode = (
         ["Birdie's Usual", "free", "Rusks and coffee. Do not touch the rusks."],
         ["Roast Goose", "NOT FOOD", "Sir Honksworth has asked us to stop writing this."],
         ["Glass of Water", "1 gold", "In this economy?"],
+        ["Building Materials", "NOT SOLD", "This is a Zero Build establishment. Please slide responsibly."],
         ["The Questionable Decision", "your dignity", "House special. Comes with a free sword."],
       ].map(([n, p, d]) => (
         <li key={n} className="border-b border-dotted border-gold-700/50 pb-1">

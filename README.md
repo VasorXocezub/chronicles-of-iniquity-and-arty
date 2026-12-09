@@ -24,7 +24,7 @@ An interactive, illustrated, D&D-flavoured Christmas adventure made by **Arty** 
 | --- | --- | --- |
 | **Opening** | `/` | Full-screen illustrated snowy kingdom, animated title, a book that opens into the story, skip-animation option, hidden goose, a castle window that glows a bit too brightly. |
 | **The Heroes** | `/heroes` | Parchment D&D character sheets with portraits, configurable classes, attributes, strengths, weaknesses, gear with tooltips, special abilities, quotes and a redacted alias. |
-| **World Map** | `/map` | Illustrated map of the Kingdom of Iniquity and the Realm of Arty across the Sea of Ping, with Jinglevale between them. 17 clickable landmarks, animated travel routes, and secrets. |
+| **World Map** | `/map` | Illustrated map of the Kingdom of Iniquity and the Realm of Arty across the Sea of Ping, with Jinglevale between them. 18 clickable landmarks, animated travel routes, and secrets. |
 | **Book of Chapters** | `/quest` | An open book showing chapter progress, previews and a margin secret. |
 | **Chapters 1–6** | `/quest/[chapter]` | The adventure itself: full-scene illustrations, dialogue, choices that change later dialogue and the ending, d20 skill checks, items that unlock options. |
 | **The Treasure** | `/treasure` | Sealed in chains until the quest is done. Then: an animated chest and Arty's letter. |
