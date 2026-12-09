@@ -175,6 +175,11 @@ export function Providers({ children }: { children: ReactNode }) {
         sound.play("chime");
         toast({ kind: "info", title: "A bird chirps somewhere.", body: "Iniquity: “Birdie, I have a plan.” Arty, from very far away: “No.”" });
         buf = "";
+      } else if (buf.endsWith("emote")) {
+        sound.play("chime");
+        window.dispatchEvent(new Event("chronicles:emote"));
+        toast({ kind: "egg", title: "Emote detected.", body: "Arty is already dancing. Ian complains for four seconds, then joins in. He always does." });
+        buf = "";
       } else if (buf.endsWith("honk")) {
         sound.play("honk");
         toast({ kind: "goose", title: "HONK.", body: "Somewhere in the realm, a goose answers. It sounds smug." });

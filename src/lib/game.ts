@@ -135,6 +135,11 @@ export function applyEffects(s: GameState, effects: Effect[] | undefined): GameS
       case "flag":
         n = { ...n, flags: { ...n.flags, [e.key]: e.value ?? true } };
         break;
+      case "count": {
+        const cur = typeof n.flags[e.key] === "number" ? (n.flags[e.key] as number) : 0;
+        n = { ...n, flags: { ...n.flags, [e.key]: cur + (e.amount ?? 1) } };
+        break;
+      }
       case "chaos":
         n = { ...n, stats: { ...n.stats, chaos: n.stats.chaos + e.amount } };
         break;
@@ -158,6 +163,7 @@ function checkDerived(s: GameState): GameState {
   if (n.stats.chaos >= 6) n = unlock(n, "master-questionable");
   if (n.stats.chaos >= 4 && n.completedChapters.includes("forest")) n = unlock(n, "birdies-patience");
   if (n.inventory.length >= 8) n = unlock(n, "hoarder");
+  if (typeof n.flags.complaints === "number" && n.flags.complaints >= 4) n = unlock(n, "certified-complainer");
   if (n.stats.nat20s > 0) n = unlock(n, "nat20");
   if (n.stats.nat1s > 0) n = unlock(n, "nat1");
   if (MARKERS.every((m) => n.markersVisited.includes(m.id))) n = unlock(n, "cartographer");

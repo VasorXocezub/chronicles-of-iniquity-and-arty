@@ -127,12 +127,14 @@ export const HEROES = {
       "Unshakeable confidence, regardless of evidence",
       "Always shows up for the daily game",
       "Elite-tier banter",
+      "World-class complainer (it's basically a sport)",
       "Loyal to the bone (will deny this)",
     ],
     weaknesses: [
       "Says 'Birdie, I have a plan'",
       "Cannot resist pressing the shiny button",
       "Geese",
+      "Has not kept a single piece of his own loot since meeting Arty",
       "Being told he's right (it's never happened, so untested)",
     ],
     gear: [
@@ -169,6 +171,8 @@ export const HEROES = {
       "Aim like a hawk (hence: Birdie)",
       "Revives Ian with only mild judgement",
       "Unmatched deadpan",
+      "Steals ALL of Ian's loot. All of it. Every time.",
+      "Will emote on any surface, mid-fight if necessary",
       "Infinite patience (finite in practice)",
     ],
     weaknesses: [

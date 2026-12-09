@@ -196,7 +196,7 @@ function TavernScene({ eggs }: { eggs?: SceneEggs }) {
 }
 
 /* ---------- Chapter 3: the forest ---------- */
-function ForestScene({ eggs }: { eggs?: SceneEggs }) {
+function ForestScene({ eggs, beat }: { eggs?: SceneEggs; beat?: SceneBeat }) {
   return (
     <Frame sky={["#070d18", "#13213a", "#1d3d3a"]}>
       <Stars count={50} h={300} seed={9} />
@@ -228,6 +228,13 @@ function ForestScene({ eggs }: { eggs?: SceneEggs }) {
       {/* foreground pines */}
       <Pine x={40} y={920} h={520} color="#070d18" snow={false} />
       <Pine x={1580} y={920} h={560} color="#070d18" snow={false} />
+      {beat?.goose && (
+        <g transform="translate(780 700) scale(0.95)" data-testid="beat-goose">
+          <g className="pop-in">
+            <Goose />
+          </g>
+        </g>
+      )}
       <Hotspot label="A goose peeking out from behind a glowing mushroom" onActivate={eggs?.goose}>
         <g transform="translate(1010 770) scale(0.7)">
           <Goose />
@@ -288,7 +295,7 @@ function MountainScene() {
 }
 
 /* ---------- Chapter 5: the dragon's cave ---------- */
-function CaveScene() {
+function CaveScene({ beat }: { beat?: SceneBeat }) {
   return (
     <Frame sky={["#0c1526", "#13213a", "#1c2f4f"]}>
       {/* cave walls */}
@@ -321,7 +328,7 @@ function CaveScene() {
       </g>
       {/* Crumble */}
       <g transform="translate(460 470) scale(1.35)">
-        <Crumble />
+        <Crumble sleeping={!beat?.crumbleAwake} />
       </g>
       {/* mistletoe glow */}
       <g transform="translate(820 640)">
@@ -342,7 +349,7 @@ function CaveScene() {
 }
 
 /* ---------- Chapter 6: festive Jinglevale ---------- */
-function JinglevaleScene() {
+function JinglevaleScene({ beat }: { beat?: SceneBeat }) {
   return (
     <Frame sky={["#0c1526", "#1c2f4f", "#3f7f7a"]}>
       <Stars count={90} h={420} seed={14} />
@@ -382,6 +389,7 @@ function JinglevaleScene() {
           <circle key={i} cx={x} cy={y} r="5" fill="#fbf5e6" />
         ))}
       </g>
+      {beat?.lit && <circle cx="800" cy="420" r="520" fill="url(#glow-warm)" opacity="0.45" className="pulse-glow" data-testid="beat-lit" />}
       {/* presents */}
       {[[700, 800, "#8c3a46"], [760, 812, "#3f7f7a"], [860, 806, "#c9a24a"], [920, 816, "#2a4268"]].map(([x, y, c], i) => (
         <g key={i}>
@@ -402,19 +410,28 @@ function JinglevaleScene() {
   );
 }
 
-export function ChapterScene({ scene, eggs }: { scene: SceneKey; eggs?: SceneEggs }) {
+export interface SceneBeat {
+  /** Crumble has woken up */
+  crumbleAwake?: boolean;
+  /** Sir Honksworth has appeared on the forest path */
+  goose?: boolean;
+  /** the Mistletoe is lit and Jinglevale glows again */
+  lit?: boolean;
+}
+
+export function ChapterScene({ scene, eggs, beat }: { scene: SceneKey; eggs?: SceneEggs; beat?: SceneBeat }) {
   switch (scene) {
     case "realm":
       return <RealmScene />;
     case "tavern":
       return <TavernScene eggs={eggs} />;
     case "forest":
-      return <ForestScene eggs={eggs} />;
+      return <ForestScene eggs={eggs} beat={beat} />;
     case "mountain":
       return <MountainScene />;
     case "cave":
-      return <CaveScene />;
+      return <CaveScene beat={beat} />;
     case "jinglevale":
-      return <JinglevaleScene />;
+      return <JinglevaleScene beat={beat} />;
   }
 }

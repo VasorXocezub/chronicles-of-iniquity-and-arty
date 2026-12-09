@@ -220,3 +220,38 @@ html[data-motion="reduced"] *::after {
   overflow: hidden;
   clip: rect(0 0 0 0);
 }
+
+/* ---- hero stage expressions ---- */
+@keyframes hero-dance {
+  0% { transform: translateY(0) rotate(-7deg); }
+  50% { transform: translateY(-8px) rotate(0deg); }
+  100% { transform: translateY(0) rotate(7deg); }
+}
+.hero-dance { animation: hero-dance 0.55s ease-in-out infinite alternate; transform-origin: 50% 100%; }
+@keyframes hero-giggle {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-3px); }
+}
+.hero-giggle { animation: hero-giggle 0.3s ease-in-out 4; }
+@keyframes hero-jolt {
+  0% { transform: scale(1); }
+  30% { transform: scale(1.08) translateY(-4px); }
+  100% { transform: scale(1); }
+}
+.hero-jolt { animation: hero-jolt 0.45s ease-out 1; }
+@keyframes screen-shake {
+  0%, 100% { transform: translate(0, 0); }
+  20% { transform: translate(-8px, 4px); }
+  40% { transform: translate(7px, -5px); }
+  60% { transform: translate(-5px, -3px); }
+  80% { transform: translate(4px, 5px); }
+}
+.screen-shake { animation: screen-shake 0.5s ease-in-out 1; }
+.scene-grey { filter: saturate(0.2) brightness(0.7); transition: filter 2.4s ease; }
+.scene-lit { filter: saturate(1.15) brightness(1.05); transition: filter 2.4s ease; }
+@keyframes pop-in {
+  0% { transform: scale(0); opacity: 0; }
+  70% { transform: scale(1.15); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+.pop-in { animation: pop-in 0.6s cubic-bezier(.3,1.6,.5,1) both; transform-box: fill-box; transform-origin: 50% 100%; }

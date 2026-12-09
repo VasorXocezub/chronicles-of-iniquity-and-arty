@@ -34,6 +34,17 @@ Legend: ✅ implemented and tested · 🟡 implemented, needs your live credenti
 - ✅ Completed chapters can be replayed
 - ✅ Origin story set in the Zero Build Lands: no building, just sprinting, sliding and mantling (with a natural-1 joke about trying to place a wall anyway)
 - ✅ Nicknames used naturally (Birdie, Bra, Bro / Ian, Bro, Fleefer, Good Boy); platonic friendship throughout
+- ✅ Their real running jokes: Arty steals all Ian's loot (the first chest in Ch1, then everything the Sweaty Trio drops), Arty emotes on his empty loot pile and Ian can join in, Ian complains a lot (tracked, see below), and light cheeky banter (the sword, Gary, the mushrooms). Ch6 ends with Arty emoting in front of the whole kingdom and Ian joining her
+- ✅ Complaint counter: Ian's complaints are counted (shown in the Satchel) and 4+ unlocks *Certified Complainer*
+
+## Reactive visuals
+- ✅ Portraits stylised from reference photos (the photos are not in the repo): Ian with a spiky auburn crop, shaved sides, ginger-grey goatee, blue-grey eyes, red sleeveless hooded jerkin and arm tattoos; Arty with long wavy brown hair fading to caramel, freckles and blue-grey eyes
+- ✅ Seven expressions per hero (neutral, smug, annoyed, laughing, shocked, emoting, soft), set per line or inferred from the text
+- ✅ Visual-novel stage above the dialogue: both heroes react to every line (the speaker lifts and glows, the listener dims and reacts: smug gets an eye-roll, complaining makes Arty smug, emotes make them dance), NPCs appear as a centre medallion
+- ✅ Story beats change the scene art: gold loot sparkles fly into Arty's bag, Sir Honksworth pops up on the forest path, Crumble opens his eyes once woken, and Jinglevale stays grey until the Mistletoe sparks, then glows
+- ✅ Dice results flash gold (success, natural 20) or red (failure); a natural 1 also shakes the screen
+- ✅ Typing `emote` anywhere makes both heroes dance
+- ✅ Re-tested after these changes: four full play-throughs (desktop first, second and third-choice paths; mobile second-choice path) reached the treasure and letter with no console errors; endings heartfelt, heartfelt, chaotic, heartfelt. *Dance Partners*, *Daylight Robbery* and *Certified Complainer* all unlocked during those runs
 
 ## Real interactivity
 - ✅ **Dialogue choices** that set flags and change later dialogue (for example Chapter 4's campfire line depends on whether you licked the mushroom in Chapter 3)
@@ -43,10 +54,10 @@ Legend: ✅ implemented and tested · 🟡 implemented, needs your live credenti
   - *chaotic*, the goose is crowned king (desktop, third-choice path)
   - *barely* is the fallback when neither balance is strong
 - ✅ **Animated d20** with rolling animation, cryptographically random 1–20, natural 1 and natural 20 effects, modifiers from attributes plus class key-ability bonus, item bonuses, success and failure branches
-- ✅ **Inventory** (the Satchel): 13 collectable items with illustrations, rarity, description and lore; items unlock or consume choices (biscuit, potion, snack, permission slip, sword)
+- ✅ **Inventory** (the Satchel): 13 collectable items with illustrations, rarity, description and lore; items unlock or consume choices (biscuit, potion, snack, permission slip, sword); plus a "Stolen by Arty (non-refundable)" list
 - ✅ **Quest log** with active and completed main and side quests, chapter list, Heart and Chaos meters, dice stats
-- ✅ **Achievements**: 16, including all the requested ones (Professional Menace, Birdie's Patience Has Limits, Good Boy Behaviour, Fleefer Detected, Master of Questionable Decisions, The Goose Incident, Christmas Saved (Barely)), plus hidden ones
-- ✅ **Easter eggs**: 5 hidden geese across the site, suspicious tavern menu, message in a bottle, sleeping dragon, mysterious self-writing book, hidden treasure chest, glowing castle window, and the secret words `fleefer`, `birdie` and `honk` typed anywhere
+- ✅ **Achievements**: 19, including all the requested ones (Professional Menace, Birdie's Patience Has Limits, Good Boy Behaviour, Fleefer Detected, Master of Questionable Decisions, The Goose Incident, Christmas Saved (Barely)), plus hidden ones
+- ✅ **Easter eggs**: 5 hidden geese across the site, suspicious tavern menu, message in a bottle, sleeping dragon, mysterious self-writing book, hidden treasure chest, glowing castle window, and the secret words `fleefer`, `birdie`, `honk` and `emote` typed anywhere
 - ✅ Toast notifications for items, achievements and secrets (top of screen on mobile so they never cover buttons)
 
 ## Secret Christmas ending

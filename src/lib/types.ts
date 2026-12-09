@@ -64,12 +64,19 @@ export type Speaker =
 
 export type SceneKey = "realm" | "tavern" | "forest" | "mountain" | "cave" | "jinglevale";
 
+/** Facial expression a hero wears while a line is shown. */
+export type Mood = "neutral" | "smug" | "annoyed" | "laugh" | "shocked" | "emote" | "soft";
+
 export type TextLike = string | ((s: GameState) => string);
 
 export interface Line {
   speaker: Speaker;
   text: TextLike;
   when?: (s: GameState) => boolean;
+  /** expression for the speaker (inferred from the text when omitted) */
+  mood?: Mood;
+  /** explicit expressions for either hero on the stage (useful on narrator lines) */
+  react?: Partial<Record<HeroId, Mood>>;
 }
 
 export type Effect =
@@ -78,6 +85,8 @@ export type Effect =
   | { type: "flag"; key: string; value?: boolean | number | string }
   | { type: "chaos"; amount: number }
   | { type: "heart"; amount: number }
+  /** add to a numeric flag (e.g. how many times Ian has complained) */
+  | { type: "count"; key: string; amount?: number }
   | { type: "achievement"; id: string }
   | { type: "quest"; id: string; status: QuestStatus };
 

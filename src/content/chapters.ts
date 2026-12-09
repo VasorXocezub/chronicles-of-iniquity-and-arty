@@ -65,12 +65,11 @@ const ch1: Chapter = {
         },
         {
           id: "loot",
-          label: "Say nothing. Land first. Loot the chest she was heading for.",
-          hint: "+ Chaos, menacingly",
+          label: "Say nothing. Land first. Race her to the glowing chest.",
+          hint: "+ Chaos (you will lose)",
           next: "c1-meet-loot",
           effects: [
-            { type: "chaos", amount: 2 },
-            { type: "achievement", id: "professional-menace" },
+            { type: "chaos", amount: 1 },
             { type: "flag", key: "c1_looted" },
           ],
         },
@@ -98,12 +97,15 @@ const ch1: Chapter = {
     {
       id: "c1-meet-loot",
       lines: [
-        { speaker: "narrator", text: "Iniquity dives. Iniquity lands. Iniquity opens the glowing chest a full half-second before Arty gets there." },
-        { speaker: "arty", text: "Did you just… steal my chest? We've known each other for forty seconds." },
-        { speaker: "iniquity", text: "Finders keepers, bro." },
-        { speaker: "arty", text: "Wow. Okay. I'm remembering this forever." },
-        { speaker: "narrator", text: "She did. She still brings it up. Regularly." },
+        { speaker: "narrator", text: "Iniquity dives. Iniquity lands. Iniquity reaches for the glowing chest…" },
+        { speaker: "narrator", text: "…and it's already open. Empty. Arty is standing beside it with a suspiciously full bag, doing a small victory dance." },
+        { speaker: "iniquity", text: "Did you just steal my chest? We've known each other for forty seconds.", mood: "shocked" },
+        { speaker: "arty", text: "Finders keepers, bro.", mood: "smug" },
+        { speaker: "iniquity", text: "That's not how it works. I FOUND it.", mood: "annoyed" },
+        { speaker: "arty", text: "And I kept it. Both halves of the rule. Very legal.", mood: "smug" },
+        { speaker: "narrator", text: "This became the founding law of their friendship. Ian has been complaining about it ever since." },
       ],
+      effects: [{ type: "count", key: "complaints" }],
       next: "c1-ambush",
     },
     {
@@ -133,7 +135,7 @@ const ch1: Chapter = {
         { speaker: "arty", text: "No." },
       ],
       effects: [{ type: "heart", amount: 1 }],
-      next: "c1-after",
+      next: "c1-loot",
     },
     {
       id: "c1-ambush-win",
@@ -143,7 +145,7 @@ const ch1: Chapter = {
         { speaker: "iniquity", text: "Not bad? I was incredible." },
         { speaker: "arty", text: "You were adequate. Incredible is a different word." },
       ],
-      next: "c1-after",
+      next: "c1-loot",
     },
     {
       id: "c1-ambush-down",
@@ -154,7 +156,7 @@ const ch1: Chapter = {
         { speaker: "narrator", text: "And she revives him under fire, which, if you think about it, is the whole friendship in one sentence." },
       ],
       effects: [{ type: "heart", amount: 1 }, { type: "flag", key: "c1_revived" }],
-      next: "c1-after",
+      next: "c1-loot",
     },
     {
       id: "c1-ambush-nat1",
@@ -165,6 +167,72 @@ const ch1: Chapter = {
         { speaker: "narrator", text: "Arty wins the fight alone, then stands over him in silence for a very long time." },
       ],
       effects: [{ type: "chaos", amount: 1 }],
+      next: "c1-loot",
+    },
+    {
+      id: "c1-loot",
+      scene: "realm",
+      lines: [
+        { speaker: "narrator", text: "When the dust settles, the Sweaty Trio's loot lies scattered across the grass. Shiny weapons. Shield potions. A gleaming golden legendary that Iniquity had personally earned." },
+        { speaker: "narrator", text: "He blinks. It's gone. All of it. Straight into Arty's bag." },
+        { speaker: "iniquity", text: "Birdie. BIRDIE. That was MY legendary. It was GOLD. It had my name on it.", mood: "shocked" },
+        { speaker: "arty", text: "It had ‘finders keepers’ on it, actually. Small print.", mood: "smug" },
+        { speaker: "narrator", text: "And then, standing on the pile of nothing that used to be his loot, Arty starts to emote. A smug little dance. Right in front of him." },
+        { speaker: "arty", text: "♪ Doo-doo-doo ♪", mood: "emote" },
+      ],
+      choices: [
+        {
+          id: "dance",
+          label: "Sigh. Join the emote. If you can't beat her, dance with her.",
+          hint: "+ Heart",
+          next: "c1-loot-dance",
+          effects: [{ type: "heart", amount: 1 }, { type: "flag", key: "emoted_together" }, { type: "achievement", id: "dance-partners" }],
+        },
+        {
+          id: "complain",
+          label: "Complain. Loudly. At length.",
+          hint: "+ Chaos",
+          next: "c1-loot-complain",
+          effects: [{ type: "chaos", amount: 1 }, { type: "count", key: "complaints" }],
+        },
+        {
+          id: "ask",
+          label: "“Can I at least have my shield potions back?”",
+          hint: "Optimistic",
+          next: "c1-loot-ask",
+          effects: [{ type: "achievement", id: "daylight-robbery" }],
+        },
+      ],
+    },
+    {
+      id: "c1-loot-dance",
+      lines: [
+        { speaker: "narrator", text: "Iniquity sighs the sigh of a man who has lost everything. Then he starts dancing too." },
+        { speaker: "arty", text: "Look at you! Good boy!", mood: "laugh" },
+        { speaker: "iniquity", text: "I'm only doing this so the Trio's ghosts can see it.", mood: "emote" },
+        { speaker: "narrator", text: "Two adventurers, one stolen legendary, dancing badly in an empty field. A tradition is born." },
+      ],
+      next: "c1-after",
+    },
+    {
+      id: "c1-loot-complain",
+      lines: [
+        { speaker: "iniquity", text: "Every time. EVERY time. I do the fighting, you do the shopping. Out of MY inventory.", mood: "annoyed" },
+        { speaker: "iniquity", text: "And now you're dancing. On my loot. Do you know how disrespectful the dancing is?", mood: "annoyed" },
+        { speaker: "arty", text: "Mm-hm. Keep going, I'm emoting to the rhythm of your complaining.", mood: "emote" },
+        { speaker: "narrator", text: "He kept going. For roughly the next several years." },
+      ],
+      next: "c1-after",
+    },
+    {
+      id: "c1-loot-ask",
+      lines: [
+        { speaker: "arty", text: "Sure.", mood: "soft" },
+        { speaker: "narrator", text: "Arty drops a single, slightly used bandage at his feet." },
+        { speaker: "arty", text: "Don't spend it all at once.", mood: "smug" },
+        { speaker: "iniquity", text: "This is daylight robbery.", mood: "annoyed" },
+        { speaker: "arty", text: "It's evening in my time zone, bro.", mood: "laugh" },
+      ],
       next: "c1-after",
     },
     {
@@ -454,11 +522,18 @@ const ch2: Chapter = {
         { speaker: "mags", text: "Oh, and take the sword in the back. It keeps talking and it's bad for business." },
         { speaker: "narrator", text: "Behind the barrels, a sword is stuck in a wheel of cheese. It is glowing. It is shouting." },
         { speaker: "sword", text: "HELLO! I am the Sword of Questionable Decisions! I give advice! It is always confident and usually wrong!" },
+        { speaker: "sword", text: "I am LONG! I am HARD! I am extremely pointy at one end!" },
+        { speaker: "iniquity", text: "That's what she said.", mood: "smug" },
+        { speaker: "arty", text: "Fleefer.", mood: "annoyed" },
+        { speaker: "iniquity", text: "What? He set it up!", mood: "laugh" },
         { speaker: "iniquity", text: "Birdie. It's perfect." },
         { speaker: "arty", text: "Of course you'd find the one sword with your exact personality." },
         { speaker: "mags", text: "One more thing. My goose, Sir Honksworth, ran off into the Forest of Terrible Ideas again. If you see him, bring him back. Or don't. He bites." },
+        { speaker: "iniquity", text: "Why am I carrying the screaming sword? Arty's got a whole bag. Full of MY loot.", mood: "annoyed" },
+        { speaker: "arty", text: "Weight limit, bro. It's very full. Of your loot.", mood: "smug" },
       ],
       effects: [
+        { type: "count", key: "complaints" },
         { type: "item", id: "sword" },
         { type: "quest", id: "honksworth", status: "active" },
       ],
@@ -512,6 +587,9 @@ const ch3: Chapter = {
         { speaker: "arty", text: "Ian. Do not lick the mushrooms." },
         { speaker: "iniquity", text: "I wasn't going to." },
         { speaker: "arty", text: "You were leaning." },
+        { speaker: "iniquity", text: "In my defence, they're very big and very—", mood: "smug" },
+        { speaker: "arty", text: "Don't.", mood: "annoyed" },
+        { speaker: "iniquity", text: "—shiny. I was going to say shiny.", mood: "laugh" },
       ],
       choices: [
         {
@@ -896,8 +974,11 @@ const ch4: Chapter = {
         { speaker: "gary", text: "Name's Gary. Receptionist. You want to see the dragon, you need a Dragon Nap Permission Slip. Form 27B/Snooze." },
         { speaker: "arty", text: "There's… paperwork?" },
         { speaker: "gary", text: "There's always paperwork. But I'll make you a deal. Impress me, and the slip is yours." },
+        { speaker: "arty", text: "Buy me dinner first, Gary.", mood: "smug" },
+        { speaker: "gary", text: "…I like her." },
+        { speaker: "iniquity", text: "We climbed a whole mountain for PAPERWORK? My legs hurt, it's freezing, and Birdie still has my legendary.", mood: "annoyed" },
       ],
-      effects: [{ type: "quest", id: "gary-paperwork", status: "active" }],
+      effects: [{ type: "quest", id: "gary-paperwork", status: "active" }, { type: "count", key: "complaints" }],
       choices: [
         { id: "snowball", label: "Challenge Gary to a snowball duel.", hint: "Iniquity: Strength", next: "c4-yeti-snowball" },
         { id: "roast", label: "Roast Gary's scarf collection.", hint: "Iniquity: Charisma", next: "c4-yeti-roast" },
@@ -1284,7 +1365,10 @@ const ch6: Chapter = {
         { speaker: "narrator", text: "Iniquity climbs the tree and sets the Mistletoe at the very top. It flickers. Glows. Then dims again." },
         { speaker: "wizard", text: "Oh dear. It needs one last spark. A moment of genuine festive cheer!" },
         { speaker: "arty", text: "No pressure, then." },
+        { speaker: "iniquity", text: "Why am I always the one climbing the tree?", mood: "annoyed" },
+        { speaker: "arty", text: "Because I'm holding the cocoa. And your loot.", mood: "smug" },
       ],
+      effects: [{ type: "count", key: "complaints" }],
       choices: [
         { id: "carol", label: "Lead the whole town in a carol.", hint: "Iniquity: Charisma", next: "c6-carol" },
         {
@@ -1416,7 +1500,18 @@ const ch6: Chapter = {
         { speaker: "iniquity", text: "Birdie, I have another plan." },
         { speaker: "arty", text: "Absolutely not." },
         { speaker: "iniquity", text: "You haven't even heard it." },
-        { speaker: "arty", text: "…Fine. Same time tomorrow?" },
+        { speaker: "arty", text: "…Fine. Same time tomorrow?", mood: "soft" },
+        { speaker: "arty", text: "But first. One more thing.", mood: "smug" },
+        { speaker: "narrator", text: "Arty stands up on the castle steps and starts to emote. Right there. In front of the entire kingdom." },
+        {
+          speaker: "narrator",
+          text: (s) =>
+            s.flags.emoted_together
+              ? "And this time Iniquity doesn't even pretend to complain. He's up and dancing beside her before she's finished the first move. The whole of Jinglevale joins in."
+              : "Iniquity complains for exactly four seconds. Then he joins in. He always does. The whole of Jinglevale joins in after him.",
+        },
+        { speaker: "iniquity", text: "You're still not giving me my loot back, are you?", mood: "emote" },
+        { speaker: "arty", text: "Not a chance, bro.", mood: "emote" },
         { speaker: "narrator", text: "And somewhere beneath the Great Tree, where it definitely hadn't been a moment ago, a small golden treasure chest begins to glow." },
       ],
       effects: [

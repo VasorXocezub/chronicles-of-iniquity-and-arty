@@ -100,6 +100,21 @@ export const ACHIEVEMENTS: Record<string, Achievement> = {
     name: "Professional Menace",
     description: "Commit an act of pure, unprovoked chaos. Bonus points for doing it to Arty.",
   },
+  "daylight-robbery": {
+    id: "daylight-robbery",
+    name: "Daylight Robbery",
+    description: "Ask Arty to give your loot back. Receive one (1) slightly used bandage.",
+  },
+  "dance-partners": {
+    id: "dance-partners",
+    name: "Dance Partners",
+    description: "She stole everything. You emoted with her anyway.",
+  },
+  "certified-complainer": {
+    id: "certified-complainer",
+    name: "Certified Complainer",
+    description: "Complain at least four times in one quest. Ian's natural habitat.",
+  },
   "birdies-patience": {
     id: "birdies-patience",
     name: "Birdie's Patience Has Limits",

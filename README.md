@@ -124,7 +124,8 @@ The site sets `robots: noindex`, so it won't show up in search engines. Share th
 | Story, dialogue, choices, dice checks | `src/content/chapters.ts` |
 | Character sheets, stats, gear, quotes | `src/content/heroes.ts` |
 | Class options and special abilities | `INIQUITY_CLASSES` / `ARTY_CLASSES` in `src/content/heroes.ts` |
-| Portrait colours (skin, hair, eyes, cloak) | `INIQUITY_LOOK` / `ARTY_LOOK` at the top of `src/components/art/Portraits.tsx` |
+| Portrait colours (skin, hair, eyes, beard, cloak) | `INIQUITY_LOOK` / `ARTY_LOOK` at the top of `src/components/art/Portraits.tsx` |
+| A hero's expression on a line | add `mood: "smug"` (or `annoyed`, `laugh`, `shocked`, `emote`, `soft`) to the line in `chapters.ts`; `react: { arty: "laugh" }` sets the other hero too. Without it the mood is guessed by `src/lib/mood.ts` |
 | Items, achievements, quests | `src/content/catalog.ts` |
 | Map landmarks and lore | `src/content/map.ts` |
 

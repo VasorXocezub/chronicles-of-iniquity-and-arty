@@ -66,6 +66,27 @@ export function InventoryPanel() {
           </div>
         </div>
       )}
+      {(state.completedChapters.length > 0 || state.chapterNode["accidental-fellowship"]) && (
+        <div className="mt-5 border-t border-dashed border-burgundy-700/50 pt-3" data-testid="stolen-list">
+          <div className="font-heading text-xs uppercase tracking-[0.2em] text-burgundy-700">Stolen by Arty (non-refundable)</div>
+          <ul className="mt-1 list-inside list-disc font-fell text-base italic text-ink-soft">
+            {[
+              state.flags.c1_looted && "One glowing chest, forty seconds into the friendship",
+              state.chapterNode["accidental-fellowship"] && "Iniquity's golden legendary (it had his name on it)",
+              state.chapterNode["accidental-fellowship"] && "Every shield potion the Sweaty Trio ever owned",
+              state.flags.c1_looted || state.completedChapters.length > 1 ? "Your dignity, during the victory emote" : null,
+              state.completedChapters.length >= 6 && "Probably the last slice of feast pie. She denies it.",
+            ]
+              .filter(Boolean)
+              .map((t) => (
+                <li key={t as string}>{t}</li>
+              ))}
+          </ul>
+          {typeof state.flags.complaints === "number" && state.flags.complaints > 0 && (
+            <p className="mt-1 font-fell text-sm italic text-ink-soft">Complaints lodged: {state.flags.complaints}. Complaints answered: 0.</p>
+          )}
+        </div>
+      )}
       {state.usedItems.length > 0 && (
         <p className="mt-4 font-fell text-sm italic text-ink-soft">
           Used along the way: {state.usedItems.map((u) => ITEMS[u]?.name).filter(Boolean).join(", ")}.

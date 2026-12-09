@@ -1,35 +1,60 @@
 import type React from "react";
+import type { Mood } from "@/lib/types";
 /**
  * Hand-built layered SVG portraits for the two heroes.
  * Want them to look more like the real people? Tweak the palettes below
  * (skin, hair, eyes, cloak) — every shape uses these values.
  */
 
-export const INIQUITY_LOOK = {
-  skin: "#e8b995",
-  skinShade: "#c98f6b",
-  hair: "#3b2a1e",
-  hairLight: "#5c4330",
-  eyes: "#4a7a8c",
-  cloak: "#1c2f4f",
-  cloakLight: "#2a4268",
-  cloakLining: "#3f7f7a",
+type Look = {
+  skin: string;
+  skinShade: string;
+  hair: string;
+  hairLight: string;
+  hairEnd: string;
+  beard: string;
+  beardGrey: string;
+  eyes: string;
+  cloak: string;
+  cloakLight: string;
+  cloakLining: string;
+  scarf: string;
+};
+
+/** Stylised from Ian's photo: fair skin, auburn spiky top with shaved sides,
+ *  ginger-grey goatee, blue-grey eyes, red sleeveless hooded jerkin. */
+export const INIQUITY_LOOK: Look = {
+  skin: "#f3cfb3",
+  skinShade: "#d49c7c",
+  hair: "#9a4a26",
+  hairLight: "#cf7a44",
+  hairEnd: "#9a4a26",
+  beard: "#b06a3c",
+  beardGrey: "#d6c6b2",
+  eyes: "#6d8fa3",
+  cloak: "#6e1a20",
+  cloakLight: "#b3352f",
+  cloakLining: "#c9a24a",
   scarf: "#8c3a46",
 };
 
-export const ARTY_LOOK = {
-  skin: "#dba98a",
-  skinShade: "#b98166",
-  hair: "#5a2a1c",
-  hairLight: "#83402a",
-  eyes: "#5a7a3a",
+/** Stylised from Arty's photo: fair skin, light freckles, blue-grey eyes and
+ *  long, voluminous wavy brown hair that fades to caramel at the ends. */
+export const ARTY_LOOK: Look = {
+  skin: "#f4d3bb",
+  skinShade: "#d8a68a",
+  hair: "#4a2c1c",
+  hairLight: "#7c4f30",
+  hairEnd: "#c9955e",
+  beard: "#4a2c1c",
+  beardGrey: "#4a2c1c",
+  eyes: "#6d8fa3",
   cloak: "#1b3a29",
   cloakLight: "#2d5a3d",
   cloakLining: "#c9a24a",
   scarf: "#3f7f7a",
 };
 
-type Look = typeof INIQUITY_LOOK;
 
 function Defs({ id, look, sky }: { id: string; look: Look; sky: [string, string, string] }) {
   return (
@@ -47,6 +72,12 @@ function Defs({ id, look, sky }: { id: string; look: Look; sky: [string, string,
       <linearGradient id={`${id}-cloak`} x1="0" y1="0" x2="1" y2="1">
         <stop offset="0" stopColor={look.cloakLight} />
         <stop offset="1" stopColor={look.cloak} />
+      </linearGradient>
+      <linearGradient id={`${id}-hair`} gradientUnits="userSpaceOnUse" x1="0" y1="110" x2="0" y2="420">
+        <stop offset="0" stopColor={look.hair} />
+        <stop offset="0.45" stopColor={look.hair} />
+        <stop offset="0.72" stopColor={look.hairLight} />
+        <stop offset="1" stopColor={look.hairEnd} />
       </linearGradient>
       <linearGradient id={`${id}-gold`} x1="0" y1="0" x2="0" y2="1">
         <stop offset="0" stopColor="#f5e4b3" />
@@ -76,6 +107,119 @@ function Eye({ x, y, color, look = "ahead" }: { x: number; y: number; color: str
       <path d={`M${x - 9} ${y + 6} Q${x} ${y + 9} ${x + 9} ${y + 5}`} fill="none" stroke="#2b1d12" strokeOpacity="0.25" strokeWidth="1" />
     </g>
   );
+}
+
+
+export type { Mood };
+
+function Eyes({ mood, lx, ly, rx, ry, color, look, lashes, lid: lidColor = "#c98f6b" }: { mood: Mood; lx: number; ly: number; rx: number; ry: number; color: string; look?: "ahead" | "side"; lashes?: boolean; lid?: string }) {
+  if (mood === "laugh" || mood === "emote") {
+    return (
+      <g fill="none" stroke="#2b1d12" strokeWidth="3.2" strokeLinecap="round">
+        <path d={`M${lx - 12} ${ly + 3} Q${lx} ${ly - 10} ${lx + 12} ${ly + 3}`} />
+        <path d={`M${rx - 12} ${ry + 3} Q${rx} ${ry - 10} ${rx + 12} ${ry + 3}`} />
+      </g>
+    );
+  }
+  const lid = mood === "smug" || mood === "annoyed" || mood === "soft";
+  return (
+    <g>
+      <g transform={mood === "shocked" ? `translate(${lx} ${ly}) scale(1.18) translate(${-lx} ${-ly})` : undefined}>
+        <Eye x={lx} y={ly} color={color} look={mood === "shocked" ? "ahead" : look} />
+      </g>
+      <g transform={mood === "shocked" ? `translate(${rx} ${ry}) scale(1.18) translate(${-rx} ${-ry})` : undefined}>
+        <Eye x={rx} y={ry} color={color} look={mood === "shocked" ? "ahead" : look} />
+      </g>
+      {lid &&
+        [
+          [lx, ly],
+          [rx, ry],
+        ].map(([x, y], i) => (
+          <path
+            key={i}
+            d={`M${x - 15} ${y + (mood === "soft" ? -1 : 1)} Q${x} ${y - 14} ${x + 15} ${y + (mood === "soft" ? -1 : 1)} L${x + 15} ${y - 12} L${x - 15} ${y - 12}Z`}
+            fill={lidColor}
+            opacity="0.95"
+            transform={mood === "soft" ? `translate(0 -2)` : undefined}
+          />
+        ))}
+      {lid &&
+        [
+          [lx, ly],
+          [rx, ry],
+        ].map(([x, y], i) => <path key={`l${i}`} d={`M${x - 14} ${y + 1} Q${x} ${y - 4} ${x + 14} ${y + 1}`} fill="none" stroke="#2b1d12" strokeWidth="2.6" strokeLinecap="round" />)}
+      {lashes && <path d={`M${lx - 13} ${ly - 6} l-5 -4 M${rx + 14} ${ry - 7} l5 -4`} stroke="#2b1d12" strokeWidth="2" strokeLinecap="round" />}
+    </g>
+  );
+}
+
+function Brows({ mood, hero, color }: { mood: Mood; hero: "iniquity" | "arty"; color: string }) {
+  const w = hero === "iniquity" ? 5 : 4.5;
+  const d: Record<Mood, [string, string]> =
+    hero === "iniquity"
+      ? {
+          neutral: ["M156 186 Q170 170 190 180", "M210 186 Q226 182 244 188"],
+          smug: ["M156 182 Q170 164 190 176", "M210 188 Q226 186 244 190"],
+          annoyed: ["M156 180 Q172 182 190 190", "M210 190 Q228 182 244 180"],
+          laugh: ["M156 182 Q170 170 190 178", "M210 178 Q226 170 244 182"],
+          shocked: ["M156 176 Q172 160 190 170", "M210 170 Q228 160 244 176"],
+          emote: ["M156 180 Q170 168 190 176", "M210 176 Q226 168 244 180"],
+          soft: ["M156 186 Q172 178 190 184", "M210 184 Q228 178 244 186"],
+        }
+      : {
+          neutral: ["M158 188 Q174 178 192 184", "M208 182 Q226 170 244 182"],
+          smug: ["M158 190 Q174 186 192 188", "M208 178 Q226 162 244 178"],
+          annoyed: ["M158 182 Q176 184 192 192", "M208 192 Q226 184 244 182"],
+          laugh: ["M158 184 Q174 174 192 180", "M208 180 Q226 172 244 184"],
+          shocked: ["M158 176 Q174 162 192 172", "M208 172 Q226 162 244 176"],
+          emote: ["M158 182 Q174 172 192 178", "M208 178 Q226 170 244 182"],
+          soft: ["M158 188 Q174 182 192 186", "M208 186 Q226 182 244 188"],
+        };
+  return (
+    <g fill="none" stroke={color} strokeWidth={w} strokeLinecap="round">
+      <path d={d[mood][0]} />
+      <path d={d[mood][1]} />
+    </g>
+  );
+}
+
+function Mouth({ mood, x, y, color, smirk }: { mood: Mood; x: number; y: number; color: string; smirk?: boolean }) {
+  switch (mood) {
+    case "laugh":
+    case "emote":
+      return (
+        <g>
+          <path d={`M${x - 20} ${y - 4} Q${x} ${y - 2} ${x + 20} ${y - 4} Q${x + 14} ${y + 18} ${x} ${y + 18} Q${x - 14} ${y + 18} ${x - 20} ${y - 4}Z`} fill="#5a1e1e" stroke={color} strokeWidth="2.5" strokeLinejoin="round" />
+          <path d={`M${x - 16} ${y - 2} Q${x} ${y + 1} ${x + 16} ${y - 2} L${x + 14} ${y + 3} Q${x} ${y + 5} ${x - 14} ${y + 3}Z`} fill="#fbf5e6" />
+          <ellipse cx={x} cy={y + 13} rx="8" ry="4" fill="#c0505a" />
+        </g>
+      );
+    case "shocked":
+      return <ellipse cx={x} cy={y + 2} rx="8" ry="10" fill="#5a1e1e" stroke={color} strokeWidth="2.5" />;
+    case "annoyed":
+      return <path d={`M${x - 16} ${y + 4} Q${x} ${y - 2} ${x + 16} ${y + 4}`} fill="none" stroke={color} strokeWidth="3.2" strokeLinecap="round" />;
+    case "smug":
+      return (
+        <g fill="none" stroke={color} strokeLinecap="round">
+          <path d={`M${x - 18} ${y + 2} Q${x + 2} ${y + 8} ${x + 24} ${y - 10}`} strokeWidth="3.2" />
+          <path d={`M${x + 22} ${y - 8} q4 -1 6 -5`} strokeWidth="2" />
+        </g>
+      );
+    case "soft":
+      return <path d={`M${x - 14} ${y} Q${x} ${y + 8} ${x + 14} ${y}`} fill="none" stroke={color} strokeWidth="3" strokeLinecap="round" />;
+    default:
+      return smirk ? (
+        <g fill="none" stroke={color} strokeLinecap="round">
+          <path d={`M${x - 23} ${y} Q${x - 1} ${y + 8} ${x + 23} ${y - 8}`} strokeWidth="3.2" />
+          <path d={`M${x + 21} ${y - 6} q4 -1 6 -5`} strokeWidth="2" />
+        </g>
+      ) : (
+        <g fill="none" stroke={color} strokeLinecap="round">
+          <path d={`M${x - 19} ${y} Q${x - 1} ${y + 10} ${x + 19} ${y - 2}`} strokeWidth="3" />
+          <path d={`M${x - 21} ${y - 1} q-3 -2 -4 -5`} strokeWidth="2" />
+        </g>
+      );
+  }
 }
 
 function Snow({ seed = 1, color = "#fff" }: { seed?: number; color?: string }) {
@@ -109,16 +253,16 @@ function ArchFrame({ id }: { id: string }) {
 
 /* ====================================================================== */
 
-export function IniquityPortrait({ className, crop = false, ...rest }: { className?: string; crop?: boolean } & React.SVGProps<SVGSVGElement>) {
+export function IniquityPortrait({ className, crop = false, mood = "neutral", ...rest }: { className?: string; crop?: boolean; mood?: Mood } & React.SVGProps<SVGSVGElement>) {
   const L = INIQUITY_LOOK;
   const id = "ini";
   return (
     <svg
-      viewBox={crop ? "112 92 176 176" : "0 0 400 500"}
+      viewBox={crop ? "112 100 176 176" : "0 0 400 500"}
       className={className}
       {...rest}
       role="img"
-      aria-label="Portrait of Iniquity: a grinning hooded adventurer in a midnight-blue cloak with a fur collar, a maple-leaf brooch and a lute over his shoulder, framed by a snowy northern night with aurora."
+      aria-label="Portrait of Iniquity: a grinning bard with a spiky auburn crop, shaved sides and a ginger-grey goatee, in a red sleeveless hooded jerkin with tattoos down one arm, a maple-leaf brooch and a lute over his shoulder, framed by a snowy northern night with aurora."
     >
       <Defs id={id} look={L} sky={["#0c1526", "#1c2f4f", "#2f5f5c"]} />
       <g clipPath={`url(#${id}-arch)`}>
@@ -160,68 +304,80 @@ export function IniquityPortrait({ className, crop = false, ...rest }: { classNa
           ))}
         </g>
 
-        {/* ---- Cloak body ---- */}
-        <path d="M30 500 C40 390 110 330 200 322 C290 330 360 390 370 500Z" fill={`url(#${id}-cloak)`} stroke="#0c1526" strokeWidth="2" />
-        <path d="M150 340 L200 440 L250 340 C232 332 168 332 150 340Z" fill="#13213a" />
-        <path d="M168 336 L200 404 L232 336" fill="none" stroke={L.cloakLining} strokeWidth="3" />
-        {/* tunic laces */}
-        <path d="M190 360 L210 370 M210 360 L190 370 M192 378 L208 388 M208 378 L192 388" stroke="#c9a24a" strokeWidth="1.5" />
-        {/* fold shading */}
-        <path d="M80 500 C90 440 110 400 140 370" fill="none" stroke="#0c1526" strokeOpacity="0.6" strokeWidth="3" />
-        <path d="M320 500 C312 440 292 400 262 372" fill="none" stroke="#0c1526" strokeOpacity="0.6" strokeWidth="3" />
-        {/* fur collar */}
-        <path
-          d="M92 368 q10 -14 20 -6 q6 -16 20 -8 q8 -14 22 -6 q10 -10 22 -2 q12 -8 24 0 q12 -8 24 2 q12 -8 22 6 q14 -8 20 8 q12 -6 20 8 q-12 18 -30 10 q-12 12 -28 2 q-14 10 -28 0 q-14 10 -28 0 q-14 10 -28 0 q-16 10 -28 -2 q-18 8 -30 -12Z"
-          fill="#efe2c2"
-          stroke="#a08b6a"
-          strokeWidth="1.5"
-        />
-        {/* scarf */}
-        <path d="M160 300 C170 330 230 330 240 300 L246 318 C230 350 170 350 154 318Z" fill={L.scarf} stroke="#3d141c" strokeWidth="1.5" />
-        <path d="M222 330 l18 60 l-16 4 l-14 -56z" fill={L.scarf} stroke="#3d141c" strokeWidth="1.5" />
-        <path d="M226 382 h16 M228 390 l-2 8 M234 389 l-1 9 M240 388 l1 8" stroke="#3d141c" strokeWidth="1.2" />
-        {/* maple brooch */}
-        <g transform="translate(130 392) scale(0.55)">
+        {/* ---- Arms (sleeveless jerkin, so: bare arms; tattoos on his left) ---- */}
+        <path d="M114 344 C86 360 70 420 64 500 L128 500 C130 440 134 400 144 372Z" fill={`url(#${id}-face)`} stroke={L.skinShade} strokeWidth="2" />
+        <path d="M286 344 C314 360 330 420 336 500 L272 500 C270 440 266 400 256 372Z" fill={`url(#${id}-face)`} stroke={L.skinShade} strokeWidth="2" />
+        <path d="M120 360 C104 390 96 430 92 500" fill="none" stroke={L.skinShade} strokeOpacity="0.5" strokeWidth="3" />
+        <g fill="none" stroke="#2c4a5a" strokeWidth="2.4" strokeLinecap="round" opacity="0.85">
+          <path d="M98 384 c12 -8 26 2 18 14 c-6 8 -18 2 -12 -6 c4 -4 8 -2 7 1" />
+          <path d="M88 420 c16 -6 32 6 22 20 c-8 10 -24 2 -16 -8 c5 -5 11 -2 9 2" />
+          <path d="M110 372 q10 18 0 36 q-8 14 4 28" />
+          <path d="M80 462 q24 10 50 -2" strokeWidth="3.2" />
+          <path d="M80 472 q24 10 50 -2" strokeWidth="1.6" />
+          <path d="M84 452 l6 -8 l6 8 l6 -8 l6 8 l6 -8 l6 8 l6 -8" strokeWidth="1.6" />
+        </g>
+        {/* ---- Red hooded jerkin ---- */}
+        <path d="M116 346 C150 330 176 326 200 326 C224 326 250 330 284 346 C270 390 266 450 274 500 L126 500 C134 450 130 390 116 346Z" fill={`url(#${id}-cloak)`} stroke="#3d1014" strokeWidth="2" />
+        <path d="M116 346 C130 390 134 450 126 500 M284 346 C270 390 266 450 274 500" fill="none" stroke={L.cloakLining} strokeWidth="3" />
+        {/* V neck & laces */}
+        <path d="M174 330 L200 394 L226 330 C214 326 186 326 174 330Z" fill={L.skinShade} />
+        <path d="M174 330 L200 394 L226 330" fill="none" stroke={L.cloakLining} strokeWidth="2.5" />
+        <path d="M188 350 L212 360 M212 350 L188 360 M192 368 L208 376 M208 368 L192 376" stroke="#2b1d12" strokeWidth="1.6" />
+        {/* belt & lute strap */}
+        <path d="M128 470 Q200 482 272 470 L272 486 Q200 498 128 486Z" fill="#4a2a10" stroke="#2b1d12" strokeWidth="1.5" />
+        <rect x="190" y="470" width="20" height="18" rx="2" fill="none" stroke={`url(#${id}-gold)`} strokeWidth="3" />
+        <path d="M150 340 L276 470" stroke="#5c3a1c" strokeWidth="9" />
+        <path d="M150 340 L276 470" stroke="#c9a24a" strokeWidth="1.2" strokeDasharray="5 7" />
+        <path d="M150 420 C160 450 160 480 156 500 M250 420 C240 450 242 480 246 500" fill="none" stroke="#3d1014" strokeOpacity="0.5" strokeWidth="3" />
+        {/* hood, down and bunched around the shoulders */}
+        <path d="M128 344 C116 312 150 288 200 292 C250 288 284 312 272 344 C252 330 228 322 200 322 C172 322 148 330 128 344Z" fill={L.cloakLight} stroke="#3d1014" strokeWidth="2" />
+        <path d="M146 330 C160 312 180 306 200 306 C220 306 240 312 254 330" fill="none" stroke="#3d1014" strokeOpacity="0.55" strokeWidth="3" />
+        {/* maple brooch pinning the hood */}
+        <g transform="translate(140 336) scale(0.5)">
           <circle cx="32" cy="32" r="28" fill={`url(#${id}-gold)`} stroke="#2b1d12" strokeWidth="2" />
           <path d="M32 10 l4 9 l6 -3 l-2 11 l8 -5 l-2 6 l7 2 l-7 6 l2 5 l-11 -2 l1 10 h-4 l1 -10 l-11 2 l2 -5 l-7 -6 l7 -2 l-2 -6 l8 5 l-2 -11 l6 3z" fill="#8c3a46" stroke="#3d141c" strokeWidth="1.2" />
         </g>
 
         {/* ---- Neck & head ---- */}
         <path d="M176 262 L176 306 C190 318 210 318 224 306 L224 262Z" fill={L.skinShade} />
-        {/* hood back */}
-        <path d="M112 230 C100 120 160 64 200 64 C240 64 300 120 288 230 C296 280 316 310 340 330 C300 316 270 300 250 282 L150 282 C130 300 100 316 60 330 C84 310 104 280 112 230Z" fill={`url(#${id}-cloak)`} stroke="#0c1526" strokeWidth="2" />
-        <path d="M134 220 C128 140 168 100 200 100 C232 100 272 140 266 220 C266 250 250 276 200 282 C150 276 134 250 134 220Z" fill="#0c1526" />
         {/* ears */}
         <ellipse cx="141" cy="212" rx="9" ry="15" fill={L.skinShade} />
         <ellipse cx="259" cy="212" rx="9" ry="15" fill={L.skinShade} />
-        {/* face */}
-        <path d="M142 196 C142 136 258 136 258 196 C258 252 236 286 200 290 C164 286 142 252 142 196Z" fill={`url(#${id}-face)`} />
-        {/* jaw shadow & stubble */}
-        <path d="M150 240 C160 276 182 288 200 290 C218 288 240 276 250 240 C240 262 222 276 200 278 C178 276 160 262 150 240Z" fill={L.hair} opacity="0.18" />
-        {/* hair fringe */}
+        {/* face, a touch squarer in the jaw */}
+        <path d="M142 194 C142 134 258 134 258 194 C258 250 240 284 200 290 C160 284 142 250 142 194Z" fill={`url(#${id}-face)`} />
+        {/* shaved sides (stubbly) */}
+        <g fill={L.hair} opacity="0.38">
+          <path d="M141 204 C138 172 146 152 162 142 L168 168 C156 176 150 190 148 208Z" />
+          <path d="M259 204 C262 172 254 152 238 142 L232 168 C244 176 250 190 252 208Z" />
+        </g>
+        {/* jaw stubble & goatee (ginger with grey) */}
+        <path d="M148 236 C156 274 180 288 200 290 C220 288 244 274 252 236 C244 262 224 278 200 280 C176 278 156 262 148 236Z" fill={L.beard} opacity="0.4" />
+        {Array.from({ length: 26 }).map((_, i) => {
+          const t = i / 25;
+          const x = 154 + t * 92;
+          const y = 246 + Math.sin(t * Math.PI) * 30 + ((i * 7) % 5);
+          return <circle key={i} cx={x} cy={y} r="1" fill={L.beard} opacity="0.7" />;
+        })}
+        <path d="M180 250 C188 240 218 240 226 250 C218 247 210 246 203 248 C196 246 188 247 180 250Z" fill={L.beard} />
+        <path d="M186 268 Q203 276 220 268 L224 284 Q214 298 203 299 Q192 298 182 284Z" fill={L.beard} />
+        <path d="M196 280 q7 12 14 0 M190 284 q4 6 6 9 M216 284 q-4 6 -6 9" fill="none" stroke={L.beardGrey} strokeWidth="2" strokeLinecap="round" />
+        {/* short spiky auburn top */}
         <path
-          d="M140 196 C136 150 162 122 200 122 C240 122 266 150 260 198 C254 178 246 166 236 160 C238 172 232 178 226 180 C226 168 216 158 204 156 C206 168 198 174 188 176 C192 164 184 156 176 156 C172 168 160 176 150 180 C154 170 150 164 146 166 C142 176 142 186 140 196Z"
+          d="M146 184 C144 152 156 134 170 128 L166 106 L184 120 L188 94 L204 116 L214 92 L222 118 L240 102 L238 128 C252 138 258 158 254 184 C246 166 234 158 220 156 C206 152 190 152 176 156 C162 160 152 170 146 184Z"
           fill={L.hair}
+          stroke="#5a2414"
+          strokeWidth="1.5"
+          strokeLinejoin="round"
         />
-        <path d="M176 156 C182 144 196 138 212 140 M222 150 C232 150 242 158 246 168" fill="none" stroke={L.hairLight} strokeWidth="3" strokeLinecap="round" />
-        {/* brows: one cheekily raised */}
-        <path d="M156 186 Q170 170 190 180" fill="none" stroke={L.hair} strokeWidth="5" strokeLinecap="round" />
-        <path d="M210 186 Q226 182 244 188" fill="none" stroke={L.hair} strokeWidth="5" strokeLinecap="round" />
-        <Eye x={174} y={204} color={L.eyes} look="side" />
-        <Eye x={226} y={206} color={L.eyes} look="side" />
+        <path d="M172 150 L178 124 M190 146 L192 108 M206 146 L212 104 M222 150 L234 116 M162 162 L166 140" fill="none" stroke={L.hairLight} strokeWidth="3" strokeLinecap="round" />
+        <Brows mood={mood} hero="iniquity" color={L.hair} />
+        <Eyes mood={mood} lx={174} ly={204} rx={226} ry={206} color={L.eyes} look="side" lid={L.skinShade} />
         {/* nose */}
         <path d="M202 212 Q198 232 191 238 Q200 245 210 239" fill="none" stroke={L.skinShade} strokeWidth="2.5" strokeLinecap="round" />
         {/* cheeks */}
-        <ellipse cx="166" cy="236" rx="12" ry="7" fill="#d97a6a" opacity="0.25" />
-        <ellipse cx="236" cy="236" rx="12" ry="7" fill="#d97a6a" opacity="0.25" />
-        {/* smirk */}
-        <path d="M180 258 Q202 266 226 250" fill="none" stroke="#6b3324" strokeWidth="3.2" strokeLinecap="round" />
-        <path d="M224 252 q4 -1 6 -5" fill="none" stroke="#6b3324" strokeWidth="2" strokeLinecap="round" />
-        <path d="M190 263 Q204 268 216 262" fill="none" stroke="#fbf5e6" strokeOpacity="0.4" strokeWidth="1.5" />
-        {/* hood rim highlight */}
-        <path d="M128 230 C120 140 168 96 200 96 C232 96 280 140 272 230" fill="none" stroke={L.cloakLining} strokeWidth="4" opacity="0.9" />
-        {/* hood snow */}
-        <path d="M150 86 q20 -18 50 -20 q30 2 50 20 q-14 -4 -22 2 q-10 -8 -26 -4 q-14 -6 -26 2 q-10 -6 -26 0Z" fill="#f7fbff" opacity="0.9" />
+        <ellipse cx="166" cy="232" rx="12" ry="7" fill="#d97a6a" opacity="0.3" />
+        <ellipse cx="236" cy="232" rx="12" ry="7" fill="#d97a6a" opacity="0.3" />
+        <Mouth mood={mood} x={203} y={258} color="#6b3324" smirk />
       </g>
       <ArchFrame id={id} />
     </svg>
@@ -230,16 +386,16 @@ export function IniquityPortrait({ className, crop = false, ...rest }: { classNa
 
 /* ====================================================================== */
 
-export function ArtyPortrait({ className, crop = false, ...rest }: { className?: string; crop?: boolean } & React.SVGProps<SVGSVGElement>) {
+export function ArtyPortrait({ className, crop = false, mood = "neutral", ...rest }: { className?: string; crop?: boolean; mood?: Mood } & React.SVGProps<SVGSVGElement>) {
   const L = ARTY_LOOK;
   const id = "art";
   return (
     <svg
-      viewBox={crop ? "112 92 176 176" : "0 0 400 500"}
+      viewBox={crop ? "112 100 176 176" : "0 0 400 500"}
       className={className}
       {...rest}
       role="img"
-      aria-label="Portrait of Arty: a sharp-eyed ranger in a forest-green cloak, auburn braid tied with feathers, a protea brooch and a little sunbird on her shoulder, framed by a warm southern summer sky and a flat-topped mountain."
+      aria-label="Portrait of Arty: a freckled, smiling ranger with long wavy brown hair fading to caramel, in a forest-green cloak with a protea brooch and a little sunbird on her shoulder, framed by a warm southern summer sky and a flat-topped mountain."
     >
       <Defs id={id} look={L} sky={["#2a4268", "#c9805a", "#ead08c"]} />
       <g clipPath={`url(#${id}-arch)`}>
@@ -291,7 +447,7 @@ export function ArtyPortrait({ className, crop = false, ...rest }: { className?:
         {/* teal scarf */}
         <path d="M162 302 C172 330 228 330 238 302 L244 318 C228 346 172 346 156 318Z" fill={L.scarf} stroke="#1d3d3a" strokeWidth="1.5" />
         {/* protea brooch */}
-        <g transform="translate(244 366) scale(0.7)">
+        <g transform="translate(178 384) scale(0.7)">
           <circle cx="32" cy="32" r="26" fill={`url(#${id}-gold)`} stroke="#2b1d12" strokeWidth="2" />
           {Array.from({ length: 9 }).map((_, i) => {
             const a = -Math.PI + (i / 8) * Math.PI;
@@ -304,8 +460,8 @@ export function ArtyPortrait({ className, crop = false, ...rest }: { className?:
         <path d="M178 262 L178 306 C190 316 210 316 222 306 L222 262Z" fill={L.skinShade} />
         {/* hood (down, draped behind) */}
         <path d="M100 300 C90 220 120 120 200 112 C280 120 310 220 300 300 C280 290 260 284 240 284 L160 284 C140 284 120 290 100 300Z" fill={`url(#${id}-cloak)`} stroke="#12261b" strokeWidth="2" />
-        {/* back hair volume */}
-        <path d="M136 220 C120 140 160 108 200 108 C244 108 282 140 266 222 C262 250 254 268 246 280 L154 280 C146 266 138 248 136 220Z" fill={L.hair} />
+        {/* long, voluminous waves (behind the face) */}
+        <path d="M200 104 C138 104 108 150 114 212 C116 252 100 282 98 322 C96 362 108 398 132 412 C150 420 170 406 166 384 C162 360 176 340 170 314 C166 292 158 272 158 252 L242 252 C242 272 234 292 230 314 C224 340 238 360 234 384 C230 406 250 420 268 412 C292 398 304 362 302 322 C300 282 284 252 286 212 C292 150 262 104 200 104Z" fill={`url(#${id}-hair)`} />
         {/* ears */}
         <ellipse cx="143" cy="214" rx="8" ry="14" fill={L.skinShade} />
         <ellipse cx="257" cy="214" rx="8" ry="14" fill={L.skinShade} />
@@ -315,24 +471,17 @@ export function ArtyPortrait({ className, crop = false, ...rest }: { className?:
         {/* side-swept fringe */}
         <path d="M142 204 C134 150 170 120 206 122 C240 124 266 150 262 196 C252 170 236 156 214 152 C196 150 178 160 164 176 C156 186 148 196 142 204Z" fill={L.hair} />
         <path d="M168 168 C184 150 210 140 238 150" fill="none" stroke={L.hairLight} strokeWidth="3" strokeLinecap="round" />
-        {/* braid over shoulder */}
-        <g>
-          {[0, 1, 2, 3, 4, 5].map((i) => (
-            <ellipse key={i} cx={262 + i * 3} cy={250 + i * 20} rx="13" ry="12" fill={i % 2 ? L.hair : L.hairLight} stroke="#2b1d12" strokeWidth="1" />
-          ))}
-          <path d="M276 360 l-4 24 l10 -2z" fill={L.hair} />
-          <rect x="268" y="356" width="16" height="6" rx="2" fill="#c9a24a" />
-          {/* feathers tied to braid */}
-          <path d="M280 362 c18 10 22 28 18 44 c-10 -10 -18 -26 -18 -44z" fill="#5e9e96" stroke="#2f5f5c" strokeWidth="1" />
-          <path d="M276 362 c6 16 4 32 -4 44 c-4 -14 -2 -30 4 -44z" fill="#fbf5e6" stroke="#a08b6a" strokeWidth="1" />
+        {/* front locks tumbling over the shoulders, caramel at the ends */}
+        <path d="M146 200 C130 240 138 270 126 300 C114 330 118 370 136 398 C146 410 160 404 158 390 C150 366 160 344 156 318 C152 292 160 262 158 236 C156 222 152 210 146 200Z" fill={`url(#${id}-hair)`} stroke="#2b1d12" strokeOpacity="0.35" strokeWidth="1" />
+        <path d="M254 200 C270 240 262 270 274 300 C286 330 282 370 264 398 C254 410 240 404 242 390 C250 366 240 344 244 318 C248 292 240 262 242 236 C244 222 248 210 254 200Z" fill={`url(#${id}-hair)`} stroke="#2b1d12" strokeOpacity="0.35" strokeWidth="1" />
+        <g fill="none" strokeLinecap="round" strokeWidth="2.4">
+          <path d="M142 236 C134 266 146 284 134 312 C124 336 132 362 142 384" stroke={L.hairLight} />
+          <path d="M258 236 C266 266 254 284 266 312 C276 336 268 362 258 384" stroke={L.hairLight} />
+          <path d="M120 300 C110 330 116 360 126 388" stroke={L.hairEnd} opacity="0.8" />
+          <path d="M280 300 C290 330 284 360 274 388" stroke={L.hairEnd} opacity="0.8" />
         </g>
-        {/* brows: knowing, one arched */}
-        <path d="M158 188 Q174 178 192 184" fill="none" stroke={L.hair} strokeWidth="4.5" strokeLinecap="round" />
-        <path d="M208 182 Q226 170 244 182" fill="none" stroke={L.hair} strokeWidth="4.5" strokeLinecap="round" />
-        <Eye x={176} y={206} color={L.eyes} />
-        <Eye x={226} y={205} color={L.eyes} />
-        {/* lashes */}
-        <path d="M163 200 l-5 -4 M240 199 l5 -4" stroke="#2b1d12" strokeWidth="2" strokeLinecap="round" />
+        <Brows mood={mood} hero="arty" color={L.hair} />
+        <Eyes mood={mood} lx={176} ly={206} rx={226} ry={205} color={L.eyes} lashes lid={L.skinShade} />
         {/* nose */}
         <path d="M201 214 Q198 232 193 237 Q201 243 208 238" fill="none" stroke={L.skinShade} strokeWidth="2.4" strokeLinecap="round" />
         {/* freckles */}
@@ -341,9 +490,7 @@ export function ArtyPortrait({ className, crop = false, ...rest }: { className?:
         ))}
         <ellipse cx="168" cy="240" rx="12" ry="7" fill="#d97a6a" opacity="0.25" />
         <ellipse cx="234" cy="240" rx="12" ry="7" fill="#d97a6a" opacity="0.25" />
-        {/* knowing half-smile */}
-        <path d="M182 258 Q200 268 220 256" fill="none" stroke="#7a3328" strokeWidth="3" strokeLinecap="round" />
-        <path d="M180 257 q-3 -2 -4 -5" fill="none" stroke="#7a3328" strokeWidth="2" strokeLinecap="round" />
+        <Mouth mood={mood} x={201} y={258} color="#7a3328" />
         {/* feather hair clip */}
         <g transform="translate(230 136) rotate(30)">
           <path d="M0 0 c10 -12 26 -14 36 -10 c-8 8 -22 12 -36 10z" fill="#c9a24a" stroke="#7d5f1f" strokeWidth="1" />

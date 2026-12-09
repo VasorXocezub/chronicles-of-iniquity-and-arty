@@ -4,7 +4,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { BookOpen, ChevronRight, Lock, RotateCcw, Sparkles } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
-import { ChapterScene } from "@/components/art/ChapterScenes";
+import { ChapterScene, type SceneBeat } from "@/components/art/ChapterScenes";
 import { SPEAKER_NAMES, SpeakerAvatar } from "@/components/art/Creatures";
 import { ItemIcon } from "@/components/art/ItemIcon";
 import { Atmosphere } from "@/components/ui/Atmosphere";
@@ -12,12 +12,14 @@ import { Divider, Parchment } from "@/components/ui/Ornaments";
 import { Modal } from "@/components/ui/Modal";
 import { OrnateButton, OrnateLink } from "@/components/ui/OrnateButton";
 import { DiceRoller, type RollOutcome } from "@/components/game/DiceRoller";
+import { HeroStage } from "@/components/game/HeroStage";
 import { useGame } from "@/components/game/Providers";
 import { useAmbience } from "@/components/game/useAmbience";
 import { CHAPTERS, getChapter } from "@/content/chapters";
 import { ITEMS } from "@/content/catalog";
 import { ABILITY_NAMES, ARTY_CLASSES, HEROES, INIQUITY_CLASSES, modifier } from "@/content/heroes";
 import { isChapterUnlocked, meetsRequirement, resolveText } from "@/lib/game";
+import { stageMoods } from "@/lib/mood";
 import type { Ambience } from "@/lib/audio";
 import { sound } from "@/lib/audio";
 import type { Choice, SceneKey } from "@/lib/types";
@@ -81,11 +83,25 @@ export function ChapterPlayer({ chapterId }: { chapterId: string }) {
   const revealed = rev.node === nodeId ? rev.n : 1;
   const [rolling, setRolling] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [flash, setFlash] = useState<{ kind: "nat20" | "good" | "bad" | "nat1"; k: number } | null>(null);
   const logRef = useRef<HTMLDivElement>(null);
   useAmbience(AMBIENCE[chapter.scene]);
 
   const lines = useMemo(() => (node ? node.lines.filter((l) => !l.when || l.when(state)) : []), [node, state]);
   const allShown = revealed >= lines.length;
+
+  /* ---- who is on stage, and how do they look right now ---- */
+  const current = node ? lines[Math.max(0, revealed - 1)] : undefined;
+  const currentText = current ? resolveText(current.text, state) : "";
+  const together = Boolean(state.flags.emoted_together) || nodeId === "c1-loot-dance";
+  const moods = stageMoods(current, currentText, together);
+  const npc = current && current.speaker !== "narrator" && current.speaker !== "iniquity" && current.speaker !== "arty" ? current.speaker : undefined;
+  const loot = (nodeId === "c1-loot" && revealed >= 2) || (nodeId === "c1-meet-loot" && revealed >= 2 && revealed <= 4);
+  const beat: SceneBeat = {
+    crumbleAwake: chapter.scene === "cave" && !!nodeId && nodeId !== "c5-start",
+    goose: chapter.scene === "forest" && !!nodeId?.startsWith("c3-goose"),
+    lit: chapter.scene === "jinglevale" && ((!!nodeId && (nodeId === "c6-spark" || nodeId === "c6-final" || nodeId.startsWith("c6-ending"))) || (!nodeId && completed)),
+  };
 
   useEffect(() => {
     logRef.current?.scrollTo({ top: logRef.current.scrollHeight, behavior: "smooth" });
@@ -120,6 +136,7 @@ export function ChapterPlayer({ chapterId }: { chapterId: string }) {
     const r = node!.roll!;
     const next = o.natural === 20 && r.nat20 ? r.nat20 : o.natural === 1 && r.nat1 ? r.nat1 : o.success ? r.success : r.failure;
     setRolling(false);
+    setFlash({ kind: o.natural === 20 ? "nat20" : o.natural === 1 ? "nat1" : o.success ? "good" : "bad", k: Date.now() });
     dispatch({ type: "ROLL_RESULT", natural: o.natural, chapterId, nodeId: node!.id, nextId: next });
   };
 
@@ -169,7 +186,35 @@ export function ChapterPlayer({ chapterId }: { chapterId: string }) {
 
   return (
     <div className="relative h-dvh min-h-[600px] overflow-hidden bg-midnight-950">
-      <ChapterScene scene={chapter.scene} eggs={eggs} />
+      <div
+        key={flash?.kind === "nat1" ? `shake-${flash.k}` : "scene"}
+        className={`absolute inset-0 ${flash?.kind === "nat1" ? "screen-shake" : ""} ${chapter.scene === "jinglevale" ? (beat.lit ? "scene-lit" : "scene-grey") : ""}`}
+        data-testid="scene-wrap"
+        data-beat={Object.entries(beat).filter(([, v]) => v).map(([k]) => k).join(" ")}
+      >
+        <ChapterScene scene={chapter.scene} eggs={eggs} beat={beat} />
+      </div>
+      {/* dice result flash */}
+      <AnimatePresence>
+        {flash && (
+          <motion.div
+            key={flash.k}
+            className="pointer-events-none absolute inset-0 z-[15]"
+            data-testid="dice-flash"
+            data-kind={flash.kind}
+            style={{
+              background:
+                flash.kind === "nat20" || flash.kind === "good"
+                  ? "radial-gradient(circle at 50% 45%, rgba(245,228,179,0.75), rgba(201,162,74,0.25) 45%, transparent 75%)"
+                  : "radial-gradient(circle at 50% 45%, rgba(140,58,70,0.7), rgba(110,42,53,0.3) 45%, transparent 75%)",
+            }}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: [0, flash.kind === "nat20" || flash.kind === "nat1" ? 1 : 0.7, 0] }}
+            transition={{ duration: flash.kind === "nat20" || flash.kind === "nat1" ? 1.6 : 1 }}
+            onAnimationComplete={() => setFlash((f) => (f && f.k === flash.k && f.kind !== "nat1" ? null : f))}
+          />
+        )}
+      </AnimatePresence>
       {chapter.scene !== "tavern" && chapter.scene !== "cave" && <Atmosphere snow={chapter.scene === "realm" ? 0 : 110} motes={22} warm={chapter.scene === "jinglevale"} />}
       {(chapter.scene === "tavern" || chapter.scene === "cave") && <Atmosphere snow={0} motes={30} warm />}
 
@@ -211,6 +256,7 @@ export function ChapterPlayer({ chapterId }: { chapterId: string }) {
       {node && (
         <div className="absolute inset-x-0 bottom-0 z-20 flex justify-center px-2 pb-2 sm:px-6 sm:pb-6">
           <motion.div key={chapterId} initial={{ y: 40, opacity: 0 }} animate={{ y: 0, opacity: 1 }} className="w-full max-w-4xl">
+            <HeroStage moods={moods} npc={npc} loot={loot} />
             <Parchment className="px-4 pb-4 pt-5 sm:px-8 sm:pb-6 sm:pt-7">
               <div ref={logRef} className="max-h-[38vh] space-y-3 overflow-y-auto pr-1 scroll-thin sm:max-h-[34vh]" aria-live="polite">
                 <AnimatePresence initial={false}>
