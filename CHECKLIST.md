@@ -1,0 +1,75 @@
+# Implemented & Tested Functionality
+
+**How it was tested (9 December 2026):** production build (`next build`), TypeScript and ESLint clean, then automated play-throughs in headless Chrome driving the real UI (clicking buttons, rolling dice, choosing options) on **desktop (1440×900)** and **mobile (390×844)**, plus screenshots of every screen. The SQL migration and sync function were run against a local PostgreSQL 16 with a stubbed `auth` schema.
+
+Legend: ✅ implemented and tested · 🟡 implemented, needs your live credentials or ears to verify
+
+## Opening experience
+- ✅ Full-screen illustrated kingdom: aurora, moon, mountains, castle with glowing windows, village, lanterns, festive tree
+- ✅ Falling snow and floating magical particles (canvas; pauses when the tab is hidden)
+- ✅ Animated title, subtitle and tagline; no navigation bar on this screen
+- ✅ Ornate **Start Adventure** button and book-opening transition into the story
+- ✅ **Skip animation** button (remembered for the session)
+- ✅ Returning players see **Continue the Adventure** / **Return to the Treasure**
+- ✅ Hidden goose; secret glowing castle window
+
+## The Heroes
+- ✅ Original layered SVG portraits for Iniquity and Arty (no emoji, no stick figures)
+- ✅ Parchment character sheets: class, level, six attributes with modifiers and hover notes, strengths, weaknesses, inventory with tooltips (hover, tap or keyboard focus), special ability, personality, quote
+- ✅ **Configurable classes** (Iniquity: Bard / Rogue / Warlock / Ranger; Arty: Ranger / Sorcerer / Bard / Cleric). The chosen class changes the title, ability and dice bonus, and appears in the story
+- ✅ Redacted alias Easter egg (unlocks *Fleefer Detected*); hidden goose
+
+## World Map
+- ✅ Illustrated map: the Kingdom of Iniquity (Canada-inspired), the Realm of Arty (South Africa-inspired), Jinglevale in between, the Sea of Ping
+- ✅ Mountains, forests, castles, taverns, dragon territory, sea serpent, maelstrom, compass rose
+- ✅ 17 clickable markers with lore (two with extra hidden secrets); visit tracking unlocks *Cartographer of Nonsense*
+- ✅ Animated travel routes from both realms to Jinglevale
+- ✅ Secrets: message in a bottle, buried X-marks-the-spot chest (gives an item), sleeping dragon doodle with rotating lines, hidden goose
+- ✅ Scrolls sideways on small screens; lore card docks to the bottom on mobile
+
+## The story: six chapters
+- ✅ Chapter 1 *The Accidental Fellowship*, 2 *The Tavern of Questionable Decisions*, 3 *The Forest of Terrible Ideas*, 4 *The Mountain of Mild Inconvenience*, 5 *The Dragon Who Just Wants a Nap*, 6 *Christmas in Jinglevale*
+- ✅ Each chapter has its own full-scene illustration, title card, and speaker portraits for every character
+- ✅ Chapters unlock in order; locked chapters show a sealed page
+- ✅ Completed chapters can be replayed
+- ✅ Nicknames used naturally (Birdie, Bra, Bro / Ian, Bro, Fleefer, Good Boy); platonic friendship throughout
+
+## Real interactivity
+- ✅ **Dialogue choices** that set flags and change later dialogue (for example Chapter 4's campfire line depends on whether you licked the mushroom in Chapter 3)
+- ✅ **Three different endings**, decided by choices and the Heart/Chaos balance. All three were reached in automated play-throughs:
+  - *heartfelt* (desktop, first-choice path)
+  - *heartfelt* via a different route with different items (mobile, second-choice path)
+  - *chaotic*, the goose is crowned king (desktop, third-choice path)
+  - *barely* is the fallback when neither balance is strong
+- ✅ **Animated d20** with rolling animation, cryptographically random 1–20, natural 1 and natural 20 effects, modifiers from attributes plus class key-ability bonus, item bonuses, success and failure branches
+- ✅ **Inventory** (the Satchel): 13 collectable items with illustrations, rarity, description and lore; items unlock or consume choices (biscuit, potion, snack, permission slip, sword)
+- ✅ **Quest log** with active and completed main and side quests, chapter list, Heart and Chaos meters, dice stats
+- ✅ **Achievements**: 16, including all the requested ones (Professional Menace, Birdie's Patience Has Limits, Good Boy Behaviour, Fleefer Detected, Master of Questionable Decisions, The Goose Incident, Christmas Saved (Barely)), plus hidden ones
+- ✅ **Easter eggs**: 5 hidden geese across the site, suspicious tavern menu, message in a bottle, sleeping dragon, mysterious self-writing book, hidden treasure chest, glowing castle window, and the secret words `fleefer`, `birdie` and `honk` typed anywhere
+- ✅ Toast notifications for items, achievements and secrets (top of screen on mobile so they never cover buttons)
+
+## Secret Christmas ending
+- ✅ `/treasure` shows a chained, locked chest until all six chapters are complete. The letter text isn't shown anywhere before then
+- ✅ After completion: animated chest opening with light beams, then an unrolling illustrated scroll letter with both portraits, holly, wax seal, string lights, snow and warm glow
+- ✅ Letter content covers everything requested and is signed *Your favourite Birdie, Arty ♡*. Edit it in `src/content/letter.ts`
+
+## Saving & backend
+- ✅ Guest mode: no login required; progress auto-saves to `localStorage` and survives reloads
+- ✅ Settings: reset progress (with confirmation)
+- ✅ Supabase migration applies cleanly; `sync_game_state` correctly fills `game_saves`, `profiles`, `chapter_progress`, `inventory_items`, `achievements_unlocked`, `story_choices`; running it twice is safe; RLS hides one player's rows from another
+- 🟡 Live cloud sync with a real Supabase project (anonymous sign-in, debounced sync, newest-save-wins on load, email link/restore). The code paths are built and handle failures gracefully, but they need your project URL and anon key to test end to end
+- ✅ Only the public anon key is ever referenced; there is no service-role key anywhere
+
+## Audio
+- ✅ Nothing plays until the visitor presses the speaker button; the setting is remembered
+- ✅ Synthesised sound effects: dice, page turns, chest creak and chimes, achievement fanfare, natural 20 and natural 1 stings, goose honks
+- ✅ Ambient beds per scene: winter wind, fireplace crackle, tavern murmur, original music-box melody; can be turned off separately in Settings
+- 🟡 Sound quality is a matter of taste. The audio code runs without errors, but a headless browser can't listen to it, so please give it a listen
+
+## Quality
+- ✅ Responsive: desktop, tablet and mobile layouts checked
+- ✅ Reduced motion: follows the device setting, with an in-game override (Settings → Motion); dice, title and book animations shorten or skip
+- ✅ Keyboard accessible: every hidden object, marker and button is focusable; modals trap focus and close on Escape; skip-to-content link
+- ✅ Loading state while the save is read, friendly error page, and a themed 404
+- ✅ No browser console errors during full play-throughs
+- ✅ `robots: noindex` so the gift stays private

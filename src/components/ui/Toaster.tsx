@@ -56,7 +56,7 @@ function ToastCard({ t, onDismiss }: { t: Toast; onDismiss: (id: string) => void
 
 export function Toaster({ toasts, onDismiss }: { toasts: Toast[]; onDismiss: (id: string) => void }) {
   return (
-    <div className="pointer-events-none fixed bottom-4 left-3 z-[60] flex flex-col gap-2 sm:left-5" aria-live="polite" role="status">
+    <div className="pointer-events-none fixed inset-x-3 top-14 z-[60] flex flex-col items-center gap-2 sm:inset-x-auto sm:bottom-4 sm:left-5 sm:top-auto sm:items-start" aria-live="polite" role="status">
       <AnimatePresence initial={false}>
         {toasts.map((t) => (
           <ToastCard key={t.id} t={t} onDismiss={onDismiss} />

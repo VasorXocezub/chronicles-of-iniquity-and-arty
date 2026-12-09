@@ -90,13 +90,14 @@ export function ChapterPlayer({ chapterId }: { chapterId: string }) {
     logRef.current?.scrollTo({ top: logRef.current.scrollHeight, behavior: "smooth" });
   }, [revealed, nodeId]);
 
-  const begin = () => {
+  const begin = (force = false) => {
+    if (!force && nodeId) return; // title card is fading out; ignore double clicks
     sound.play("page");
     dispatch({ type: "GOTO_NODE", chapterId, nodeId: chapter.start });
   };
   const replay = () => {
     dispatch({ type: "RESTART_CHAPTER", chapterId });
-    window.setTimeout(begin, 0);
+    window.setTimeout(() => begin(true), 0);
   };
   const advanceLine = () => {
     sound.play("click");
@@ -196,7 +197,7 @@ export function ChapterPlayer({ chapterId }: { chapterId: string }) {
               <p className="mx-auto mt-3 max-w-xl font-fell text-lg italic text-cream/90 sm:text-xl">{chapter.subtitle}</p>
               <p className="mt-4 font-fell text-base text-gold-200/80">{chapter.epigraph}</p>
               <div className="mt-8 flex flex-col items-center gap-3">
-                <OrnateButton onClick={begin} className="text-base">
+                <OrnateButton onClick={() => begin()} className="text-base">
                   {completed ? "Play it again" : "Turn the page"} <ChevronRight className="h-4 w-4" />
                 </OrnateButton>
               </div>

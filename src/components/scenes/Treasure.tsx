@@ -61,7 +61,7 @@ function Letter() {
       animate={{ opacity: 1, scaleY: 1, y: 0 }}
       transition={{ duration: reduce ? 0.2 : 1.2, ease: [0.2, 0.8, 0.2, 1] }}
       style={{ transformOrigin: "top center" }}
-      className="parchment relative mx-auto w-full max-w-2xl px-6 pb-12 pt-14 sm:px-14"
+      className="parchment relative mx-auto w-full max-w-2xl px-6 pb-12 pt-14 text-left sm:px-14"
       aria-label="A letter from Arty"
     >
       {/* scroll rods */}
@@ -92,7 +92,7 @@ function Letter() {
       </motion.div>
       <Divider tone="ink" className="my-5" />
 
-      <motion.p initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: d(1) }} className="font-script text-4xl text-burgundy-800 sm:text-5xl">
+      <motion.p initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: d(1) }} className="text-left font-script text-4xl text-burgundy-800 sm:text-5xl">
         {LETTER.greeting}
       </motion.p>
       <div className="mt-4 space-y-4">

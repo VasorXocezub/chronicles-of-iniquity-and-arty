@@ -173,6 +173,7 @@ export function Castle({ x, y, s = 1, color = "#2a4268", trim = "#1c2f4f", glow 
       ))}
       <path d="M-20 0 v-40 a20 20 0 0 1 40 0 v40z" fill="#0c1526" />
       <path d="M-20 -40 a20 20 0 0 1 40 0" fill="none" stroke="#c9a24a" strokeWidth="2" />
+      <path d="M-120 -92 h240" stroke="#f7fbff" strokeWidth="3" strokeLinecap="round" opacity="0.8" />
       {tower(-120, 0, 44, 150, "l")}
       {tower(120, 0, 44, 150, "r")}
       {tower(-55, -60, 34, 110, "ml")}
@@ -192,8 +193,6 @@ export function Castle({ x, y, s = 1, color = "#2a4268", trim = "#1c2f4f", glow 
           <rect x="-7" y="-210" width="14" height="20" rx="7" fill="#fff1c2" />
         </g>
       )}
-      {/* snow on walls */}
-      <path d="M-124 -80 h248" stroke="#f7fbff" strokeWidth="4" strokeLinecap="round" />
     </g>
   );
 }
@@ -215,13 +214,17 @@ export function Mountains({ y, color, snow = true, seed = 1, peaks = 7, height =
           if (i % 2 === 0) return null;
           const [lx, ly] = pts[i - 1];
           const [rx, ry] = pts[i + 1] ?? [x + 60, py + 60];
-          const f = 0.32;
+          const f = 0.3;
           const a = [x + (lx - x) * f, py + (ly - py) * f];
           const b = [x + (rx - x) * f, py + (ry - py) * f];
+          const lerp = (t: number) => [b[0] + (a[0] - b[0]) * t, b[1] + (a[1] - b[1]) * t];
+          const m1 = lerp(0.3);
+          const m2 = lerp(0.55);
+          const m3 = lerp(0.8);
           return (
             <path
               key={i}
-              d={`M${a[0]} ${a[1]} L${x} ${py} L${b[0]} ${b[1]} L${b[0] - (b[0] - x) * 0.4} ${b[1] - 8} L${x + (a[0] - x) * 0.2} ${a[1] + 10} L${a[0] + (x - a[0]) * 0.5} ${a[1] - 4}Z`}
+              d={`M${a[0]} ${a[1]} L${x} ${py} L${b[0]} ${b[1]} L${m1[0]} ${m1[1] - 12} L${m2[0]} ${m2[1] + 4} L${m3[0]} ${m3[1] - 10}Z`}
               fill="#f7fbff"
               opacity="0.9"
             />

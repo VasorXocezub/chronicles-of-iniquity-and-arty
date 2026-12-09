@@ -21,7 +21,8 @@ function BookTransition({ onDone }: { onDone: () => void }) {
   return (
     <motion.div className="fixed inset-0 z-50 grid place-items-center bg-midnight-950/70" initial={{ opacity: 0 }} animate={{ opacity: 1 }} style={{ perspective: 1800 }}>
       <motion.div
-        className="relative h-[min(78vh,640px)] w-[min(92vw,900px)]"
+        className="relative"
+        style={{ height: "min(78vh, 640px)", width: "min(92vw, 900px)" }}
         initial={{ scale: 0.7, y: 60 }}
         animate={{ scale: [0.7, 1, 1, 2.4], y: [60, 0, 0, 0], opacity: [1, 1, 1, 0] }}
         transition={{ duration: 3, times: [0, 0.25, 0.7, 1], ease: "easeInOut" }}

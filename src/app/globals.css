@@ -62,7 +62,6 @@ body {
 
 /* ---------- Parchment ---------- */
 .parchment {
-  position: relative;
   color: var(--color-ink);
   background-color: #efe2c2;
   background-image:
@@ -83,7 +82,6 @@ body {
 
 /* Ornamental double gold border */
 .ornate-frame {
-  position: relative;
 }
 .ornate-frame::before {
   content: "";

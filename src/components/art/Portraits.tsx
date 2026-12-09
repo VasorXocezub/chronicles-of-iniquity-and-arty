@@ -351,7 +351,7 @@ export function ArtyPortrait({ className, crop = false, ...rest }: { className?:
         </g>
 
         {/* ---- Sunbird on shoulder ---- */}
-        <g transform="translate(96 330)" className="bob">
+        <g transform="translate(96 330)"><g className="bob">
           <path d="M0 18 c0 -14 14 -22 28 -18 c10 3 14 12 12 20 c-6 8 -30 10 -40 -2z" fill="#336b4a" stroke="#12261b" strokeWidth="1.2" />
           <path d="M6 20 c8 2 20 2 30 -2 c-2 8 -14 12 -24 10z" fill="#8c3a46" />
           <path d="M-14 26 l16 -6 l-2 8z" fill="#1b3a29" />
@@ -360,7 +360,7 @@ export function ArtyPortrait({ className, crop = false, ...rest }: { className?:
           <circle cx="33.7" cy="1.3" r="0.7" fill="#fff" />
           <path d="M38 5 q12 4 18 14 q-10 -4 -18 -8z" fill="#2b1d12" />
           <path d="M14 30 v8 M22 30 v8" stroke="#2b1d12" strokeWidth="1.5" />
-        </g>
+        </g></g>
       </g>
       <ArchFrame id={id} />
     </svg>

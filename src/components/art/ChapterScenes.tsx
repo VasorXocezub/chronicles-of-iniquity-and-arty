@@ -19,7 +19,7 @@ const Frame = ({ children, sky }: { children: React.ReactNode; sky: [string, str
     </defs>
     <rect width="1600" height="900" fill={`url(#sky-${sky.join("")})`} />
     {children}
-    <rect width="1600" height="900" fill="url(#vignette)" />
+    <rect width="1600" height="900" fill="url(#vignette)" pointerEvents="none" />
   </svg>
 );
 
@@ -43,7 +43,7 @@ function RealmScene() {
         [560, 300, 0.55],
         [1100, 280, 0.6],
       ].map(([x, y, s], i) => (
-        <g key={i} transform={`translate(${x} ${y}) scale(${s})`} className="bob" style={{ animationDelay: `${i * 0.8}s`, animationDuration: `${6 + i}s` }}>
+        <g key={i} transform={`translate(${x} ${y}) scale(${s})`}><g className="bob" style={{ animationDelay: `${i * 0.8}s`, animationDuration: `${6 + i}s` }}>
           <path d="M-140 0 C-120 -30 120 -30 140 0 C110 40 60 120 0 160 C-60 120 -110 40 -140 0Z" fill="#4a3624" />
           <path d="M-140 0 C-110 50 -60 110 0 160" fill="none" stroke="#2b1d12" strokeWidth="4" />
           <path d="M-145 0 C-120 -34 120 -34 145 0 C100 10 -100 10 -145 0Z" fill="#336b4a" />
@@ -60,10 +60,10 @@ function RealmScene() {
           )}
           {/* waterfall */}
           {i === 1 && <path d="M90 10 C92 60 88 110 92 180" stroke="#9fd0c6" strokeWidth="8" opacity="0.6" />}
-        </g>
+        </g></g>
       ))}
       {/* the flying omnibus */}
-      <g transform="translate(1180 150)" className="bob">
+      <g transform="translate(1180 150)"><g className="bob">
         <ellipse cx="0" cy="-60" rx="90" ry="70" fill="#5e9e96" stroke="#1d3d3a" strokeWidth="3" />
         <path d="M-90 -60 C-60 -40 60 -40 90 -60" fill="none" stroke="#c9a24a" strokeWidth="4" />
         <path d="M-60 -10 L-50 30 M60 -10 L50 30 M0 10 L0 30" stroke="#2b1d12" strokeWidth="2" />
@@ -74,7 +74,7 @@ function RealmScene() {
         <circle cx="-50" cy="92" r="10" fill="#2b1d12" />
         <circle cx="50" cy="92" r="10" fill="#2b1d12" />
         <path d="M-80 66 h160" stroke="#c9a24a" strokeWidth="3" />
-      </g>
+      </g></g>
       {/* two tiny gliders */}
       <g transform="translate(700 200)">
         <path d="M0 0 l40 -10 l-12 14z" fill="#8c3a46" />

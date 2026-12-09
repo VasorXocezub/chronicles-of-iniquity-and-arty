@@ -3,7 +3,7 @@
 export default function Error({ error, reset }: { error: Error & { digest?: string }; reset: () => void }) {
   return (
     <div className="grid min-h-dvh place-items-center bg-midnight-950 px-4 text-center">
-      <div className="parchment ornate-frame max-w-md p-10">
+      <div className="parchment ornate-frame relative max-w-md p-10">
         <h1 className="font-display text-3xl text-burgundy-800">A Spell Misfired</h1>
         <p className="mt-3 font-fell text-lg italic text-ink-soft">
           Something went wrong. (It was probably the goose.) Your progress is saved in this browser, so nothing is lost.

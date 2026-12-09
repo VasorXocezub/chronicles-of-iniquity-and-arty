@@ -95,11 +95,11 @@ export function WorldMapArt({
       {/* aurora above */}
       <path d="M80 120 C180 80 280 140 380 100 S520 90 560 120" fill="none" stroke="#5e9e96" strokeWidth="10" opacity="0.35" />
       <path d="M90 140 C190 100 290 160 390 120" fill="none" stroke="#9fd0c6" strokeWidth="6" opacity="0.35" />
-      {[[300, 190, 1.2], [340, 180, 1.4], [380, 200, 1.1], [260, 210, 0.9], [420, 230, 1], [460, 260, 0.9]].map(([x, y, s], i) => (
+      {[[300, 240, 1.2], [340, 230, 1.4], [380, 250, 1.1], [260, 260, 0.9], [420, 280, 1], [460, 300, 0.9]].map(([x, y, s], i) => (
         <Peak key={i} x={x} y={y} s={s} />
       ))}
       {Array.from({ length: 34 }).map((_, i) => (
-        <Tree key={i} x={60 + rand(i, 8) * 160} y={220 + rand(i, 9) * 120} s={0.9 + rand(i, 10) * 0.5} />
+        <Tree key={i} x={60 + rand(i, 8) * 160} y={240 + rand(i, 9) * 120} s={0.9 + rand(i, 10) * 0.5} />
       ))}
       {Array.from({ length: 14 }).map((_, i) => (
         <Tree key={`b${i}`} x={240 + rand(i, 11) * 200} y={480 + rand(i, 12) * 40} s={0.8} />
@@ -223,12 +223,12 @@ export function WorldMapArt({
 
       {/* ===== secrets ===== */}
       <Hotspot label="A message in a bottle bobbing in the sea" onActivate={onBottle}>
-        <g transform="translate(860 880) rotate(-20)" className="bob">
+        <g transform="translate(860 880) rotate(-20)"><g className="bob">
           <circle r="22" fill="#fff6d5" opacity="0.001" />
           <path d="M-14 -6 h20 c6 0 10 3 10 6 s-4 6 -10 6 h-20z" fill="#9fd0c6" fillOpacity="0.7" stroke="#1d3d3a" strokeWidth="1.5" />
           <rect x="16" y="-3" width="8" height="6" fill="#8a5a2b" />
           <path d="M-10 -2 h14" stroke="#efe2c2" strokeWidth="3" />
-        </g>
+        </g></g>
       </Hotspot>
       <Hotspot label="A faint X marked on the map" onActivate={onChest}>
         <g transform="translate(1520 640)">

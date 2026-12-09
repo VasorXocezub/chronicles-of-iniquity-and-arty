@@ -32,8 +32,8 @@ export const MARKERS: MapMarker[] = [
   },
   {
     id: "mount-sorry",
-    x: 330,
-    y: 175,
+    x: 345,
+    y: 215,
     title: "Mount Sorry",
     realm: "iniquity",
     kind: "mountain",
@@ -42,7 +42,7 @@ export const MARKERS: MapMarker[] = [
   {
     id: "moose-woods",
     x: 120,
-    y: 270,
+    y: 300,
     title: "The Moosewood",
     realm: "iniquity",
     kind: "forest",
