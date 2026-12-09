@@ -305,3 +305,13 @@ html[data-motion="reduced"] *::after {
 .goose-runner[data-dir="left"] .goose-sprite { animation-name: goose-waddle-left; }
 @keyframes goose-waddle { from { transform: rotate(-6deg); } to { transform: rotate(6deg) translateY(-3px); } }
 @keyframes goose-waddle-left { from { transform: scaleX(-1) rotate(-6deg); } to { transform: scaleX(-1) rotate(6deg) translateY(-3px); } }
+
+/* ---- weather ---- */
+.mist-band { background: radial-gradient(ellipse at center, rgba(215,235,230,.5), transparent 70%); filter: blur(8px); animation: mist-drift 22s ease-in-out infinite alternate; }
+.mist-slow { animation-duration: 34s; animation-direction: alternate-reverse; }
+@keyframes mist-drift { from { transform: translateX(-8%); } to { transform: translateX(8%); } }
+.gust { background: linear-gradient(100deg, transparent 20%, rgba(240,248,255,.35) 45%, transparent 70%); background-size: 250% 100%; animation: gust 5.5s ease-in-out infinite; }
+@keyframes gust { 0% { background-position: 120% 0; opacity: 0; } 30% { opacity: 1; } 70% { opacity: .8; } 100% { background-position: -120% 0; opacity: 0; } }
+.sunrise { background: radial-gradient(ellipse at 50% 100%, rgba(255,200,120,.45), rgba(255,150,110,.18) 40%, transparent 70%); animation: sunrise 9s ease-out both; }
+.sunrise-high { background: radial-gradient(ellipse at 70% 0%, rgba(255,236,180,.5), transparent 65%); }
+@keyframes sunrise { from { opacity: 0; transform: translateY(12%); } to { opacity: 1; transform: translateY(0); } }

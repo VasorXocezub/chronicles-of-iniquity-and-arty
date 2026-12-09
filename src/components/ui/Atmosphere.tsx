@@ -13,7 +13,7 @@ function prefersReduced() {
  * Falling snow plus drifting magical motes, drawn on a single canvas.
  * Pauses when the tab is hidden; freezes into a still frame for reduced motion.
  */
-export function Atmosphere({ snow = 120, motes = 26, warm = false, className = "" }: { snow?: number; motes?: number; warm?: boolean; className?: string }) {
+export function Atmosphere({ snow = 120, motes = 26, warm = false, wind = 0, speed = 1, className = "" }: { snow?: number; motes?: number; warm?: boolean; wind?: number; speed?: number; className?: string }) {
   const ref = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
@@ -57,12 +57,14 @@ export function Atmosphere({ snow = 120, motes = 26, warm = false, className = "
       t += 0.016;
       for (const f of flakes) {
         if (animate) {
-          f.y += f.vy;
-          f.x += Math.sin(t * f.sway + f.phase) * 0.35;
+          f.y += f.vy * speed;
+          f.x += Math.sin(t * f.sway + f.phase) * 0.35 + wind * (0.6 + f.r / 3);
           if (f.y > h + 5) {
             f.y = -5;
             f.x = Math.random() * w;
           }
+          if (f.x > w + 10) f.x = -10;
+          else if (f.x < -10) f.x = w + 10;
         }
         ctx.beginPath();
         ctx.fillStyle = `rgba(247,251,255,${0.35 + f.r / 4.5})`;
@@ -115,7 +117,7 @@ export function Atmosphere({ snow = 120, motes = 26, warm = false, className = "
       document.removeEventListener("visibilitychange", onVis);
       window.removeEventListener("resize", onResize);
     };
-  }, [snow, motes, warm]);
+  }, [snow, motes, warm, wind, speed]);
 
   return <canvas ref={ref} className={`pointer-events-none absolute inset-0 h-full w-full ${className}`} aria-hidden />;
 }

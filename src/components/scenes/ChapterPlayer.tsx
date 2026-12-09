@@ -8,13 +8,13 @@ import { BeatScene } from "@/components/art/BeatScenes";
 import { ChapterScene, type SceneBeat } from "@/components/art/ChapterScenes";
 import { SPEAKER_NAMES, SpeakerAvatar } from "@/components/art/Creatures";
 import { ItemIcon } from "@/components/art/ItemIcon";
-import { Atmosphere } from "@/components/ui/Atmosphere";
 import { Divider, Parchment } from "@/components/ui/Ornaments";
 import { Modal } from "@/components/ui/Modal";
 import { OrnateButton, OrnateLink } from "@/components/ui/OrnateButton";
 import { DiceRoller, type RollOutcome } from "@/components/game/DiceRoller";
 import { GooseChase } from "@/components/game/GooseChase";
 import { HeroStage } from "@/components/game/HeroStage";
+import { Weather, weatherFor } from "@/components/game/Weather";
 import { useGame } from "@/components/game/Providers";
 import { useAmbience } from "@/components/game/useAmbience";
 import { useParallax } from "@/components/game/useParallax";
@@ -288,10 +288,7 @@ export function ChapterPlayer({ chapterId }: { chapterId: string }) {
           />
         )}
       </AnimatePresence>
-      <div className="px-atmos pointer-events-none absolute inset-0">
-        {chapter.scene !== "tavern" && chapter.scene !== "cave" && <Atmosphere snow={chapter.scene === "realm" ? 0 : 110} motes={22} warm={chapter.scene === "jinglevale"} />}
-        {(chapter.scene === "tavern" || chapter.scene === "cave") && <Atmosphere snow={0} motes={30} warm />}
-      </div>
+      <Weather kind={weatherFor(chapter.scene, sceneId, !!beat.lit)} />
 
       {/* chapter heading */}
       <div className="pointer-events-none absolute left-3 top-[6.5rem] z-20 max-w-[80vw] sm:left-6 sm:top-5 sm:max-w-[45vw]">
