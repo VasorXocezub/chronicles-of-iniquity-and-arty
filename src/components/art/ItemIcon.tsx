@@ -256,6 +256,16 @@ const ICONS: Record<string, ReactElement> = {
       <circle cx="51" cy="20" r="1.1" fill="#7cf0a0" />
     </g>
   ),
+  "spicy-one": (
+    <g>
+      <circle cx="32" cy="34" r="22" fill="#ff8a3c" opacity="0.22" />
+      <path d="M32 8 C40 20 48 26 46 40 C44 52 36 58 32 58 C28 58 20 52 18 40 C17 30 24 26 26 18 C30 24 30 28 32 30 C34 24 34 16 32 8Z" fill="#e2502c" stroke="#7a1f10" strokeWidth="2" />
+      <path d="M32 26 C37 34 40 38 39 45 C38 51 35 54 32 54 C29 54 26 51 25 45 C25 40 28 37 30 32 C31 35 32 36 33 37 C34 33 34 30 32 26Z" fill="#ffc24a" />
+      <path d="M30 44 q2 4 4 0" stroke="#7a1f10" strokeWidth="1.6" fill="none" />
+      <circle cx="50" cy="16" r="1.6" fill="#ffc24a" />
+      <circle cx="14" cy="22" r="1.2" fill="#ffc24a" />
+    </g>
+  ),
   rusk: (
     <g>
       <rect x="12" y="20" width="40" height="34" rx="4" fill="#3f7f7a" stroke="#1d3d3a" strokeWidth="2" />

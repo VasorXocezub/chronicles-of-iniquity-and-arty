@@ -71,6 +71,13 @@ export const ITEMS: Record<string, Item> = {
     lore: "Geese do not give gifts. This goose does. Be very afraid.",
     rarity: "legendary",
   },
+  "spicy-one": {
+    id: "spicy-one",
+    name: "The Spicy One",
+    description: "Pulled from an Infinity Chest and kept, wisely. Glows hot to the touch. Nobody is quite sure what it does.",
+    lore: "The spicy ones are worth more. Iniquity said so, and for once he was right.",
+    rarity: "legendary",
+  },
   mistletoe: {
     id: "mistletoe",
     name: "The Mistletoe of Mild Importance",
