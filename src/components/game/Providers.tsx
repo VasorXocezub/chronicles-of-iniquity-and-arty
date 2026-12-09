@@ -32,6 +32,9 @@ interface GameCtx {
 }
 
 const EPOCH = "1970-01-01T00:00:00.000Z";
+/* Private preview link for the gift-giver (not linked from anywhere on the site). */
+const PREVIEW_KEY = "peek";
+const PREVIEW_TOKEN = "moonlit-green-claw-0412";
 
 const Ctx = createContext<GameCtx | null>(null);
 
@@ -61,6 +64,12 @@ export function Providers({ children }: { children: ReactNode }) {
   useEffect(() => {
     const local = loadLocal();
     rawDispatch({ type: "LOAD", state: local ?? initialState() });
+    const url = new URL(window.location.href);
+    if (url.searchParams.get(PREVIEW_KEY) === PREVIEW_TOKEN) {
+      rawDispatch({ type: "PREVIEW_UNLOCK" });
+      url.searchParams.delete(PREVIEW_KEY);
+      window.history.replaceState(null, "", url.pathname + url.search + url.hash);
+    }
     // Reading localStorage is a sync with an external system, so setting state here is intended.
     // eslint-disable-next-line react-hooks/set-state-in-effect
     setHydrated(true);

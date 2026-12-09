@@ -1,6 +1,6 @@
 "use client";
 
-import { Backpack, BookOpen, Map, ScrollText, Settings, Trophy, Users, Volume2, VolumeX } from "lucide-react";
+import { Backpack, BookHeart, BookOpen, Lock, Map, ScrollText, Settings, Trophy, Users, Volume2, VolumeX } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState, type ReactNode } from "react";
@@ -79,6 +79,18 @@ export function Hud() {
         </HudButton>
         <HudButton label="The Heroes" href="/heroes" active={path === "/heroes"}>
           <Users className="h-5 w-5" />
+        </HudButton>
+        <HudButton
+          label={state.treasureOpened ? "Book of Memories" : "Book of Memories (sealed until the letter is read)"}
+          href="/memories"
+          active={path === "/memories"}
+        >
+          <BookHeart className={`h-5 w-5 ${state.treasureOpened ? "" : "opacity-50"}`} />
+          {!state.treasureOpened && (
+            <span className="absolute -bottom-1 -right-1 grid h-5 w-5 place-items-center rounded-full border border-gold-300 bg-burgundy-700 text-gold-100">
+              <Lock className="h-3 w-3" aria-hidden />
+            </span>
+          )}
         </HudButton>
         <HudButton label="Satchel" onClick={() => open("inventory")} badge={state.inventory.length || undefined}>
           <Backpack className="h-5 w-5" />

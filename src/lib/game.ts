@@ -111,7 +111,8 @@ export type Action =
   | { type: "GRANT"; effects: Effect[] }
   | { type: "OPEN_TREASURE" }
   | { type: "SETTINGS"; settings: Partial<GameSettings> }
-  | { type: "DEV_COMPLETE" };
+  | { type: "DEV_COMPLETE" }
+  | { type: "PREVIEW_UNLOCK" };
 
 function unlock(s: GameState, id: string) {
   if (!ACHIEVEMENTS[id] || s.achievements[id]) return s;
@@ -263,6 +264,19 @@ function reduceInner(s: GameState, a: Action): GameState {
     case "DEV_COMPLETE": {
       let n: GameState = { ...s, completedChapters: CHAPTERS.map((c) => c.id), questComplete: true, ending: s.ending ?? "barely" };
       n = unlock(n, "christmas-saved");
+      return n;
+    }
+    case "PREVIEW_UNLOCK": {
+      // Private preview for the gift-giver: everything open, without playing through.
+      let n: GameState = {
+        ...s,
+        completedChapters: CHAPTERS.map((c) => c.id),
+        questComplete: true,
+        treasureOpened: true,
+        ending: s.ending ?? "heartfelt",
+      };
+      n = unlock(n, "christmas-saved");
+      n = unlock(n, "real-treasure");
       return n;
     }
   }
