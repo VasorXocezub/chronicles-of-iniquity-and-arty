@@ -1,0 +1,20 @@
+/* Private preview for the gift-giver. Not linked from anywhere on the site. */
+export const PREVIEW_KEY = "peek";
+export const PREVIEW_TOKEN = "moonlit-green-claw-0412";
+const STORE = "chronicles:peek";
+
+/** Remember a valid ?peek= link in this browser; returns true if this browser may preview. */
+export function rememberPreview(): boolean {
+  try {
+    const p = new URL(window.location.href).searchParams.get(PREVIEW_KEY);
+    if (p === PREVIEW_TOKEN) localStorage.setItem(STORE, PREVIEW_TOKEN);
+    return localStorage.getItem(STORE) === PREVIEW_TOKEN;
+  } catch {
+    return false;
+  }
+}
+
+/** Christmas Day, midnight, in the visitor's own time zone. */
+export function unlockTime() {
+  return new Date(2026, 11, 25, 0, 0, 0, 0).getTime();
+}

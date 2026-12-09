@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Caveat, Cinzel, Cinzel_Decorative, Cormorant_Garamond, IM_Fell_English, Pinyon_Script } from "next/font/google";
 import "./globals.css";
 import { Providers } from "@/components/game/Providers";
+import { ChristmasLock } from "@/components/game/ChristmasLock";
 
 const cinzelDeco = Cinzel_Decorative({
   variable: "--font-cinzel-deco",
@@ -64,7 +65,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${cinzelDeco.variable} ${cinzel.variable} ${cormorant.variable} ${fell.variable} ${script.variable} ${hand.variable} h-full`}
     >
       <body className="min-h-full bg-midnight-950 text-cream antialiased">
-        <Providers>{children}</Providers>
+        <Providers>
+          <ChristmasLock>{children}</ChristmasLock>
+        </Providers>
       </body>
     </html>
   );

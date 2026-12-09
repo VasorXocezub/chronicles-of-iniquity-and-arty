@@ -15,6 +15,7 @@ import {
 import { ACHIEVEMENTS, ITEMS } from "@/content/catalog";
 import { initialState, loadLocal, newItems, newlyUnlocked, reducer, saveLocal, type Action } from "@/lib/game";
 import { sound, type Sfx } from "@/lib/audio";
+import { PREVIEW_KEY, PREVIEW_TOKEN } from "@/lib/preview";
 import type { GameState } from "@/lib/types";
 import { isSupabaseConfigured } from "@/lib/supabase/client";
 import { fetchCloudSave, pushCloudSave, type CloudStatus } from "@/lib/supabase/sync";
@@ -32,9 +33,7 @@ interface GameCtx {
 }
 
 const EPOCH = "1970-01-01T00:00:00.000Z";
-/* Private preview link for the gift-giver (not linked from anywhere on the site). */
-const PREVIEW_KEY = "peek";
-const PREVIEW_TOKEN = "moonlit-green-claw-0412";
+
 
 const Ctx = createContext<GameCtx | null>(null);
 
