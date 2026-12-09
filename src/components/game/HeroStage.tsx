@@ -62,7 +62,7 @@ function Figure({ hero, mood, talking, dim, gulp, innerRef }: { hero: HeroId; mo
 type Flight = { k: number; kind: "loot" | "item"; item?: string; from: [number, number]; to: [number, number] };
 
 /** Visual-novel style stage: both heroes react to every line. */
-export function HeroStage({ moods, npc, loot }: { moods: StageMoods; npc?: Speaker; loot?: boolean }) {
+export function HeroStage({ moods, npc, loot, typing = false }: { moods: StageMoods; npc?: Speaker; loot?: boolean; typing?: boolean }) {
   const { state } = useGame();
   const [emoteEgg, setEmoteEgg] = useState(false);
   const stageRef = useRef<HTMLDivElement>(null);
@@ -129,7 +129,7 @@ export function HeroStage({ moods, npc, loot }: { moods: StageMoods; npc?: Speak
   return (
     <div ref={stageRef} className="pointer-events-none relative mb-3 flex items-end justify-between gap-1 px-1 sm:px-4">
       <HeroCard hero="iniquity" mood={ini} active={moods.speaking === "iniquity"} dim={heroTalking && moods.speaking !== "iniquity"} />
-      <Figure hero="iniquity" mood={ini} talking={moods.speaking === "iniquity"} dim={heroTalking && moods.speaking !== "iniquity"} innerRef={iniRef} />
+      <Figure hero="iniquity" mood={ini} talking={typing && moods.speaking === "iniquity"} dim={heroTalking && moods.speaking !== "iniquity"} innerRef={iniRef} />
       <div className="flex min-w-0 flex-1 justify-center">
         <AnimatePresence mode="wait">
           {npc && (
@@ -142,7 +142,7 @@ export function HeroStage({ moods, npc, loot }: { moods: StageMoods; npc?: Speak
           )}
         </AnimatePresence>
       </div>
-      <Figure hero="arty" mood={art} talking={moods.speaking === "arty"} dim={heroTalking && moods.speaking !== "arty"} gulp={gulp} innerRef={artRef} />
+      <Figure hero="arty" mood={art} talking={typing && moods.speaking === "arty"} dim={heroTalking && moods.speaking !== "arty"} gulp={gulp} innerRef={artRef} />
       <HeroCard hero="arty" mood={art} active={moods.speaking === "arty"} dim={heroTalking && moods.speaking !== "arty"} />
 
       {/* loot and new items arcing into Arty's bag */}

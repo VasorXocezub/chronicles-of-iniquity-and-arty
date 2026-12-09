@@ -293,3 +293,7 @@ html[data-motion="reduced"] *::after {
   .px-far { transform: translate(calc(var(--px, 0) * 8px), calc(var(--py, 0) * 5px)); }
   .px-near { transform: translate(calc(var(--px, 0) * -18px), calc(var(--py, 0) * -4px)); }
 }
+
+/* typewriter caret */
+.type-caret { display: inline-block; width: 0.5em; height: 0.9em; margin-left: 2px; vertical-align: -0.1em; border-bottom: 2px solid currentColor; opacity: 0.6; animation: caret 0.8s steps(2) infinite; }
+@keyframes caret { 50% { opacity: 0; } }

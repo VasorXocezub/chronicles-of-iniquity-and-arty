@@ -16,7 +16,7 @@ const RULES: Record<string, [RegExp, BeatSceneKey][]> = {
   tavern: [
     [/^c2-(mags|potion|brew|water)/, "bar"],
     [/^c2-sword/, "cellar"],
-    [/^c2-end/, "street"],
+    [/^c2-(brawl|end)/, "street"],
   ],
   forest: [
     [/^c3-(mushrooms|lick|resist)/, "glade"],

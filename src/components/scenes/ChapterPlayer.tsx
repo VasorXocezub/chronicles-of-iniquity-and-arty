@@ -25,28 +25,52 @@ import { isChapterUnlocked, meetsRequirement, resolveText } from "@/lib/game";
 import { stageMoods } from "@/lib/mood";
 import type { Ambience } from "@/lib/audio";
 import { sound } from "@/lib/audio";
-import type { BeatSceneKey, Choice, SceneKey } from "@/lib/types";
+import type { BeatSceneKey, Choice, SceneKey, Speaker } from "@/lib/types";
+import { useReducedMotion } from "framer-motion";
 
 const ROMAN = ["I", "II", "III", "IV", "V", "VI"];
 const AMBIENCE: Record<SceneKey, Ambience> = { realm: "night", tavern: "tavern", forest: "night", mountain: "wind", cave: "fire", jinglevale: "festive" };
 
 /** Renders *emphasis* in story text. */
-function Rich({ text }: { text: string }) {
-  const parts = text.split(/(\*[^*]+\*)/g);
+function Rich({ text, upto }: { text: string; upto?: number }) {
+  const parts = text.split(/(\*[^*]+\*)/g).map((p) => {
+    const em = p.startsWith("*") && p.endsWith("*");
+    return { em, body: em ? p.slice(1, -1) : p };
+  });
+  const starts = parts.map((_, i) => parts.slice(0, i).reduce((a, q) => a + q.body.length, 0));
+  const limit = upto ?? Infinity;
   return (
     <>
-      {parts.map((p, i) =>
-        p.startsWith("*") && p.endsWith("*") ? (
+      {parts.map(({ em, body }, i) => {
+        const shown = body.slice(0, Math.max(0, limit - starts[i]));
+        if (!shown) return null;
+        return em ? (
           <em key={i} className="font-semibold">
-            {p.slice(1, -1)}
+            {shown}
           </em>
         ) : (
-          <span key={i}>{p}</span>
-        ),
-      )}
+          <span key={i}>{shown}</span>
+        );
+      })}
     </>
   );
 }
+
+/** Visible length of a line once the *emphasis* markers are stripped. */
+const plainLength = (text: string) => text.replace(/\*([^*]+)\*/g, "$1").length;
+
+const VOICES: Record<Speaker, { f: number; type: OscillatorType; level?: number; every: number }> = {
+  narrator: { f: 220, type: "sine", level: 0.03, every: 3 },
+  iniquity: { f: 140, type: "square", level: 0.022, every: 2 },
+  arty: { f: 340, type: "triangle", level: 0.06, every: 2 },
+  wizard: { f: 115, type: "sawtooth", level: 0.018, every: 2 },
+  crumble: { f: 78, type: "sawtooth", level: 0.03, every: 3 },
+  mags: { f: 250, type: "square", level: 0.02, every: 2 },
+  goose: { f: 520, type: "square", level: 0.022, every: 2 },
+  sword: { f: 620, type: "sawtooth", level: 0.014, every: 2 },
+  sprites: { f: 940, type: "sine", level: 0.04, every: 2 },
+  gary: { f: 96, type: "triangle", level: 0.07, every: 3 },
+};
 
 const TAVERN_MENU: ReactNode = (
   <div className="space-y-2 text-center">
@@ -94,7 +118,35 @@ export function ChapterPlayer({ chapterId }: { chapterId: string }) {
   useAmbience(AMBIENCE[chapter.scene]);
 
   const lines = node ? node.lines.filter((l) => !l.when || l.when(state)) : [];
-  const allShown = revealed >= lines.length;
+
+  /* ---- typewriter: the newest line types itself out with its speaker's voice ---- */
+  const systemReduce = useReducedMotion();
+  const instant = state.settings.motion === "reduced" || (state.settings.motion === "system" && !!systemReduce);
+  const typingLine = node ? lines[revealed - 1] : undefined;
+  const typingKey = `${nodeId}-${revealed}`;
+  const typingText = typingLine ? resolveText(typingLine.text, state) : "";
+  const typingLen = plainLength(typingText);
+  const [typed, setTyped] = useState<{ key: string; n: number }>({ key: "", n: 0 });
+  const typedN = instant ? Infinity : typed.key === typingKey ? typed.n : 0;
+  const typingDone = !typingLine || typedN >= typingLen;
+  useEffect(() => {
+    if (instant || !typingLine || typingDone) return;
+    const voice = VOICES[typingLine.speaker] ?? VOICES.narrator;
+    const plain = typingText.replace(/\*([^*]+)\*/g, "$1");
+    const speed = typingLine.speaker === "narrator" ? 16 : 24;
+    let n = 0;
+    const id = window.setInterval(() => {
+      n += 1;
+      const ch = plain[n - 1] ?? "";
+      if (/[a-z0-9]/i.test(ch) && n % voice.every === 0) sound.blip(voice, ch);
+      setTyped({ key: typingKey, n });
+      if (n >= plain.length) window.clearInterval(id);
+    }, speed);
+    return () => window.clearInterval(id);
+  }, [instant, typingLine, typingDone, typingKey, typingText]);
+  const finishTyping = () => setTyped({ key: typingKey, n: typingLen });
+
+  const allShown = revealed >= lines.length && typingDone;
 
   /* ---- who is on stage, and how do they look right now ---- */
   const current = node ? lines[Math.max(0, revealed - 1)] : undefined;
@@ -124,6 +176,10 @@ export function ChapterPlayer({ chapterId }: { chapterId: string }) {
     window.setTimeout(() => begin(true), 0);
   };
   const advanceLine = () => {
+    if (!typingDone) {
+      finishTyping();
+      return;
+    }
     sound.play("click");
     setRev({ node: nodeId, n: Math.min(lines.length, revealed + 1) });
   };
@@ -274,13 +330,14 @@ export function ChapterPlayer({ chapterId }: { chapterId: string }) {
         <div className="absolute inset-x-0 bottom-0 z-20 flex justify-center px-2 pb-2 sm:px-6 sm:pb-6">
           <motion.div key={chapterId} initial={{ y: 40, opacity: 0 }} animate={{ y: 0, opacity: 1 }} className="w-full max-w-4xl">
             <div className="px-stage">
-              <HeroStage moods={moods} npc={npc} loot={loot} />
+              <HeroStage moods={moods} npc={npc} loot={loot} typing={!typingDone} />
             </div>
             <Parchment className="px-4 pb-4 pt-5 sm:px-8 sm:pb-6 sm:pt-7">
               <div ref={logRef} className="max-h-[38vh] space-y-3 overflow-y-auto pr-1 scroll-thin sm:max-h-[34vh]" aria-live="polite">
                 <AnimatePresence initial={false}>
                   {lines.slice(0, revealed).map((l, i) => {
                     const text = resolveText(l.text, state);
+                    const typing = i === revealed - 1 && !typingDone;
                     const isNarr = l.speaker === "narrator";
                     return (
                       <motion.div key={`${node.id}-${i}`} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.35 }} className="flex gap-3">
@@ -290,7 +347,22 @@ export function ChapterPlayer({ chapterId }: { chapterId: string }) {
                         <div className="min-w-0">
                           {!isNarr && <div className="font-heading text-[11px] uppercase tracking-[0.22em] text-burgundy-700">{SPEAKER_NAMES[l.speaker]}</div>}
                           <p className={`leading-snug text-ink ${isNarr ? "font-fell text-[17px] italic sm:text-lg" : "font-serif text-lg sm:text-xl"}`}>
-                            {isNarr ? <Rich text={text} /> : <>“<Rich text={text} />”</>}
+                            {typing ? (
+                              <span className="grid cursor-pointer" onClick={finishTyping}>
+                                <span className="sr-only">{text.replace(/\*/g, "")}</span>
+                                <span aria-hidden className="invisible [grid-area:1/1]">
+                                  {isNarr ? <Rich text={text} /> : <>“<Rich text={text} />”</>}
+                                </span>
+                                <span aria-hidden className="[grid-area:1/1]">
+                                  {isNarr ? <Rich text={text} upto={typedN} /> : <>“<Rich text={text} upto={typedN} /></>}
+                                  <span className="type-caret" />
+                                </span>
+                              </span>
+                            ) : isNarr ? (
+                              <Rich text={text} />
+                            ) : (
+                              <>“<Rich text={text} />”</>
+                            )}
                           </p>
                         </div>
                       </motion.div>

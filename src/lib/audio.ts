@@ -227,6 +227,27 @@ class SoundEngine {
     });
   }
 
+  /** A tiny "voice" blip for typewriter dialogue. Each speaker has their own pitch and timbre. */
+  blip(voice: { f: number; type: OscillatorType; level?: number }, ch: string) {
+    if (!this.enabled || !this.unlocked) return;
+    const ctx = this.ensure();
+    if (!ctx || !this.master) return;
+    const t = ctx.currentTime;
+    // vary the pitch a little by letter so it sounds like speech, not a beep
+    const wobble = 1 + (((ch.toLowerCase().charCodeAt(0) * 7) % 13) - 6) / 60;
+    const o = ctx.createOscillator();
+    o.type = voice.type;
+    o.frequency.setValueAtTime(voice.f * wobble, t);
+    o.frequency.exponentialRampToValueAtTime(voice.f * wobble * 0.92, t + 0.05);
+    const g = ctx.createGain();
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(voice.level ?? 0.05, t + 0.006);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + 0.06);
+    o.connect(g).connect(this.master);
+    o.start(t);
+    o.stop(t + 0.07);
+  }
+
   play(sfx: Sfx) {
     if (!this.enabled) return;
     const ctx = this.ensure();
