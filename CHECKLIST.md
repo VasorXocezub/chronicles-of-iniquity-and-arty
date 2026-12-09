@@ -74,6 +74,15 @@ Legend: ✅ implemented and tested · 🟡 implemented, needs your live credenti
 - ✅ Letter content covers everything requested and is signed *Your favourite Birdie, Arty ♡*. Edit it in `src/content/letter.ts`
 - ✅ **Book of Memories** (`/memories`): unlocks once the chest is opened (sealed page before that), linked from under the letter. Real moments shown as gold-framed plates in an old book with handwritten captions; click a plate for a lightbox (arrow keys, Escape, prev/next buttons). Images converted (including the HEIC) and compressed to WebP, about 160–210 KB each, served through next/image with blur placeholders. Tested on desktop and mobile with no console errors. Add plates in `src/content/memories.ts`
 
+## Latest round (her notes)
+- ✅ Good Boy: Day 200 of the montage plays the real moment (shield potion, "Fetch.", he fetches it, "Good boy.", "Ugh. Whatever."). Adds the *Shield Potion of Fetch* and the **Good Boy** achievement
+- ✅ "Listen to him and we win": shown in the montage, and a new Chapter 6 choice where Arty follows Iniquity's call leads to the heartfelt ending
+- ✅ Passenger princess: one line in the Chapter 2 sleigh scene ("Get in, my passenger princess."), used once only
+- ✅ Book opening slowed down: the covers now open over about 4.5 seconds, with a Skip button and click-to-skip
+- ✅ Map: kingdom names sit on ribbon banners inside the map; "The Realm of Artemis"; the Sea of Ping label no longer touches the frame
+- ✅ Backgrounds repainted: painterly light, texture and paper grain on all 20 scenes, plus layered hills, mist and better shapes on the weakest ones
+- ✅ Full play-through after these changes: all scenes reached, no console errors, production build passes
+
 ## Saving & backend
 - ✅ Guest mode: no login required; progress auto-saves to `localStorage` and survives reloads
 - ✅ Settings: reset progress (with confirmation)

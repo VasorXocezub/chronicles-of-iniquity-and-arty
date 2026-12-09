@@ -72,6 +72,23 @@ export function SceneDefs() {
         <stop offset="0.6" stopColor="#070d18" stopOpacity="0" />
         <stop offset="1" stopColor="#070d18" stopOpacity="0.75" />
       </linearGradient>
+      <radialGradient id="paint-light" cx="0.35" cy="0.1" r="0.9">
+        <stop offset="0" stopColor="#fff3d6" stopOpacity="0.55" />
+        <stop offset="0.6" stopColor="#fff3d6" stopOpacity="0" />
+        <stop offset="1" stopColor="#0c1526" stopOpacity="0.35" />
+      </radialGradient>
+      <filter id="paint-blotch" x="0" y="0" width="100%" height="100%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.006 0.012" numOctaves="3" seed="7" />
+        <feColorMatrix values="0 0 0 0 1  0 0 0 0 0.95  0 0 0 0 0.85  0 0 0 1.6 -0.55" />
+      </filter>
+      <filter id="paper-grain" x="0" y="0" width="100%" height="100%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="3" />
+        <feColorMatrix values="0 0 0 0 0.45  0 0 0 0 0.35  0 0 0 0 0.25  0 0 0 0.22 0" />
+      </filter>
+      <linearGradient id="beam-fade" x1="0" y1="1" x2="0" y2="0">
+        <stop offset="0" stopColor="#fff3c8" stopOpacity="0.55" />
+        <stop offset="1" stopColor="#fff3c8" stopOpacity="0" />
+      </linearGradient>
       <radialGradient id="vignette" cx="0.5" cy="0.5" r="0.75">
         <stop offset="0.55" stopColor="#070d18" stopOpacity="0" />
         <stop offset="1" stopColor="#070d18" stopOpacity="0.7" />
@@ -289,6 +306,46 @@ export function Hotspot({ label, onActivate, children, className }: { label: str
   return (
     <g role="button" tabIndex={0} aria-label={label} onClick={onActivate} onKeyDown={keyActivate(onActivate)} className={`cursor-pointer outline-none [&:hover]:brightness-125 ${className ?? ""}`}>
       {children}
+    </g>
+  );
+}
+
+/** A soft band of mist along a horizon: the cheapest way to add depth. */
+export function Haze({ y, color = "#f6e6c8", height = 160, opacity = 0.35 }: { y: number; color?: string; height?: number; opacity?: number }) {
+  const id = `haze-${color.replace("#", "")}`;
+  return (
+    <g pointerEvents="none">
+      <defs>
+        <linearGradient id={id} x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor={color} stopOpacity="0" />
+          <stop offset="0.55" stopColor={color} stopOpacity={opacity} />
+          <stop offset="1" stopColor={color} stopOpacity="0" />
+        </linearGradient>
+      </defs>
+      <rect x="-50" y={y - height * 0.6} width="1700" height={height} fill={`url(#${id})`} />
+    </g>
+  );
+}
+
+/** A rolling hill with a lit crest, shaded base and grass tufts, instead of a flat slab of colour. */
+export function Hill({ d, top, bottom, rim, tufts = 0, seed = 1, tuftColor, yMin = 500, yMax = 900 }: { d: string; top: string; bottom: string; rim?: string; tufts?: number; seed?: number; tuftColor?: string; yMin?: number; yMax?: number }) {
+  const id = `hill-${seed}-${top.replace("#", "")}`;
+  return (
+    <g>
+      <defs>
+        <linearGradient id={id} x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor={top} />
+          <stop offset="1" stopColor={bottom} />
+        </linearGradient>
+      </defs>
+      <path d={d} fill={`url(#${id})`} />
+      {rim && <path d={d} fill="none" stroke={rim} strokeWidth="3" opacity="0.35" strokeLinejoin="round" />}
+      {Array.from({ length: tufts }).map((_, i) => {
+        const x = rand(i, seed) * 1600;
+        const y = yMin + rand(i, seed + 1) * (yMax - yMin);
+        const h = 6 + rand(i, seed + 2) * 10;
+        return <path key={i} d={`M${x - 5} ${y} q3 ${-h} 5 ${-h * 1.1} M${x} ${y} q1 ${-h * 1.2} 0 ${-h * 1.4} M${x + 5} ${y} q-2 ${-h} -6 ${-h * 1.1}`} stroke={tuftColor ?? bottom} strokeWidth="2" fill="none" strokeLinecap="round" opacity="0.7" />;
+      })}
     </g>
   );
 }

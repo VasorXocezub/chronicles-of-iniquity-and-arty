@@ -85,6 +85,13 @@ export const ITEMS: Record<string, Item> = {
     lore: "The previous owner's note says: ‘It led me to a goose. Twice.’",
     rarity: "uncommon",
   },
+  "fetch-potion": {
+    id: "fetch-potion",
+    name: "Shield Potion of Fetch",
+    description: "Throw it. Say ‘fetch’. Watch a fully grown adventurer sprint after it.",
+    lore: "Return rate: 100%. Complaints per throw: one (‘ugh, whatever’). Secret enjoyment: classified.",
+    rarity: "questionable",
+  },
   elixir: {
     id: "elixir",
     name: "Elixir of the Green Claw",

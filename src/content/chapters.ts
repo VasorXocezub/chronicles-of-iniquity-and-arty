@@ -300,10 +300,13 @@ const ch1: Chapter = {
               ? "*Day 120.* Iniquity complains about one stolen shield potion too many. Arty sighs: ‘Okay, Fleefer.’ It sticks."
               : "*Day 120.* Somewhere in the middle of a game, Iniquity calls her ‘Birdie’ for the first time. It sticks.",
         },
-        { speaker: "narrator", text: "*Day 200.* For once, Iniquity actually listens to her and rotates early. They win." },
-        { speaker: "arty", text: "Good boy.", mood: "smug" },
-        { speaker: "iniquity", text: "Don't call me that.", mood: "annoyed" },
-        { speaker: "narrator", text: "He does not hate it. He will never admit that he does not hate it." },
+        { speaker: "narrator", text: "*Day 160.* Arty discovers something deeply annoying: whenever she actually listens to Iniquity's calls, they win. Every single time. She tells no one." },
+        { speaker: "narrator", text: "*Day 200.* Mid-fight. Iniquity's shields are gone. Arty throws a shield potion as far as she can." },
+        { speaker: "arty", text: "Fetch.", mood: "smug" },
+        { speaker: "narrator", text: "He fetches it." },
+        { speaker: "arty", text: "Good boy.", mood: "laugh" },
+        { speaker: "iniquity", text: "Ugh. Whatever.", mood: "annoyed", react: { arty: "laugh" } },
+        { speaker: "narrator", text: "He secretly loves it. He will never, ever admit that he secretly loves it." },
         { speaker: "narrator", text: "*Day 250.* A message arrives in the middle of the afternoon, which is the middle of the night for one of them." },
         { speaker: "iniquity", text: "Saw a butterfly today and thought of you.", mood: "soft" },
         { speaker: "arty", text: "…That's actually really sweet, bro.", mood: "soft" },
@@ -314,7 +317,7 @@ const ch1: Chapter = {
         { speaker: "arty", text: "Same time tomorrow, bro?", mood: "soft" },
         { speaker: "iniquity", text: "Obviously, Birdie. See you tomorrow, Bra.", mood: "soft" },
       ],
-      effects: [{ type: "item", id: "elixir" }],
+      effects: [{ type: "item", id: "elixir" }, { type: "item", id: "fetch-potion" }, { type: "achievement", id: "good-boy" }],
       next: "c1-end",
     },
     {
@@ -582,7 +585,14 @@ const ch2: Chapter = {
       id: "c2-end",
       lines: [
         { speaker: "narrator", text: (s) => `And so the ${iClass(s)} and the ${aClass(s)} stepped out into the snow, armed with a talking sword, a vague plan, and the unshakeable confidence of two people who had absolutely not read the quest details.` },
+        { speaker: "narrator", text: "Outside, Iniquity has somehow acquired a sleigh. Nobody asks where from. He leans out of it, extremely pleased with himself." },
+        { speaker: "iniquity", text: "Get in, my passenger princess.", mood: "smug" },
+        { speaker: "arty", text: "Only because it's cold, bro.", mood: "soft" },
+        { speaker: "narrator", text: "Arty climbs in, finds the snack bag in under three seconds, and is halfway through it before the sleigh even moves." },
+        { speaker: "iniquity", text: "Those were MY snacks.", mood: "annoyed", react: { arty: "smug" } },
+        { speaker: "arty", text: "Passenger princess tax.", mood: "smug" },
       ],
+      effects: [{ type: "count", key: "complaints" }],
       end: true,
     },
   ]),
@@ -1418,6 +1428,13 @@ const ch6: Chapter = {
           effects: [{ type: "heart", amount: 2 }, { type: "flag", key: "handshake" }],
         },
         {
+          id: "listen",
+          label: "Arty listens to Iniquity's call. (He has one. It's good. Don't tell him.)",
+          hint: "+ Heart",
+          next: "c6-listen",
+          effects: [{ type: "heart", amount: 2 }, { type: "flag", key: "listened" }],
+        },
+        {
           id: "goose",
           label: "Let Sir Honksworth honk the first note.",
           hint: "+ Chaos (glorious)",
@@ -1474,6 +1491,18 @@ const ch6: Chapter = {
       next: "c6-spark",
     },
     {
+      id: "c6-listen",
+      lines: [
+        { speaker: "iniquity", text: "Okay. Everyone, on my call. Bells on three. Carol on four. Honksworth on standby. Birdie, the lights.", mood: "smug" },
+        { speaker: "arty", text: "…I'm listening to you. Somebody write down the date.", mood: "soft" },
+        { speaker: "narrator", text: "Bells on three. The carol on four. Arty lights the Great Tree on exactly the right beat." },
+        { speaker: "narrator", text: "And, exactly like every other time she listens to him, they win." },
+        { speaker: "iniquity", text: "Told you.", mood: "smug" },
+        { speaker: "arty", text: "Don't.", mood: "laugh" },
+      ],
+      next: "c6-spark",
+    },
+    {
       id: "c6-goose",
       lines: [
         { speaker: "narrator", text: "Sir Honksworth waddles to the centre of the square, puffs out his chest, and lets loose the single loudest, proudest, most triumphant HONK in the history of the kingdom." },
@@ -1491,7 +1520,7 @@ const ch6: Chapter = {
       ],
       branch: (s) => {
         if (s.flags.goose_finale || s.stats.chaos >= s.stats.heart + 3) return "c6-ending-chaotic";
-        if (s.stats.heart >= s.stats.chaos + 2 && (s.flags.crumble_invited || s.flags.handshake || s.flags.campfire_same))
+        if (s.stats.heart >= s.stats.chaos + 2 && (s.flags.crumble_invited || s.flags.handshake || s.flags.campfire_same || s.flags.listened))
           return "c6-ending-heartfelt";
         return "c6-ending-barely";
       },

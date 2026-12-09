@@ -37,6 +37,24 @@ function Waves({ x, y, s = 1 }: { x: number; y: number; s?: number }) {
   return <path transform={`translate(${x} ${y}) scale(${s})`} d="M0 0 q6 -6 12 0 t12 0 t12 0" fill="none" stroke="#2f5f5c" strokeWidth="1.6" opacity="0.6" />;
 }
 
+/** A parchment ribbon banner that keeps realm names clear of coastlines and the frame. */
+function Ribbon({ x, y, width, text }: { x: number; y: number; width: number; text: string }) {
+  const w = width / 2;
+  return (
+    <g transform={`translate(${x} ${y})`}>
+      <path d={`M${-w - 34} -12 L${-w + 6} -12 L${-w + 6} 30 L${-w - 34} 30 L${-w - 20} 9Z`} fill="#8c3a46" stroke="#3d141c" strokeWidth="2" />
+      <path d={`M${w + 34} -12 L${w - 6} -12 L${w - 6} 30 L${w + 34} 30 L${w + 20} 9Z`} fill="#8c3a46" stroke="#3d141c" strokeWidth="2" />
+      <path d={`M${-w + 6} 30 L${-w + 16} 40 L${-w + 16} 30Z M${w - 6} 30 L${w - 16} 40 L${w - 16} 30Z`} fill="#3d141c" />
+      <path d={`M${-w} -22 Q0 -30 ${w} -22 L${w} 30 Q0 22 ${-w} 30Z`} fill="#f3e3bd" stroke="#4a3624" strokeWidth="2.5" />
+      <path d={`M${-w + 8} -15 Q0 -22 ${w - 8} -15`} fill="none" stroke="#c9a24a" strokeWidth="1.5" />
+      <path d={`M${-w + 8} 23 Q0 16 ${w - 8} 23`} fill="none" stroke="#c9a24a" strokeWidth="1.5" />
+      <text x="0" y="12" textAnchor="middle" fontFamily="var(--font-display)" fontSize="24" fill="#561d28" letterSpacing="1">
+        {text}
+      </text>
+    </g>
+  );
+}
+
 export function WorldMapArt({
   children,
   onBottle,
@@ -109,10 +127,8 @@ export function WorldMapArt({
         <path d="M0 0 h26 v-10 c4 -6 10 -6 12 0 v4 h-6 v6 h0 v12 M4 0 v12 M20 0 v12" fill="#8a6a3a" stroke="#4a3624" strokeWidth="1.5" />
         <path d="M30 -10 l-6 -10 l4 0 l2 -6 M36 -10 l6 -10 l-4 0 l-2 -6" stroke="#4a3624" strokeWidth="1.5" fill="none" />
       </g>
-      <text x="290" y="120" textAnchor="middle" fontFamily="var(--font-display)" fontSize="34" fill="#561d28" letterSpacing="2">
-        The Kingdom of Iniquity
-      </text>
-      <text x="290" y="148" textAnchor="middle" fontFamily="var(--font-fell)" fontStyle="italic" fontSize="17" fill="#4a3624">
+      <Ribbon x={292} y={104} width={430} text="The Kingdom of Iniquity" />
+      <text x="290" y="152" textAnchor="middle" fontFamily="var(--font-fell)" fontStyle="italic" fontSize="17" fill="#4a3624">
         where it is always slightly too cold
       </text>
 
@@ -152,10 +168,8 @@ export function WorldMapArt({
         <circle cx="0" cy="-6" r="5" fill="#dcba66" />
         <path d="M6 -2 h22 v8 M10 6 v4 M24 6 v4 M28 -2 q8 -6 6 -12" stroke="#4a3624" strokeWidth="1.5" fill="#dcba66" />
       </g>
-      <text x="1330" y="990" textAnchor="middle" fontFamily="var(--font-display)" fontSize="34" fill="#561d28" letterSpacing="2">
-        The Realm of Arty
-      </text>
-      <text x="1330" y="465" textAnchor="middle" fontFamily="var(--font-fell)" fontStyle="italic" fontSize="17" fill="#4a3624">
+      <Ribbon x={1318} y={440} width={410} text="The Realm of Artemis" />
+      <text x="1330" y="512" textAnchor="middle" fontFamily="var(--font-fell)" fontStyle="italic" fontSize="17" fill="#4a3624">
         where Christmas comes in summer
       </text>
 
@@ -174,7 +188,7 @@ export function WorldMapArt({
       </text>
 
       {/* ===== Sea of Ping ===== */}
-      <text x="760" y="820" textAnchor="middle" fontFamily="var(--font-fell)" fontStyle="italic" fontSize="30" fill="#1d3d3a" opacity="0.7" letterSpacing="8">
+      <text x="760" y="798" textAnchor="middle" fontFamily="var(--font-fell)" fontStyle="italic" fontSize="30" fill="#1d3d3a" opacity="0.7" letterSpacing="3">
         The Sea of Ping
       </text>
       <text x="400" y="680" textAnchor="middle" fontFamily="var(--font-fell)" fontStyle="italic" fontSize="17" fill="#1d3d3a" opacity="0.7" transform="rotate(-12 400 680)">

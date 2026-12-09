@@ -233,6 +233,15 @@ const ICONS: Record<string, ReactElement> = {
       <rect x="29" y="4" width="6" height="6" rx="2" fill="#c9a24a" stroke="#4a3624" />
     </g>
   ),
+  "fetch-potion": (
+    <g>
+      <path d="M26 10 h12 v10 c8 3 13 10 13 19 c0 11 -9 17 -19 17 s-19 -6 -19 -17 c0 -9 5 -16 13 -19z" fill="#cfe9f4" fillOpacity="0.35" stroke="#2b1d12" strokeWidth="2" />
+      <path d="M15 38 c4 -3 9 2 17 0 s13 -3 17 0 c0 10 -8 15 -17 15 s-17 -5 -17 -15z" fill="#4a8ad8" />
+      <path d="M32 30 l8 3 v6 c0 5 -4 8 -8 10 c-4 -2 -8 -5 -8 -10 v-6z" fill="#cfe4ff" stroke="#1c2f4f" strokeWidth="1.4" />
+      <rect x="24" y="6" width="16" height="6" rx="2" fill="#8a5a2b" stroke="#2b1d12" strokeWidth="1.5" />
+      <path d="M50 14 c4 -4 10 -2 10 3 M52 22 c3 -2 6 -1 7 1" stroke="#c9a24a" strokeWidth="2" fill="none" strokeLinecap="round" />
+    </g>
+  ),
   elixir: (
     <g>
       <rect x="20" y="8" width="24" height="50" rx="6" fill="#1a1d1f" stroke="#2b1d12" strokeWidth="2" />

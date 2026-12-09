@@ -134,7 +134,7 @@ export function WorldMap() {
                 </button>
                 <div className="flex items-center gap-2 font-heading text-[11px] uppercase tracking-[0.25em]" style={{ color: REALM_COLOR[sel.realm] }}>
                   <Icon className="h-4 w-4" />
-                  {sel.realm === "iniquity" ? "Kingdom of Iniquity" : sel.realm === "arty" ? "Realm of Arty" : sel.realm === "jinglevale" ? "Jinglevale" : "The Open Sea"}
+                  {sel.realm === "iniquity" ? "Kingdom of Iniquity" : sel.realm === "arty" ? "Realm of Artemis" : sel.realm === "jinglevale" ? "Jinglevale" : "The Open Sea"}
                 </div>
                 <h2 className="font-display text-2xl leading-tight text-ink">{sel.title}</h2>
                 <p className="mt-2 font-serif text-lg leading-snug text-ink">{sel.lore}</p>

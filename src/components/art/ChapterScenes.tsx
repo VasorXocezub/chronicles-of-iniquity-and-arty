@@ -19,6 +19,10 @@ export const Frame = ({ children, sky }: { children: React.ReactNode; sky: [stri
     </defs>
     <rect width="1600" height="900" fill={`url(#sky-${sky.join("")})`} />
     {children}
+    {/* painterly finish: soft light from above, blotchy brush texture and fine paper grain */}
+    <rect width="1600" height="900" fill="url(#paint-light)" pointerEvents="none" style={{ mixBlendMode: "soft-light" }} />
+    <rect width="1600" height="900" filter="url(#paint-blotch)" opacity="0.32" pointerEvents="none" style={{ mixBlendMode: "soft-light" }} />
+    <rect width="1600" height="900" filter="url(#paper-grain)" opacity="0.5" pointerEvents="none" style={{ mixBlendMode: "multiply" }} />
     <rect width="1600" height="900" fill="url(#vignette)" pointerEvents="none" />
   </svg>
 );

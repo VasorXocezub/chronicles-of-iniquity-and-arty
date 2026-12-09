@@ -3,7 +3,7 @@
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { FastForward } from "lucide-react";
 import { useRouter } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { KingdomScene } from "@/components/art/KingdomScene";
 import { Atmosphere } from "@/components/ui/Atmosphere";
 import { Divider } from "@/components/ui/Ornaments";
@@ -17,31 +17,49 @@ import { sound } from "@/lib/audio";
 const TITLE_TOP = "THE CHRONICLES OF";
 const TITLE_MAIN = "INIQUITY & ARTY";
 
+/**
+ * The book opening, about 4.6 seconds: the closed book rises and rests for a
+ * moment, the covers lift slowly, the first line appears on the glowing pages,
+ * and then we fall into the story. Click anywhere (or the Skip button) to skip.
+ */
 function BookTransition({ onDone }: { onDone: () => void }) {
+  const done = useRef(false);
+  useEffect(() => {
+    const t = window.setTimeout(() => sound.play("creak"), 1100);
+    return () => window.clearTimeout(t);
+  }, []);
+  const finish = () => {
+    if (done.current) return;
+    done.current = true;
+    onDone();
+  };
   return (
-    <motion.div className="fixed inset-0 z-50 grid place-items-center bg-midnight-950/70" initial={{ opacity: 0 }} animate={{ opacity: 1 }} style={{ perspective: 1800 }}>
+    <motion.div className="fixed inset-0 z-50 grid place-items-center bg-midnight-950/70" initial={{ opacity: 0 }} animate={{ opacity: 1 }} style={{ perspective: 1800 }} onClick={finish}>
+      <button type="button" onClick={finish} className="absolute bottom-6 right-6 z-10 font-heading text-[10px] uppercase tracking-[0.25em] text-gold-200/70 hover:text-gold-200">
+        Skip ›
+      </button>
       <motion.div
         className="relative"
         style={{ height: "min(78vh, 640px)", width: "min(92vw, 900px)" }}
         initial={{ scale: 0.7, y: 60 }}
         animate={{ scale: [0.7, 1, 1, 2.4], y: [60, 0, 0, 0], opacity: [1, 1, 1, 0] }}
-        transition={{ duration: 3, times: [0, 0.25, 0.7, 1], ease: "easeInOut" }}
-        onAnimationComplete={onDone}
+        transition={{ duration: 4.6, times: [0, 0.18, 0.8, 1], ease: "easeInOut" }}
+        onAnimationComplete={finish}
       >
         {/* glowing pages revealed underneath */}
         <div className="parchment absolute inset-0 grid place-items-center overflow-hidden rounded-sm">
           <div className="absolute inset-y-0 left-1/2 w-px bg-ink/30 shadow-[0_0_30px_10px_rgba(80,50,20,.25)]" />
-          <motion.div className="text-center" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.3 }}>
+          <motion.div className="text-center" initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 2.5, duration: 0.9 }}>
             <p className="font-fell text-2xl italic text-ink-soft">Once upon a time, in two very distant lands…</p>
           </motion.div>
-          <motion.div className="absolute inset-0 bg-[radial-gradient(circle,rgba(255,240,190,.9),transparent_60%)]" initial={{ opacity: 0 }} animate={{ opacity: [0, 0.9, 0.4] }} transition={{ delay: 0.9, duration: 1.4 }} />
+          <motion.div className="absolute inset-0 bg-[radial-gradient(circle,rgba(255,240,190,.9),transparent_60%)]" initial={{ opacity: 0 }} animate={{ opacity: [0, 0.9, 0.45] }} transition={{ delay: 1.5, duration: 2.2 }} />
         </div>
         {/* left cover */}
         <motion.div
           className="absolute inset-y-0 left-0 w-1/2 origin-left rounded-l-md border-4 border-gold-700 bg-[linear-gradient(135deg,#6e2a35,#3d141c)] shadow-2xl [backface-visibility:hidden]"
           initial={{ rotateY: 0 }}
           animate={{ rotateY: -170 }}
-          transition={{ delay: 0.75, duration: 1.3, ease: [0.6, 0, 0.3, 1] }}
+          transition={{ delay: 1.1, duration: 2.1, ease: [0.45, 0, 0.25, 1] }}
         >
           <div className="absolute inset-4 border-2 border-gold-500/70" />
         </motion.div>
@@ -50,12 +68,12 @@ function BookTransition({ onDone }: { onDone: () => void }) {
           className="absolute inset-y-0 right-0 w-1/2 origin-right rounded-r-md border-4 border-gold-700 bg-[linear-gradient(225deg,#6e2a35,#3d141c)] shadow-2xl [backface-visibility:hidden]"
           initial={{ rotateY: 0 }}
           animate={{ rotateY: 170 }}
-          transition={{ delay: 0.75, duration: 1.3, ease: [0.6, 0, 0.3, 1] }}
+          transition={{ delay: 1.1, duration: 2.1, ease: [0.45, 0, 0.25, 1] }}
         >
           <div className="absolute inset-4 border-2 border-gold-500/70" />
         </motion.div>
         {/* emblem spanning the seam, fades as covers open */}
-        <motion.div className="pointer-events-none absolute inset-0 grid place-items-center" initial={{ opacity: 1 }} animate={{ opacity: 0 }} transition={{ delay: 0.6, duration: 0.3 }}>
+        <motion.div className="pointer-events-none absolute inset-0 grid place-items-center" initial={{ opacity: 1 }} animate={{ opacity: 0 }} transition={{ delay: 0.95, duration: 0.5 }}>
           <div className="text-center">
             <div className="gilded-text font-display text-4xl sm:text-6xl">I &amp; A</div>
             <Divider />

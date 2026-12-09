@@ -7,16 +7,18 @@
 import type { BeatSceneKey } from "@/lib/types";
 import { Frame } from "./ChapterScenes";
 import { Butterfly } from "./Butterfly";
-import { Castle, Fireflies, Lantern, Moon, Mountains, Mushroom, Pine, Stars, rand } from "./primitives";
+import { Castle, Fireflies, Haze, Hill, Lantern, Moon, Mountains, Mushroom, Pine, Stars, rand } from "./primitives";
 
 /* ---------- small shared bits ---------- */
 
 function Rock({ x, y, s = 1, color = "#5a6470" }: { x: number; y: number; s?: number; color?: string }) {
   return (
     <g transform={`translate(${x} ${y}) scale(${s})`}>
-      <path d="M-120 0 C-130 -60 -80 -120 -10 -126 C60 -130 120 -80 126 0Z" fill={color} stroke="#2b1d12" strokeWidth="3" />
-      <path d="M-60 -100 C-30 -118 20 -120 50 -104" fill="none" stroke="#8a96a3" strokeWidth="6" strokeLinecap="round" opacity="0.6" />
-      <path d="M-120 0 C-90 -20 90 -20 126 0" fill="#2b1d12" opacity="0.3" />
+      <path d="M-130 0 C-140 -40 -110 -70 -96 -96 C-80 -126 -30 -140 10 -132 C60 -124 92 -100 112 -64 C126 -40 134 -18 132 0Z" fill={color} stroke="#2b1d12" strokeWidth="3" />
+      <path d="M-96 -96 C-60 -70 -40 -40 -36 0 L-130 0 C-140 -40 -110 -70 -96 -96Z" fill="#2b1d12" opacity="0.22" />
+      <path d="M10 -132 C30 -90 60 -70 112 -64" fill="none" stroke="#2b1d12" strokeWidth="2" opacity="0.35" />
+      <path d="M-70 -110 C-40 -128 0 -134 40 -122" fill="none" stroke="#c4ced8" strokeWidth="7" strokeLinecap="round" opacity="0.45" />
+      <path d="M-110 -40 C-90 -50 -70 -46 -60 -34 C-80 -30 -100 -30 -110 -40Z M40 -10 C60 -24 90 -20 100 -6 C80 -2 60 -2 40 -10Z" fill="#4f7a4a" opacity="0.8" />
     </g>
   );
 }
@@ -58,14 +60,16 @@ function Meadow() {
       <path d="M-60 520 C200 380 360 300 420 160 L-60 160Z" fill="#7a4fb0" opacity="0.35" />
       <Mountains y={560} color="#6e4a6e" snow={false} seed={33} peaks={8} height={160} />
       {/* rolling hills */}
-      <path d="M-50 620 C250 520 520 500 800 470 C1080 500 1350 540 1650 600 V900 H-50Z" fill="#3d6b45" />
-      <path d="M-50 700 C300 640 600 660 900 640 C1200 620 1400 660 1650 650 V900 H-50Z" fill="#2d5a3d" />
+      <Haze y={560} color="#f0b8a0" opacity={0.45} />
+      <Hill d="M-50 640 C200 580 400 560 600 600 C800 640 1000 560 1250 560 C1450 560 1560 600 1650 620 V900 H-50Z" top="#7a8a6a" bottom="#55705a" seed={3} />
+      <Hill d="M-50 620 C250 520 520 500 800 470 C1080 500 1350 540 1650 600 V900 H-50Z" top="#6a9a5a" bottom="#2d5a3d" rim="#f0c890" tufts={50} seed={5} tuftColor="#2d5a3d" yMin={560} yMax={880} />
+      <Hill d="M-50 740 C300 680 600 700 900 690 C1200 680 1400 700 1650 690 V900 H-50Z" top="#3d6b45" bottom="#1b3a29" tufts={60} seed={9} tuftColor="#12261b" yMin={730} yMax={900} />
       {Array.from({ length: 40 }).map((_, i) => (
         <circle key={i} cx={rand(i, 3) * 1600} cy={560 + rand(i, 5) * 300} r={3 + rand(i, 7) * 3} fill={["#f5e4b3", "#e8a0b0", "#fbf5e6"][i % 3]} opacity="0.8" />
       ))}
       {/* the glowing chest on the crest */}
       <g transform="translate(800 470)">
-        <path d="M-60 0 L-200 -420 L200 -420 L60 0Z" fill="#ffe9a8" opacity="0.14" />
+        <path d="M-60 0 L-200 -420 L200 -420 L60 0Z" fill="url(#beam-fade)" />
         <circle cx="0" cy="-30" r="110" fill="url(#glow-warm)" className="pulse-glow" />
         <rect x="-44" y="-44" width="88" height="44" rx="4" fill="#8a5a24" stroke="#2b1d12" strokeWidth="3" />
         <path d="M-44 -44 C-44 -76 44 -76 44 -44Z" fill="#a8702c" stroke="#2b1d12" strokeWidth="3" />
@@ -90,7 +94,8 @@ function Tower() {
       <Moon x={1320} y={130} r={50} />
       <Mountains y={560} color="#2a2f52" snow={false} seed={44} peaks={6} height={200} />
       {/* ridge with the Sweaty Trio */}
-      <path d="M800 520 C1000 420 1300 400 1650 440 V900 H800Z" fill="#3a3050" />
+      <Haze y={520} color="#b07aa0" opacity={0.4} />
+      <Hill d="M800 520 C1000 420 1300 400 1650 440 V900 H800Z" top="#5a4a6a" bottom="#2a2440" rim="#d0a0c0" seed={11} />
       <Silhouette x={1180} y={436} s={1.1} />
       <Silhouette x={1260} y={430} s={1.1} />
       <Silhouette x={1340} y={432} s={1.1} />
@@ -107,7 +112,10 @@ function Tower() {
         <path d="M-20 0 V-80 a20 24 0 0 1 40 0 V0Z" fill="#120c08" />
         <path d="M-90 -120 C-110 -160 -100 -220 -90 -240" stroke="#336b4a" strokeWidth="10" fill="none" />
       </g>
-      <path d="M-50 600 C300 540 600 560 900 600 C1200 640 1400 620 1650 640 V900 H-50Z" fill="#2d4a3a" />
+      <Hill d="M-50 600 C300 540 600 560 900 600 C1200 640 1400 620 1650 640 V900 H-50Z" top="#4a6a52" bottom="#1b3a29" rim="#c0a0c0" tufts={70} seed={13} tuftColor="#12261b" yMin={600} yMax={900} />
+      {[[180, 640], [480, 620], [1000, 650], [1250, 660]].map(([x, y], i) => (
+        <path key={i} d={`M${x - 26} ${y} q10 -18 26 -16 q14 2 22 16z`} fill="#5a6470" stroke="#2b1d12" strokeWidth="1.5" />
+      ))}
       {/* the one very large rock */}
       <Rock x={760} y={610} s={1.3} />
       {/* dust from a slide */}
@@ -131,7 +139,8 @@ function Storm() {
         <ellipse key={i} cx={1100 + rand(i, 2) * 600} cy={rand(i, 4) * 600} rx={110} ry={40} fill="#c9a0ff" opacity="0.18" className="drift" />
       ))}
       <Mountains y={560} color="#3a2a5a" snow={false} seed={52} peaks={7} height={160} />
-      <path d="M-50 580 C300 540 700 560 1000 570 C1300 580 1500 560 1650 570 V900 H-50Z" fill="#2d4a3a" />
+      <Haze y={570} color="#c9a0ff" opacity={0.35} />
+      <Hill d="M-50 580 C300 540 700 560 1000 570 C1300 580 1500 560 1650 570 V900 H-50Z" top="#4a5a5a" bottom="#1b2a2a" rim="#e0c8ff" tufts={70} seed={17} tuftColor="#0c1a14" yMin={590} yMax={900} />
       {/* scattered loot, glowing by rarity */}
       {[
         [300, 520, "#ffd98a", 1.3],
@@ -142,7 +151,7 @@ function Storm() {
         [560, 430, "#ffd98a", 0.8],
       ].map(([x, y, c, s], i) => (
         <g key={i} transform={`translate(${x} ${y}) scale(${s})`}>
-          <path d="M-14 0 L-60 -260 L60 -260 L14 0Z" fill={c as string} opacity="0.16" />
+          <path d="M-14 0 L-60 -260 L60 -260 L14 0Z" fill="url(#beam-fade)" opacity="0.8" />
           <circle r="40" fill={c as string} opacity="0.35" className="pulse-glow" style={{ animationDelay: `${i * 0.4}s` }} />
           <rect x="-22" y="-10" width="44" height="14" rx="3" fill={c as string} stroke="#2b1d12" strokeWidth="2" transform={`rotate(${i * 25 - 40})`} />
         </g>
@@ -207,7 +216,12 @@ function Split() {
         <circle cx="0" cy="-34" r="44" fill="url(#glow-warm)" opacity="0.6" className="flicker" />
       </g>
       {/* the seam: an ocean, and the connection arcing over it */}
-      <path d="M780 0 C760 300 840 600 800 900 L820 900 C860 600 780 300 820 0Z" fill="#2f5f5c" opacity="0.9" />
+      <path d="M760 0 C720 300 820 600 760 900 L860 900 C900 600 800 300 860 0Z" fill="#2f5f8c" />
+      <path d="M770 0 C730 300 830 600 770 900" fill="none" stroke="#bfe7f0" strokeWidth="3" opacity="0.6" />
+      <path d="M850 0 C890 300 790 600 850 900" fill="none" stroke="#bfe7f0" strokeWidth="3" opacity="0.6" />
+      {Array.from({ length: 12 }).map((_, i) => (
+        <path key={i} d={`M${790 + (i % 3) * 12} ${40 + i * 72} q8 -6 16 0 q8 6 16 0`} stroke="#dff4ff" strokeWidth="2" fill="none" opacity="0.7" />
+      ))}
       <path d="M520 470 C620 120 980 120 1080 470" fill="none" stroke="#ead08c" strokeWidth="5" strokeDasharray="14 16" className="route-dash" />
       {[0.25, 0.5, 0.75].map((t, i) => {
         const x = 520 + t * 560;
@@ -331,9 +345,13 @@ function Street() {
         </g>
       ))}
       {/* the lane */}
-      <path d="M560 900 C640 700 760 560 800 470 C840 560 960 700 1040 900Z" fill="url(#snow-ground)" />
-      <path d="M800 480 C780 600 740 760 700 900 M800 480 C820 600 860 760 900 900" stroke="#9fb2c2" strokeWidth="4" fill="none" opacity="0.5" strokeDasharray="8 14" />
-      <path d="M-50 640 C200 600 500 620 600 700 V900 H-50Z M1650 640 C1400 600 1100 620 1000 700 V900 H1650Z" fill="url(#snow-ground)" />
+      <Haze y={480} color="#9fb2c2" opacity={0.45} height={120} />
+      <path d="M-50 560 C300 540 600 520 800 480 C1000 520 1300 540 1650 560 V900 H-50Z" fill="url(#snow-ground)" />
+      {/* a gently curving lane with cart ruts */}
+      <path d="M470 900 C560 780 700 640 770 540 C786 512 798 494 804 482 C812 494 824 512 838 540 C900 640 1000 780 1130 900Z" fill="#dfe8f0" />
+      <path d="M560 900 C640 780 740 640 796 500 M1040 900 C960 780 860 640 812 500" stroke="#9fb2c2" strokeWidth="5" fill="none" opacity="0.55" />
+      <path d="M-50 700 C200 640 380 660 520 740 C560 780 560 860 540 900 H-50Z M1650 700 C1400 640 1220 660 1080 740 C1040 780 1040 860 1060 900 H1650Z" fill="#f7fbff" />
+      <path d="M-50 700 C200 640 380 660 520 740 M1650 700 C1400 640 1220 660 1080 740" fill="none" stroke="#b9c8dc" strokeWidth="4" />
       <Lantern x={620} y={680} s={1.3} />
       <Lantern x={980} y={680} s={1.3} />
       {/* footprints, two sets */}
@@ -392,7 +410,14 @@ function Stream() {
       {Array.from({ length: 16 }).map((_, i) => (
         <Pine key={i} x={i * 110 + rand(i, 92) * 30} y={520} h={200 + rand(i, 93) * 120} color="#13213a" snow />
       ))}
-      <path d="M-50 520 C300 500 1300 500 1650 520 V900 H-50Z" fill="url(#snow-ground)" />
+      <Haze y={520} color="#bfe7f0" opacity={0.4} height={120} />
+      <Hill d="M-50 520 C300 500 1300 500 1650 520 V900 H-50Z" top="#f7fbff" bottom="#a9bed4" seed={21} />
+      {[[120, 600], [380, 580], [1180, 590], [1460, 600]].map(([x, y], i) => (
+        <g key={i}>
+          <ellipse cx={x} cy={y} rx="60" ry="26" fill="#2d5a3d" />
+          <ellipse cx={x} cy={y - 10} rx="54" ry="14" fill="#f7fbff" />
+        </g>
+      ))}
       {/* the stream */}
       <path d="M-50 640 C300 580 600 640 800 600 C1000 560 1300 640 1650 600 V720 C1300 760 1000 680 800 720 C600 760 300 700 -50 760Z" fill="#2f5f8c" />
       <path d="M100 660 h80 M500 650 h120 M900 640 h100 M1300 660 h90" stroke="#bfe7f0" strokeWidth="4" strokeLinecap="round" opacity="0.6" className="drift" />
