@@ -132,6 +132,21 @@ export function Providers({ children }: { children: ReactNode }) {
     sound.setAmbientEnabled(state.settings.ambient);
   }, [state.settings.sound, state.settings.ambient]);
 
+  /* Browsers only allow audio after a gesture: unlock on the first click or key press. */
+  useEffect(() => {
+    const unlock = () => {
+      sound.unlock();
+      window.removeEventListener("pointerdown", unlock);
+      window.removeEventListener("keydown", unlock);
+    };
+    window.addEventListener("pointerdown", unlock);
+    window.addEventListener("keydown", unlock);
+    return () => {
+      window.removeEventListener("pointerdown", unlock);
+      window.removeEventListener("keydown", unlock);
+    };
+  }, []);
+
   useEffect(() => {
     const el = document.documentElement;
     if (state.settings.motion === "system") delete el.dataset.motion;

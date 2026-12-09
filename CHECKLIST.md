@@ -44,6 +44,9 @@ Legend: ✅ implemented and tested · 🟡 implemented, needs your live credenti
 - ✅ Story beats change the scene art: gold loot sparkles fly into Arty's bag, Sir Honksworth pops up on the forest path, Crumble opens his eyes once woken, and Jinglevale stays grey until the Mistletoe sparks, then glows
 - ✅ Dice results flash gold (success, natural 20) or red (failure); a natural 1 also shakes the screen
 - ✅ Typing `emote` anywhere makes both heroes dance
+- ✅ Backgrounds change with the story: 14 extra full illustrated scenes crossfade in at story beats (Ch1: first meeting on the hilltop, ambush at the ruined tower, the storm and the stolen loot, the north/south 'Same time tomorrow?' montage; Ch2: Old Mags' bar, the cellar sword, the snowy lane; Ch3: the singing mushroom glade, the sprites' toll bridge; Ch4: the rope bridge, Gary's ice office, the blizzard campfire; Ch5: dawn outside the cave; Ch6: the castle steps). Which node shows which scene is set in `src/content/scenes.ts`. All 19 scenes were reached in automated play-throughs with no console errors
+- ✅ Chapter 1 montage shows them going from strangers to best friends (Day 1, Day 12, Day 47, Day 120, Day 200, Day 300), and the nicknames appear gradually: first 'bro', then Birdie or Fleefer depending on your choice, then the other one, then Good Boy
+- ✅ Character sheets line up row by row on wide screens (shared CSS subgrid rows); checked at 1280, 1440 and 1920 px wide
 - ✅ Re-tested after these changes: four full play-throughs (desktop first, second and third-choice paths; mobile second-choice path) reached the treasure and letter with no console errors; endings heartfelt, heartfelt, chaotic, heartfelt. *Dance Partners*, *Daylight Robbery* and *Certified Complainer* all unlocked during those runs
 
 ## Real interactivity
@@ -73,9 +76,9 @@ Legend: ✅ implemented and tested · 🟡 implemented, needs your live credenti
 - ✅ Only the public anon key is ever referenced; there is no service-role key anywhere
 
 ## Audio
-- ✅ Nothing plays until the visitor presses the speaker button; the setting is remembered
+- ✅ Sound effects are on by default and stay on until turned off (speaker button or Settings); the setting is remembered. They only play in response to clicks, and the audio unlocks on the first click or key press, so nothing autoplays on page load
 - ✅ Synthesised sound effects: dice, page turns, chest creak and chimes, achievement fanfare, natural 20 and natural 1 stings, goose honks
-- ✅ Ambient beds per scene: winter wind, fireplace crackle, tavern murmur, original music-box melody; can be turned off separately in Settings
+- ✅ Ambient beds per scene: winter wind, fireplace crackle, tavern murmur, original music-box melody; off by default, switched on separately in Settings
 - 🟡 Sound quality is a matter of taste. The audio code runs without errors, but a headless browser can't listen to it, so please give it a listen
 
 ## Quality

@@ -103,8 +103,9 @@ function Sheet({ hero }: { hero: "iniquity" | "arty" }) {
   const Portrait = hero === "iniquity" ? IniquityPortrait : ArtyPortrait;
 
   return (
-    <Parchment as="article" className="px-5 pb-8 pt-9 sm:px-8">
-      <header className="text-center">
+    <Parchment as="article" className="px-5 pb-8 pt-9 sm:px-8 xl:row-span-8 xl:grid xl:grid-cols-[minmax(0,240px)_1fr] xl:grid-rows-subgrid xl:gap-x-6 xl:gap-y-4">
+      {/* On wide screens both sheets share one set of grid rows, so matching sections line up exactly. */}
+      <header className="text-center xl:col-span-2 xl:self-start">
         <div className="font-heading text-[11px] uppercase tracking-[0.35em] text-burgundy-700">Character Sheet</div>
         <h2 className="font-display text-4xl text-ink sm:text-5xl">{H.name}</h2>
         <p className="font-fell text-lg italic text-ink-soft">{cls.title}</p>
@@ -118,8 +119,8 @@ function Sheet({ hero }: { hero: "iniquity" | "arty" }) {
         </div>
       </header>
 
-      <div className="mt-5 grid gap-6 md:grid-cols-[minmax(0,240px)_1fr]">
-        <div className="mx-auto w-full max-w-[260px]">
+      <div className="mt-5 grid gap-6 md:grid-cols-[minmax(0,240px)_1fr] xl:contents">
+        <div className="mx-auto w-full max-w-[260px] xl:col-start-1 xl:row-span-7 xl:row-start-2">
           <motion.div whileHover={{ rotate: hero === "iniquity" ? -1.5 : 1.5, scale: 1.02 }} className="drop-shadow-[0_12px_20px_rgba(40,20,5,.45)]">
             <Portrait className="w-full" />
           </motion.div>
@@ -136,14 +137,14 @@ function Sheet({ hero }: { hero: "iniquity" | "arty" }) {
           </div>
         </div>
 
-        <div className="space-y-4">
-          <div className="grid grid-cols-3 gap-y-3 sm:grid-cols-6">
+        <div className="space-y-4 xl:contents xl:space-y-0">
+          <div className="grid grid-cols-3 gap-y-3 sm:grid-cols-6 xl:col-start-2">
             {(Object.keys(H.attributes) as Ability[]).map((ab) => (
               <StatBlock key={ab} ab={ab} score={H.attributes[ab]} note={H.attributeNotes[ab]} isKey={ab === cls.keyAbility} />
             ))}
           </div>
 
-          <section className="rounded-sm border border-gold-700/50 bg-parchment-100/40 p-3">
+          <section className="rounded-sm border border-gold-700/50 bg-parchment-100/40 p-3 xl:col-start-2">
             <div className="flex items-center gap-2 font-heading text-xs uppercase tracking-[0.2em] text-burgundy-700">
               <Sparkles className="h-4 w-4" /> Special Ability
             </div>
@@ -152,7 +153,7 @@ function Sheet({ hero }: { hero: "iniquity" | "arty" }) {
             <p className="mt-1 font-fell text-[15px] italic text-ink-soft">{cls.flavour}</p>
           </section>
 
-          <div className="grid gap-4 sm:grid-cols-2">
+          <div className="grid gap-4 sm:grid-cols-2 xl:col-start-2">
             <section>
               <h3 className="font-heading text-xs uppercase tracking-[0.2em] text-forest-700">Strengths</h3>
               <ul className="mt-1 list-['✦_'] space-y-0.5 pl-5 leading-snug marker:text-gold-700">
@@ -171,7 +172,7 @@ function Sheet({ hero }: { hero: "iniquity" | "arty" }) {
             </section>
           </div>
 
-          <section>
+          <section className="xl:col-start-2">
             <h3 className="font-heading text-xs uppercase tracking-[0.2em] text-ink-soft">Inventory (hover or tap)</h3>
             <div className="mt-2 grid grid-cols-6 gap-2">
               {H.gear.map((g) => (
@@ -180,12 +181,12 @@ function Sheet({ hero }: { hero: "iniquity" | "arty" }) {
             </div>
           </section>
 
-          <section>
+          <section className="xl:col-start-2">
             <h3 className="font-heading text-xs uppercase tracking-[0.2em] text-ink-soft">Personality</h3>
             <p className="drop-cap leading-snug">{H.personality}</p>
           </section>
 
-          <section className="text-base">
+          <section className="text-base xl:col-start-2">
             <span className="font-heading text-xs uppercase tracking-[0.2em] text-ink-soft">Known aliases: </span>
             {H.aliases.join(", ")}
             {H.secretAlias && (
@@ -208,7 +209,7 @@ function Sheet({ hero }: { hero: "iniquity" | "arty" }) {
             )}
           </section>
 
-          <blockquote className="border-l-4 border-gold-600 pl-4">
+          <blockquote className="self-start border-l-4 border-gold-600 pl-4 xl:col-start-2">
             <p className="font-fell text-xl italic">“{H.quote}”</p>
             <footer className="mt-1 text-base text-ink-soft">
               <span className="font-heading text-xs uppercase tracking-widest">{hero === "iniquity" ? "Arty, immediately" : "Iniquity, also immediately"}:</span> “{H.quoteReply}”
@@ -249,11 +250,11 @@ export function Heroes() {
           </p>
         </motion.header>
 
-        <div className="mt-10 grid gap-10 xl:grid-cols-2">
-          <motion.div initial={{ opacity: 0, x: -30 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.1 }}>
+        <div className="mt-10 grid gap-10 xl:grid-cols-2 xl:gap-y-0">
+          <motion.div initial={{ opacity: 0, x: -30 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.1 }} className="xl:row-span-8 xl:grid xl:grid-rows-subgrid">
             <Sheet hero="iniquity" />
           </motion.div>
-          <motion.div initial={{ opacity: 0, x: 30 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.25 }}>
+          <motion.div initial={{ opacity: 0, x: 30 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.25 }} className="xl:row-span-8 xl:grid xl:grid-rows-subgrid">
             <Sheet hero="arty" />
           </motion.div>
         </div>

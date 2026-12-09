@@ -35,7 +35,7 @@ Always available (top-right): Book, Map, Heroes, **Satchel** (inventory), **Ques
 
 **Art:** every illustration is original, hand-built layered SVG in `src/components/art/` (no stock images, no emoji, nothing copied from D&D). Snow and magic particles are a single canvas.
 
-**Audio:** everything is synthesised live with the Web Audio API (winter wind, fire crackle, tavern murmur, an original music-box melody, dice, pages, chest, honks). Nothing ever plays until the visitor presses the speaker button.
+**Audio:** everything is synthesised live with the Web Audio API (winter wind, fire crackle, tavern murmur, an original music-box melody, dice, pages, chest, honks). Sound effects are on by default (they only ever play in response to a click, and the speaker button or Settings turns them off). The ambient atmosphere and music box stay off until switched on in Settings. Nothing autoplays on page load.
 
 ---
 
@@ -127,6 +127,7 @@ The site sets `robots: noindex`, so it won't show up in search engines. Share th
 | Portrait colours (skin, hair, eyes, beard, cloak) | `INIQUITY_LOOK` / `ARTY_LOOK` at the top of `src/components/art/Portraits.tsx` |
 | A hero's expression on a line | add `mood: "smug"` (or `annoyed`, `laugh`, `shocked`, `emote`, `soft`) to the line in `chapters.ts`; `react: { arty: "laugh" }` sets the other hero too. Without it the mood is guessed by `src/lib/mood.ts` |
 | Items, achievements, quests | `src/content/catalog.ts` |
+| Which background shows during which part of a chapter | `src/content/scenes.ts` (art in `src/components/art/BeatScenes.tsx`) |
 | Map landmarks and lore | `src/content/map.ts` |
 
 Iniquity's D&D class is deliberately **not canon**: it defaults to Rogue, and he can choose Bard, Rogue, Warlock or Ranger on the Heroes page. The class he picks gives +2 to its key ability on dice rolls and appears in the story.

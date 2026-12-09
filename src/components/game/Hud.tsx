@@ -50,7 +50,7 @@ export function SoundToggle({ className = "" }: { className?: string }) {
         if (!on) window.setTimeout(() => sound.play("chime"), 60);
       }}
       aria-pressed={on}
-      aria-label={on ? "Mute sound" : "Turn sound on"}
+      aria-label={on ? "Mute sound effects" : "Turn sound effects on"}
       className={`grid h-10 w-10 place-items-center rounded-full border-2 border-gold-500/80 bg-midnight-900/80 text-gold-200 shadow-[0_4px_14px_rgba(0,0,0,.45)] backdrop-blur-sm transition hover:border-gold-200 sm:h-11 sm:w-11 ${className}`}
     >
       {on ? <Volume2 className="h-5 w-5" /> : <VolumeX className="h-5 w-5" />}

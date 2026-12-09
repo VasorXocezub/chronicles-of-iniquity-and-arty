@@ -224,8 +224,8 @@ export function SettingsPanel({ onClose }: { onClose: () => void }) {
   return (
     <div className="space-y-4">
       <section className="divide-y divide-gold-700/30">
-        {toggle("Sound", state.settings.sound, (v) => dispatch({ type: "SETTINGS", settings: { sound: v } }), "Sound effects: dice, pages, chests and the occasional goose. Off until you turn it on.")}
-        {toggle("Ambient atmosphere", state.settings.ambient, (v) => dispatch({ type: "SETTINGS", settings: { ambient: v } }), "Winter wind, crackling fires and a gentle music box, when sound is on.")}
+        {toggle("Sound effects", state.settings.sound, (v) => dispatch({ type: "SETTINGS", settings: { sound: v } }), "Sound effects: dice, pages, chests and the occasional goose. On until you turn them off.")}
+        {toggle("Ambient atmosphere", state.settings.ambient, (v) => dispatch({ type: "SETTINGS", settings: { ambient: v } }), "Winter wind, crackling fires and a gentle music box. Off until you turn it on.")}
         <div className="py-2">
           <span className="font-semibold">Motion</span>
           <div className="mt-1 flex flex-wrap gap-2">

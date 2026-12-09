@@ -38,7 +38,7 @@ export function initialState(now: string = new Date().toISOString()): GameState 
     ending: null,
     questComplete: false,
     treasureOpened: false,
-    settings: { sound: false, ambient: true, motion: "system" },
+    settings: { sound: true, ambient: false, motion: "system", sfxDefault: true },
   };
 }
 
@@ -53,7 +53,8 @@ export function normaliseState(raw: unknown): GameState {
     version: 1,
     classes: { ...base.classes, ...(r.classes ?? {}) },
     stats: { ...base.stats, ...(r.stats ?? {}) },
-    settings: { ...base.settings, ...(r.settings ?? {}) },
+    // older saves had sound off by default: switch effects on once, music stays opt-in
+    settings: r.settings && !r.settings.sfxDefault ? { ...base.settings, motion: r.settings.motion ?? base.settings.motion } : { ...base.settings, ...(r.settings ?? {}) },
     quests: { ...base.quests, ...(r.quests ?? {}) },
     flags: { ...(r.flags ?? {}) },
     achievements: { ...(r.achievements ?? {}) },

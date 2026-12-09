@@ -12,8 +12,10 @@ export type EndingId = "heartfelt" | "chaotic" | "barely";
 export type MotionPref = "system" | "reduced" | "full";
 
 export interface GameSettings {
-  sound: boolean; // master switch: nothing plays until this is on
-  ambient: boolean; // ambient loops (wind, fire, chimes) when sound is on
+  sound: boolean; // sound effects (dice, pages, chest…): on by default, only ever on a click
+  ambient: boolean; // ambient atmosphere and music box: off until switched on
+  /** settings migrated to "sound effects on by default" */
+  sfxDefault?: boolean;
   motion: MotionPref;
 }
 
@@ -63,6 +65,23 @@ export type Speaker =
   | "gary";
 
 export type SceneKey = "realm" | "tavern" | "forest" | "mountain" | "cave" | "jinglevale";
+
+/** Extra backdrops that crossfade in at story beats (see src/content/scenes.ts). */
+export type BeatSceneKey =
+  | "meadow"
+  | "tower"
+  | "storm"
+  | "split"
+  | "bar"
+  | "cellar"
+  | "street"
+  | "glade"
+  | "stream"
+  | "chasm"
+  | "office"
+  | "campfire"
+  | "dawn"
+  | "steps";
 
 /** Facial expression a hero wears while a line is shown. */
 export type Mood = "neutral" | "smug" | "annoyed" | "laugh" | "shocked" | "emote" | "soft";

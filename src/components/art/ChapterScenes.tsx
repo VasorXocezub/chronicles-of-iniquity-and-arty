@@ -7,7 +7,7 @@ export interface SceneEggs {
   menu?: () => void;
 }
 
-const Frame = ({ children, sky }: { children: React.ReactNode; sky: [string, string, string] }) => (
+export const Frame = ({ children, sky }: { children: React.ReactNode; sky: [string, string, string] }) => (
   <svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" className="absolute inset-0 h-full w-full">
     <SceneDefs />
     <defs>

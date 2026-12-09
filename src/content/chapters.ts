@@ -152,7 +152,7 @@ const ch1: Chapter = {
       lines: [
         { speaker: "narrator", text: "Iniquity slides, confidently, in exactly the wrong direction: away from the rock and into the middle of an open field. The Sweaty Trio cannot believe their luck." },
         { speaker: "narrator", text: "Iniquity is knocked down. Crawling. Dramatic. Doomed." },
-        { speaker: "arty", text: "Get up, Fleefer." },
+        { speaker: "arty", text: "Get up, Ian." },
         { speaker: "narrator", text: "And she revives him under fire, which, if you think about it, is the whole friendship in one sentence." },
       ],
       effects: [{ type: "heart", amount: 1 }, { type: "flag", key: "c1_revived" }],
@@ -175,7 +175,7 @@ const ch1: Chapter = {
       lines: [
         { speaker: "narrator", text: "When the dust settles, the Sweaty Trio's loot lies scattered across the grass. Shiny weapons. Shield potions. A gleaming golden legendary that Iniquity had personally earned." },
         { speaker: "narrator", text: "He blinks. It's gone. All of it. Straight into Arty's bag." },
-        { speaker: "iniquity", text: "Birdie. BIRDIE. That was MY legendary. It was GOLD. It had my name on it.", mood: "shocked" },
+        { speaker: "iniquity", text: "Arty. ARTY. That was MY legendary. It was GOLD. It had my name on it.", mood: "shocked" },
         { speaker: "arty", text: "It had ‘finders keepers’ on it, actually. Small print.", mood: "smug" },
         { speaker: "narrator", text: "And then, standing on the pile of nothing that used to be his loot, Arty starts to emote. A smug little dance. Right in front of him." },
         { speaker: "arty", text: "♪ Doo-doo-doo ♪", mood: "emote" },
@@ -208,7 +208,7 @@ const ch1: Chapter = {
       id: "c1-loot-dance",
       lines: [
         { speaker: "narrator", text: "Iniquity sighs the sigh of a man who has lost everything. Then he starts dancing too." },
-        { speaker: "arty", text: "Look at you! Good boy!", mood: "laugh" },
+        { speaker: "arty", text: "Look at you! He dances!", mood: "laugh" },
         { speaker: "iniquity", text: "I'm only doing this so the Trio's ghosts can see it.", mood: "emote" },
         { speaker: "narrator", text: "Two adventurers, one stolen legendary, dancing badly in an empty field. A tradition is born." },
       ],
@@ -238,43 +238,72 @@ const ch1: Chapter = {
     {
       id: "c1-after",
       lines: [
-        { speaker: "narrator", text: "One game became two. Two became ten. Ten became every single day." },
-        { speaker: "narrator", text: "In the north, it was breakfast. In the south, it was dinner. Between them lay an entire ocean, somewhere between seven and ten hours of time-zone maths, and a connection that occasionally sounded like a robot gargling." },
-        { speaker: "narrator", text: "None of it mattered. Every day, the lobby filled up with exactly two people who should not be left unsupervised." },
-        { speaker: "arty", text: "Same time tomorrow?" },
+        { speaker: "narrator", text: "*Day 1.* The game ends. The party chat goes quiet. Two strangers, one ocean apart, both waiting for the other to leave first." },
+        { speaker: "arty", text: "GG. You're alright, I suppose.", mood: "soft" },
+        { speaker: "iniquity", text: "…Same time tomorrow?" },
+        { speaker: "narrator", text: "Neither of them expected to mean it." },
+        { speaker: "narrator", text: "*Day 2.* Same time. *Day 3.* Same time. In the north it was breakfast. In the south it was dinner. Between them lay an entire ocean, somewhere between seven and ten hours of time-zone maths, and a connection that occasionally sounded like a robot gargling." },
+        { speaker: "narrator", text: "*Day 12.* The friend who introduced them is busy. They queue up anyway. Just the two of them." },
+        { speaker: "iniquity", text: "Bro, you can't just take all my loot.", mood: "annoyed" },
+        { speaker: "arty", text: "Bro, I literally can.", mood: "smug" },
+        { speaker: "narrator", text: "The first ‘bro’. There would be thousands more." },
+        { speaker: "narrator", text: "*Day 47.* Arty has called out every enemy on the island before Iniquity even sees them, and has not stopped chirping about it all night." },
       ],
       choices: [
         {
           id: "birdie",
-          label: "“Obviously. See you tomorrow, Birdie.”",
+          label: "“Eyes like a hawk, and you never stop chirping. I'm calling you Birdie.”",
           hint: "+ Heart",
           next: "c1-birdie",
           effects: [{ type: "heart", amount: 1 }, { type: "flag", key: "c1_birdie" }],
         },
         {
           id: "fleefer",
-          label: "“Only if you stop calling me Fleefer.”",
+          label: "Complain that she has stolen your loot for forty-seven days straight.",
           hint: "+ Chaos",
           next: "c1-fleefer",
-          effects: [{ type: "chaos", amount: 1 }],
+          effects: [{ type: "chaos", amount: 1 }, { type: "count", key: "complaints" }],
         },
       ],
     },
     {
       id: "c1-birdie",
       lines: [
-        { speaker: "arty", text: "Birdie?" },
-        { speaker: "iniquity", text: "You've got eyes like a hawk for my loot and you won't stop chirping at me while you take it. Birdie." },
-        { speaker: "arty", text: "…I'll allow it. Good night, bro." },
+        { speaker: "arty", text: "Birdie?", mood: "shocked" },
+        { speaker: "iniquity", text: "Birdie. It suits you. Deal with it.", mood: "smug" },
+        { speaker: "arty", text: "…I'll allow it.", mood: "soft" },
+        { speaker: "narrator", text: "She has never once let anyone else call her that." },
       ],
-      next: "c1-end",
+      next: "c1-montage",
     },
     {
       id: "c1-fleefer",
       lines: [
-        { speaker: "arty", text: "No." },
-        { speaker: "iniquity", text: "Bra, you didn't even think about it." },
-        { speaker: "arty", text: "I thought about it very quickly. Same time tomorrow, Fleefer." },
+        { speaker: "iniquity", text: "Forty-seven days. Every chest. Every drop. Every single shield potion. Do you know what that does to a man?", mood: "annoyed" },
+        { speaker: "arty", text: "Okay, Fleefer.", mood: "smug" },
+        { speaker: "iniquity", text: "…What's a Fleefer?", mood: "shocked" },
+        { speaker: "arty", text: "You. You're a Fleefer now. It's permanent.", mood: "laugh" },
+        { speaker: "narrator", text: "Nobody, including Arty, knows what a Fleefer is. It stuck anyway." },
+      ],
+      next: "c1-montage",
+    },
+    {
+      id: "c1-montage",
+      lines: [
+        {
+          speaker: "narrator",
+          text: (s) =>
+            s.flags.c1_birdie
+              ? "*Day 120.* Iniquity complains about one stolen shield potion too many. Arty sighs: ‘Okay, Fleefer.’ He asks what a Fleefer is. She refuses to explain. It sticks."
+              : "*Day 120.* Arty spots a sniper three hills away before Iniquity has even landed. ‘How did you SEE that?’ ‘Eyes like a hawk.’ ‘Okay… Birdie.’ She pretends to hate it. It sticks.",
+        },
+        { speaker: "narrator", text: "*Day 200.* For once, Iniquity actually listens to her and rotates early. They win." },
+        { speaker: "arty", text: "Good boy.", mood: "smug" },
+        { speaker: "iniquity", text: "Don't call me that.", mood: "annoyed" },
+        { speaker: "narrator", text: "He does not hate it. He will never admit that he does not hate it." },
+        { speaker: "narrator", text: "*Day 300.* Somewhere along the way, the two strangers a friend introduced became best friends. Neither of them noticed the exact day. It just turned out that every day had the same plan." },
+        { speaker: "arty", text: "Same time tomorrow, bro?", mood: "soft" },
+        { speaker: "iniquity", text: "Obviously, Birdie. See you tomorrow, Bra.", mood: "soft" },
       ],
       next: "c1-end",
     },
@@ -282,7 +311,7 @@ const ch1: Chapter = {
       id: "c1-end",
       lines: [
         { speaker: "narrator", text: "Somewhere between all those games, the two of them each picked up a strange bracelet. Nobody remembers where it came from. It only works across very long distances." },
-        { speaker: "narrator", text: "And then, many games later, on one perfectly ordinary December evening (morning, for some), a letter arrived. Sealed with wax. Smelling faintly of gingerbread and panic." },
+        { speaker: "narrator", text: "And then, hundreds of games later, on one perfectly ordinary December evening (morning, for some), a letter arrived. Sealed with wax. Smelling faintly of gingerbread and panic." },
       ],
       effects: [
         { type: "item", id: "bracelet" },

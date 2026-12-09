@@ -1,7 +1,10 @@
 /**
  * A tiny procedural sound engine built on the Web Audio API.
  * Every sound is synthesised in the browser, so there are no audio files to
- * license or download. Nothing plays until the visitor turns sound on.
+ * license or download. Sound effects are on by default but only ever play in
+ * response to a click; the ambient atmosphere is off until switched on.
+ * Browsers keep the audio context locked until the first interaction, so
+ * `unlock()` is called on the visitor's first click or key press.
  */
 
 export type Sfx = "dice" | "chest" | "page" | "chime" | "honk" | "click" | "achievement" | "item" | "nat20" | "nat1" | "creak";
@@ -15,8 +18,9 @@ class SoundEngine {
   private ambientTimers: number[] = [];
   private current: Ambience = "none";
   private noiseBuffer: AudioBuffer | null = null;
-  enabled = false;
-  ambientEnabled = true;
+  enabled = true;
+  ambientEnabled = false;
+  private unlocked = false;
 
   private ensure() {
     if (typeof window === "undefined") return null;
@@ -55,14 +59,17 @@ class SoundEngine {
     return src;
   }
 
+  /** Called on the first user gesture: creates/resumes the audio context. */
+  unlock() {
+    if (this.unlocked) return;
+    this.unlocked = true;
+    if (this.enabled || this.ambientEnabled) this.ensure();
+    this.applyAmbience();
+  }
+
+  /** Sound effects on/off. */
   setEnabled(on: boolean) {
     this.enabled = on;
-    if (on) {
-      this.ensure();
-      this.applyAmbience();
-    } else {
-      this.stopAmbience();
-    }
   }
 
   setAmbientEnabled(on: boolean) {
@@ -78,7 +85,7 @@ class SoundEngine {
 
   private applyAmbience() {
     this.stopAmbience();
-    if (!this.enabled || !this.ambientEnabled || this.current === "none") return;
+    if (!this.unlocked || !this.ambientEnabled || this.current === "none") return;
     const ctx = this.ensure();
     if (!ctx || !this.ambientGain) return;
     const g = this.ambientGain;
