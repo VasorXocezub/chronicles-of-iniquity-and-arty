@@ -136,6 +136,11 @@ export const ACHIEVEMENTS: Record<string, Achievement> = {
     name: "Certified Complainer",
     description: "Complain at least four times in one quest. Ian's natural habitat.",
   },
+  "goose-wrangler": {
+    id: "goose-wrangler",
+    name: "Certified Goose Wrangler",
+    description: "Catch Sir Honksworth three times in the goose chase. With your bare hands.",
+  },
   "birdies-patience": {
     id: "birdies-patience",
     name: "Birdie's Patience Has Limits",

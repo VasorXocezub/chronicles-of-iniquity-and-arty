@@ -864,6 +864,7 @@ const ch3: Chapter = {
     {
       id: "c3-chase",
       lines: [{ speaker: "narrator", text: "Iniquity spreads his arms wide and charges. The goose spreads its wings wider." }],
+      minigame: { kind: "goose", win: "c3-chase-caught", lose: "c3-chase-fail" },
       roll: {
         hero: "iniquity",
         ability: "DEX",
@@ -884,6 +885,22 @@ const ch3: Chapter = {
         { speaker: "arty", text: "Look at you. Goose wrangler." },
       ],
       effects: [{ type: "flag", key: "goose_friend" }, { type: "quest", id: "honksworth", status: "completed" }],
+      next: "c3-end",
+    },
+    {
+      id: "c3-chase-caught",
+      lines: [
+        { speaker: "narrator", text: "Three times Sir Honksworth wriggles free. Three times Iniquity grabs him again. On the third, the goose simply gives up and settles in his arms like a very angry loaf." },
+        { speaker: "goose", text: "Honk. (Fine. You may carry me. Tell no one.)" },
+        { speaker: "arty", text: "Look at you, bro. Certified goose wrangler.", mood: "laugh" },
+        { speaker: "iniquity", text: "My arms hurt. He bit me twice. I'm keeping him.", mood: "smug" },
+      ],
+      effects: [
+        { type: "heart", amount: 1 },
+        { type: "flag", key: "goose_friend" },
+        { type: "achievement", id: "goose-wrangler" },
+        { type: "quest", id: "honksworth", status: "completed" },
+      ],
       next: "c3-end",
     },
     {

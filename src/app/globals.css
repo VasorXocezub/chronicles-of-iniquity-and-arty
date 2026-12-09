@@ -297,3 +297,11 @@ html[data-motion="reduced"] *::after {
 /* typewriter caret */
 .type-caret { display: inline-block; width: 0.5em; height: 0.9em; margin-left: 2px; vertical-align: -0.1em; border-bottom: 2px solid currentColor; opacity: 0.6; animation: caret 0.8s steps(2) infinite; }
 @keyframes caret { 50% { opacity: 0; } }
+
+/* goose chase */
+.goose-runner { will-change: transform; transition: opacity 0.2s; }
+.goose-runner[data-safe="1"] { opacity: 0.55; }
+.goose-runner .goose-sprite { animation: goose-waddle 0.24s ease-in-out infinite alternate; transform-origin: 50% 100%; }
+.goose-runner[data-dir="left"] .goose-sprite { animation-name: goose-waddle-left; }
+@keyframes goose-waddle { from { transform: rotate(-6deg); } to { transform: rotate(6deg) translateY(-3px); } }
+@keyframes goose-waddle-left { from { transform: scaleX(-1) rotate(-6deg); } to { transform: scaleX(-1) rotate(6deg) translateY(-3px); } }

@@ -148,6 +148,8 @@ export interface StoryNode {
   effects?: Effect[];
   choices?: Choice[];
   roll?: RollSpec;
+  /** an optional playable mini-game; the roll stays available as an alternative */
+  minigame?: { kind: "goose"; win: string; lose: string };
   next?: string;
   continueLabel?: string;
   /** computed redirect */

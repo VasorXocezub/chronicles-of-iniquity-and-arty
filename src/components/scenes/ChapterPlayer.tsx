@@ -13,6 +13,7 @@ import { Divider, Parchment } from "@/components/ui/Ornaments";
 import { Modal } from "@/components/ui/Modal";
 import { OrnateButton, OrnateLink } from "@/components/ui/OrnateButton";
 import { DiceRoller, type RollOutcome } from "@/components/game/DiceRoller";
+import { GooseChase } from "@/components/game/GooseChase";
 import { HeroStage } from "@/components/game/HeroStage";
 import { useGame } from "@/components/game/Providers";
 import { useAmbience } from "@/components/game/useAmbience";
@@ -110,6 +111,7 @@ export function ChapterPlayer({ chapterId }: { chapterId: string }) {
   const [rev, setRev] = useState<{ node?: string; n: number }>({ node: nodeId, n: 1 });
   const revealed = rev.node === nodeId ? rev.n : 1;
   const [rolling, setRolling] = useState(false);
+  const [chasing, setChasing] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const par = useParallax();
   const [flash, setFlash] = useState<{ kind: "nat20" | "good" | "bad" | "nat1"; k: number } | null>(null);
@@ -404,6 +406,25 @@ export function ChapterPlayer({ chapterId }: { chapterId: string }) {
                       );
                     })}
                   </div>
+                ) : node.minigame ? (
+                  <div className="flex flex-col items-center gap-2 sm:flex-row sm:justify-between">
+                    <p className="font-fell text-lg italic text-ink-soft">Mini-game: can you catch a goose that does not wish to be caught?</p>
+                    <div className="flex flex-col items-center gap-1">
+                      <OrnateButton
+                        onClick={() => {
+                          sound.play("page");
+                          setChasing(true);
+                        }}
+                      >
+                        <Sparkles className="h-4 w-4" /> Start the goose chase
+                      </OrnateButton>
+                      {node.roll && (
+                        <button type="button" onClick={() => setRolling(true)} className="font-heading text-[11px] uppercase tracking-widest text-ink-soft underline underline-offset-4 hover:text-burgundy-700">
+                          Roll the dice instead
+                        </button>
+                      )}
+                    </div>
+                  </div>
                 ) : node.roll ? (
                   <div className="flex flex-col items-center gap-2 sm:flex-row sm:justify-between">
                     <p className="font-fell text-lg italic text-ink-soft">
@@ -456,6 +477,21 @@ export function ChapterPlayer({ chapterId }: { chapterId: string }) {
       )}
 
       {/* ---------------- dice overlay ---------------- */}
+      <AnimatePresence>
+        {chasing && node?.minigame && (
+          <GooseChase
+            key="goose-chase"
+            onSkip={() => {
+              setChasing(false);
+              if (node.roll) setRolling(true);
+            }}
+            onDone={(won) => {
+              setChasing(false);
+              goto(won ? node.minigame!.win : node.minigame!.lose);
+            }}
+          />
+        )}
+      </AnimatePresence>
       <AnimatePresence>
         {rolling && roll && rollHero && (
           <motion.div className="fixed inset-0 z-40 grid place-items-center bg-midnight-950/70 p-3 backdrop-blur-sm" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>

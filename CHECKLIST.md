@@ -73,6 +73,10 @@ Legend: ✅ implemented and tested · 🟡 implemented, needs your live credenti
 - ✅ After completion: animated chest opening with light beams, then an unrolling illustrated scroll letter with both portraits, holly, wax seal, string lights, snow and warm glow
 - ✅ Letter content covers everything requested and is signed *Your favourite Birdie, Arty ♡*. Edit it in `src/content/letter.ts`
 - ✅ **Book of Memories** (`/memories`): unlocks once the chest is opened (sealed page before that), linked from under the letter. Real moments shown as gold-framed plates in an old book with handwritten captions; click a plate for a lightbox (arrow keys, Escape, prev/next buttons). Images converted (including the HEIC) and compressed to WebP, about 160–210 KB each, served through next/image with blur placeholders. Tested on desktop and mobile with no console errors. Add plates in `src/content/memories.ts`
+- ✅ Goose chase mini-game (Chapter 3): catch Sir Honksworth 3 times in 20 seconds with mouse, touch or keyboard; win for the Certified Goose Wrangler achievement, or roll the dice instead. Tested with mouse and touch
+- ✅ Typewriter dialogue with a voice blip per speaker (tap to finish a line; silent when sound effects are off; instant with reduced motion)
+- ✅ Parallax: scene layers follow the mouse or phone tilt; phones move only the large layers; off with reduced motion
+- ✅ Full-body animated heroes walk on each chapter, pose for each line, and new items fly into Arty's bag
 - ✅ Christmas lock: before midnight on 25 December (in the visitor's own time zone) every page shows a chained storybook cover with a live countdown, snow and a goose guard; it opens by itself at midnight. Tested in Toronto time, including the second it ticks over
 - ✅ Book of Memories shortcut in the top icon bar: shows a lock until the letter has been read, then opens the gallery directly
 
