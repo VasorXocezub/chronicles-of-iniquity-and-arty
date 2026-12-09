@@ -260,3 +260,26 @@ html[data-motion="reduced"] *::after {
 /* ---- butterfly wings ---- */
 @keyframes flutter { 0%, 100% { transform: scaleX(1); } 50% { transform: scaleX(0.35); } }
 .flutter-l, .flutter-r { animation: flutter 0.9s ease-in-out infinite; }
+
+/* ---- full-body hero figures ---- */
+@keyframes fig-idle { 0%,100% { transform: translateY(0) scaleY(1); } 50% { transform: translateY(0) scaleY(1.015); } }
+.fig-idle { animation: fig-idle 3.2s ease-in-out infinite; }
+@keyframes fig-talk { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-2px); } }
+.fig-talk { animation: fig-talk 0.5s ease-in-out infinite; }
+@keyframes fig-walk { 0%,100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(-5px) rotate(2deg); } }
+.fig-walk { animation: fig-walk 0.42s ease-in-out infinite; }
+.fig-walk .fig-leg-l { animation: fig-step 0.42s ease-in-out infinite; transform-box: view-box; transform-origin: 52px 144px; }
+.fig-walk .fig-leg-r { animation: fig-step 0.42s ease-in-out infinite reverse; transform-box: view-box; transform-origin: 68px 144px; }
+@keyframes fig-step { 0%,100% { transform: rotate(14deg); } 50% { transform: rotate(-14deg); } }
+@keyframes fig-dance { 0% { transform: rotate(-7deg) translateY(0); } 50% { transform: rotate(0deg) translateY(-8px); } 100% { transform: rotate(7deg) translateY(0); } }
+.fig-dance { animation: fig-dance 0.5s ease-in-out infinite alternate; }
+@keyframes fig-laugh { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-3px) rotate(-1.5deg); } }
+.fig-laugh { animation: fig-laugh 0.28s ease-in-out 6; }
+@keyframes fig-jump { 0% { transform: translateY(0) scaleY(1); } 25% { transform: translateY(0) scaleY(0.92); } 55% { transform: translateY(-14px) scaleY(1.05); } 100% { transform: translateY(0) scaleY(1); } }
+.fig-jump { animation: fig-jump 0.55s ease-out 1; }
+.fig-tap .fig-leg-r { animation: fig-tap 0.35s ease-in-out infinite alternate; transform-box: view-box; transform-origin: 66px 188px; }
+@keyframes fig-tap { from { transform: rotate(0deg); } to { transform: rotate(-9deg); } }
+@keyframes fig-mouth-talk { 0%,100% { transform: scaleY(0.35); } 50% { transform: scaleY(1); } }
+.fig-mouth-talk { animation: fig-mouth-talk 0.22s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+@keyframes fig-bag-gulp { 0% { transform: scale(1); } 35% { transform: scale(1.35, 1.2); } 60% { transform: scale(0.92); } 100% { transform: scale(1); } }
+.fig-bag-gulp { animation: fig-bag-gulp 0.5s ease-out 1; }
