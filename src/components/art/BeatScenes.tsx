@@ -6,6 +6,7 @@
  */
 import type { BeatSceneKey } from "@/lib/types";
 import { Frame } from "./ChapterScenes";
+import { Butterfly } from "./Butterfly";
 import { Castle, Fireflies, Lantern, Moon, Mountains, Mushroom, Pine, Stars, rand } from "./primitives";
 
 /* ---------- small shared bits ---------- */
@@ -213,6 +214,7 @@ function Split() {
         const y = 470 - Math.sin(t * Math.PI) * 262;
         return <circle key={i} cx={x} cy={y} r="10" fill="#fff6d5" className="twinkle" style={{ animationDelay: `${i * 0.5}s` }} />;
       })}
+      <Moon x={800} y={90} r={40} />
       <text x="800" y="200" textAnchor="middle" fontFamily="var(--font-display)" fontSize="34" fill="#fbf5e6" opacity="0.9">
         Same time tomorrow?
       </text>
@@ -611,6 +613,7 @@ function Steps() {
           })}
         </g>
       ))}
+      <Moon x={1460} y={120} r={56} />
       {/* the Great Tree, glowing */}
       <circle cx="420" cy="420" r="300" fill="url(#glow-warm)" opacity="0.5" />
       <Pine x={420} y={640} h={460} lights color="#1b3a29" />
@@ -618,6 +621,7 @@ function Steps() {
         <circle cx="0" cy="80" r="90" fill="url(#glow-warm)" className="pulse-glow" />
         <rect x="-34" y="60" width="68" height="40" rx="4" fill="#c9a24a" stroke="#7d5f1f" strokeWidth="3" />
         <path d="M-34 60 C-34 34 34 34 34 60Z" fill="#e3c477" stroke="#7d5f1f" strokeWidth="3" />
+        <Butterfly x={6} y={30} s={0.8} />
       </g>
       {/* castle steps */}
       <g transform="translate(1100 300)">

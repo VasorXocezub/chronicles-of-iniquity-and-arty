@@ -44,8 +44,10 @@ const ch1: Chapter = {
     {
       id: "c1-meet",
       lines: [
-        { speaker: "iniquity", text: "Who's Arty? …Fine. One game." },
-        { speaker: "arty", text: "Hi. I'm Arty. Don't worry, I'll be carrying you today." },
+        { speaker: "iniquity", text: "Who's Artemis? …Fine. One game." },
+        { speaker: "arty", text: "Hi. I'm Artemis. Don't worry, I'll be carrying you today." },
+        { speaker: "iniquity", text: "Artemis. That's a lot of name for someone I just met. Arty?", mood: "smug" },
+        { speaker: "arty", text: "…Fine. Arty. Only you, though.", mood: "soft" },
         { speaker: "narrator", text: "The omnibus doors swung open over the island. How should Iniquity respond to this outrageous claim?" },
       ],
       choices: [
@@ -247,12 +249,12 @@ const ch1: Chapter = {
         { speaker: "iniquity", text: "Bro, you can't just take all my loot.", mood: "annoyed" },
         { speaker: "arty", text: "Bro, I literally can.", mood: "smug" },
         { speaker: "narrator", text: "The first ‘bro’. There would be thousands more." },
-        { speaker: "narrator", text: "*Day 47.* Arty has called out every enemy on the island before Iniquity even sees them, and has not stopped chirping about it all night." },
+        { speaker: "narrator", text: "*Day 47.* Another evening, another lobby. By now neither of them even asks if the other is coming. They just are." },
       ],
       choices: [
         {
           id: "birdie",
-          label: "“Eyes like a hawk, and you never stop chirping. I'm calling you Birdie.”",
+          label: "“GG, Birdie.”",
           hint: "+ Heart",
           next: "c1-birdie",
           effects: [{ type: "heart", amount: 1 }, { type: "flag", key: "c1_birdie" }],
@@ -272,7 +274,7 @@ const ch1: Chapter = {
         { speaker: "arty", text: "Birdie?", mood: "shocked" },
         { speaker: "iniquity", text: "Birdie. It suits you. Deal with it.", mood: "smug" },
         { speaker: "arty", text: "…I'll allow it.", mood: "soft" },
-        { speaker: "narrator", text: "She has never once let anyone else call her that." },
+        { speaker: "narrator", text: "It stuck." },
       ],
       next: "c1-montage",
     },
@@ -281,30 +283,38 @@ const ch1: Chapter = {
       lines: [
         { speaker: "iniquity", text: "Forty-seven days. Every chest. Every drop. Every single shield potion. Do you know what that does to a man?", mood: "annoyed" },
         { speaker: "arty", text: "Okay, Fleefer.", mood: "smug" },
-        { speaker: "iniquity", text: "…What's a Fleefer?", mood: "shocked" },
-        { speaker: "arty", text: "You. You're a Fleefer now. It's permanent.", mood: "laugh" },
-        { speaker: "narrator", text: "Nobody, including Arty, knows what a Fleefer is. It stuck anyway." },
+        { speaker: "iniquity", text: "Don't.", mood: "annoyed" },
+        { speaker: "arty", text: "Fleefer.", mood: "laugh" },
+        { speaker: "narrator", text: "It stuck." },
       ],
       next: "c1-montage",
     },
     {
       id: "c1-montage",
       lines: [
+        { speaker: "narrator", text: "*Day 90.* They discover they both drink the same fizzing Elixir of the Green Claw. From then on, two flasks crack open at the same moment every evening, nine hours apart. A sacred ritual is born." },
         {
           speaker: "narrator",
           text: (s) =>
             s.flags.c1_birdie
-              ? "*Day 120.* Iniquity complains about one stolen shield potion too many. Arty sighs: ‘Okay, Fleefer.’ He asks what a Fleefer is. She refuses to explain. It sticks."
-              : "*Day 120.* Arty spots a sniper three hills away before Iniquity has even landed. ‘How did you SEE that?’ ‘Eyes like a hawk.’ ‘Okay… Birdie.’ She pretends to hate it. It sticks.",
+              ? "*Day 120.* Iniquity complains about one stolen shield potion too many. Arty sighs: ‘Okay, Fleefer.’ It sticks."
+              : "*Day 120.* Somewhere in the middle of a game, Iniquity calls her ‘Birdie’ for the first time. It sticks.",
         },
         { speaker: "narrator", text: "*Day 200.* For once, Iniquity actually listens to her and rotates early. They win." },
         { speaker: "arty", text: "Good boy.", mood: "smug" },
         { speaker: "iniquity", text: "Don't call me that.", mood: "annoyed" },
         { speaker: "narrator", text: "He does not hate it. He will never admit that he does not hate it." },
+        { speaker: "narrator", text: "*Day 250.* A message arrives in the middle of the afternoon, which is the middle of the night for one of them." },
+        { speaker: "iniquity", text: "Saw a butterfly today and thought of you.", mood: "soft" },
+        { speaker: "arty", text: "…That's actually really sweet, bro.", mood: "soft" },
+        { speaker: "iniquity", text: "Don't make it weird.", mood: "annoyed" },
+        { speaker: "narrator", text: "She didn't make it weird. She did screenshot it." },
+        { speaker: "narrator", text: "Some nights, between games, they both step outside and look up. Different skies. Same stars. Same moon." },
         { speaker: "narrator", text: "*Day 300.* Somewhere along the way, the two strangers a friend introduced became best friends. Neither of them noticed the exact day. It just turned out that every day had the same plan." },
         { speaker: "arty", text: "Same time tomorrow, bro?", mood: "soft" },
         { speaker: "iniquity", text: "Obviously, Birdie. See you tomorrow, Bra.", mood: "soft" },
       ],
+      effects: [{ type: "item", id: "elixir" }],
       next: "c1-end",
     },
     {
@@ -1524,7 +1534,10 @@ const ch6: Chapter = {
     {
       id: "c6-final",
       lines: [
-        { speaker: "narrator", text: "Later, as the party winds down, the two heroes sit on the castle steps with two mugs of very much not-lukewarm cocoa." },
+        { speaker: "narrator", text: "Later, as the party winds down, the two heroes sit on the castle steps with two mugs of very much not-lukewarm cocoa (and, for later, two Elixirs of the Green Claw)." },
+        { speaker: "narrator", text: "Above the castle, the sky is crowded with stars, and a big silver moon hangs over the Great Tree." },
+        { speaker: "arty", text: "Same moon as back home, you know.", mood: "soft" },
+        { speaker: "iniquity", text: "Same moon as mine too. That's the whole trick, Birdie.", mood: "soft" },
         { speaker: "arty", text: "Good boy. You managed not to get us killed." },
         { speaker: "iniquity", text: "Birdie, I have another plan." },
         { speaker: "arty", text: "Absolutely not." },
@@ -1541,7 +1554,7 @@ const ch6: Chapter = {
         },
         { speaker: "iniquity", text: "You're still not giving me my loot back, are you?", mood: "emote" },
         { speaker: "arty", text: "Not a chance, bro.", mood: "emote" },
-        { speaker: "narrator", text: "And somewhere beneath the Great Tree, where it definitely hadn't been a moment ago, a small golden treasure chest begins to glow." },
+        { speaker: "narrator", text: "And somewhere beneath the Great Tree, where it definitely hadn't been a moment ago, a small golden treasure chest begins to glow. A little blue butterfly settles on its lid, as if it has been waiting." },
       ],
       effects: [
         { type: "quest", id: "return-mistletoe", status: "completed" },

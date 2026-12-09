@@ -85,6 +85,13 @@ export const ITEMS: Record<string, Item> = {
     lore: "The previous owner's note says: ‘It led me to a goose. Twice.’",
     rarity: "uncommon",
   },
+  elixir: {
+    id: "elixir",
+    name: "Elixir of the Green Claw",
+    description: "A tall, fizzing flask marked with a glowing green claw print. +5 to staying up far too late. +10 to ‘one more game’.",
+    lore: "Brewed in both the north and the south. They always crack one open at the same moment, nine hours apart.",
+    rarity: "uncommon",
+  },
   hiccups: {
     id: "hiccups",
     name: "Bottled Hiccups of Prophecy",
@@ -248,6 +255,7 @@ export const EASTER_EGGS = [
   "hidden-chest",
   "fleefer",
   "castle-window",
+  "butterfly",
 ] as const;
 
 export const GEESE = ["goose-village", "goose-map", "goose-tavern", "goose-forest", "goose-heroes"] as const;

@@ -108,6 +108,7 @@ export const ABILITY_NAMES: Record<Ability, string> = {
 export const HEROES = {
   iniquity: {
     name: "Iniquity",
+    fullName: null,
     realName: "Ian",
     home: "The Kingdom of Iniquity (Canada)",
     level: 12,
@@ -130,6 +131,7 @@ export const HEROES = {
       "Elite-tier banter",
       "World-class complainer (it's basically a sport)",
       "Loyal to the bone (will deny this)",
+      "Never queues up without an Elixir of the Green Claw",
     ],
     weaknesses: [
       "Says 'Birdie, I have a plan'",
@@ -154,11 +156,12 @@ export const HEROES = {
   },
   arty: {
     name: "Arty",
-    realName: "Arty",
+    fullName: "Artemis",
+    realName: "Artemis",
     home: "The Realm of Arty (South Africa)",
     level: 12,
     levelNote: "Actually 14. She checked.",
-    aliases: ["Birdie", "Bra", "Bro"],
+    aliases: ["Arty", "Birdie", "Bra", "Bro"],
     secretAlias: null,
     attributes: { STR: 11, DEX: 17, CON: 13, INT: 15, WIS: 16, CHA: 15 } as Attributes,
     attributeNotes: {
@@ -170,18 +173,20 @@ export const HEROES = {
       CHA: "Lethal one-word replies. 'Fleefer.'",
     } as Record<Ability, string>,
     strengths: [
-      "Eyes like a hawk: spots every loot drop first (hence: Birdie)",
+      "Spots every loot drop first. Every. Single. One.",
       "Revives Ian with only mild judgement",
       "Unmatched deadpan",
       "Steals ALL of Ian's loot. All of it. Every time.",
       "Will emote on any surface, mid-fight if necessary",
       "Infinite patience (finite in practice)",
+      "Runs on Elixir of the Green Claw and moonlight",
     ],
     weaknesses: [
       "Cannot let a bad pun slide",
       "Will absolutely say 'I told you so'",
       "Believes Ian when he says 'trust me'",
       "Snacks (shared only with the worthy)",
+      "Butterflies. Will stop mid-fight to watch one",
     ],
     gear: [
       { icon: "bracelet", name: "Friendship Bracelet", tip: "Matching set. She'd never admit she checks it's still on." },
@@ -192,7 +197,7 @@ export const HEROES = {
       { icon: "rusk", name: "Tin of Rusks", tip: "Dunk in coffee for +3 to patience. Not shared with Fleefers." },
     ],
     personality:
-      "A sharp-eyed adventurer from the sun-drenched south, where Christmas comes in summer and the braai is sacred. Arty is the brains, the bottomless loot bag and the long-suffering voice of reason in a two-person party with no reason at all. She will roast you, revive you and roast you again for needing the revive.",
+      "Artemis to the realm, Arty to exactly one person. A sharp-eyed adventurer from the sun-drenched south, where Christmas comes in summer and the braai is sacred. Arty is the brains, the bottomless loot bag and the long-suffering voice of reason in a two-person party with no reason at all. She will roast you, revive you and roast you again for needing the revive. Loves butterflies, starry skies and the moon, and will deny being sentimental about any of them.",
     quote: "Good boy. You managed not to get us killed.",
     quoteReply: "Bra, that was ONE time.",
   },

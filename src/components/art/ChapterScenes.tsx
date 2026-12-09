@@ -353,6 +353,7 @@ function JinglevaleScene({ beat }: { beat?: SceneBeat }) {
   return (
     <Frame sky={["#0c1526", "#1c2f4f", "#3f7f7a"]}>
       <Stars count={90} h={420} seed={14} />
+      <Moon x={180} y={120} r={52} />
       {/* fireworks */}
       {[[300, 180, "#ead08c"], [1300, 140, "#9fd0c6"], [900, 100, "#a8505b"]].map(([x, y, c], i) => (
         <g key={i} className="pulse-glow" style={{ animationDelay: `${i * 0.9}s` }}>

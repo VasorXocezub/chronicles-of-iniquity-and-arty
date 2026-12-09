@@ -1,5 +1,6 @@
 import type React from "react";
 import type { Mood } from "@/lib/types";
+import { Butterfly } from "./Butterfly";
 /**
  * Hand-built layered SVG portraits for the two heroes.
  * Want them to look more like the real people? Tweak the palettes below
@@ -395,7 +396,7 @@ export function ArtyPortrait({ className, crop = false, mood = "neutral", ...res
       className={className}
       {...rest}
       role="img"
-      aria-label="Portrait of Arty: a freckled, smiling ranger with long wavy brown hair fading to caramel, in a forest-green cloak with a protea brooch and a little sunbird on her shoulder, framed by a warm southern summer sky and a flat-topped mountain."
+      aria-label="Portrait of Arty: a freckled, smiling ranger with long wavy brown hair fading to caramel, in a forest-green cloak with a protea brooch and a little blue butterfly on her shoulder, framed by a warm southern summer sky and a flat-topped mountain."
     >
       <Defs id={id} look={L} sky={["#2a4268", "#c9805a", "#ead08c"]} />
       <g clipPath={`url(#${id}-arch)`}>
@@ -403,6 +404,9 @@ export function ArtyPortrait({ className, crop = false, mood = "neutral", ...res
         {/* sun */}
         <circle cx="300" cy="250" r="70" fill={`url(#${id}-glow)`} />
         <circle cx="300" cy="250" r="34" fill="#f5e4b3" opacity="0.9" />
+        {/* the moon, rising early */}
+        <circle cx="96" cy="92" r="16" fill="#fbf5e6" opacity="0.9" />
+        <circle cx="103" cy="88" r="14" fill="#2a4268" opacity="0.85" />
         {/* stars fading into dusk */}
         {[[80, 60], [140, 36], [250, 44], [330, 80], [60, 120]].map(([x, y], i) => (
           <circle key={i} cx={x} cy={y} r="1.6" fill="#fff6d5" className="twinkle" style={{ animationDelay: `${i * 0.5}s` }} />
@@ -497,17 +501,8 @@ export function ArtyPortrait({ className, crop = false, mood = "neutral", ...res
           <path d="M0 0 l36 -10" stroke="#7d5f1f" strokeWidth="1" />
         </g>
 
-        {/* ---- Sunbird on shoulder ---- */}
-        <g transform="translate(96 330)"><g className="bob">
-          <path d="M0 18 c0 -14 14 -22 28 -18 c10 3 14 12 12 20 c-6 8 -30 10 -40 -2z" fill="#336b4a" stroke="#12261b" strokeWidth="1.2" />
-          <path d="M6 20 c8 2 20 2 30 -2 c-2 8 -14 12 -24 10z" fill="#8c3a46" />
-          <path d="M-14 26 l16 -6 l-2 8z" fill="#1b3a29" />
-          <circle cx="30" cy="4" r="9" fill="#3f7f7a" stroke="#12261b" strokeWidth="1.2" />
-          <circle cx="33" cy="2" r="2" fill="#120c08" />
-          <circle cx="33.7" cy="1.3" r="0.7" fill="#fff" />
-          <path d="M38 5 q12 4 18 14 q-10 -4 -18 -8z" fill="#2b1d12" />
-          <path d="M14 30 v8 M22 30 v8" stroke="#2b1d12" strokeWidth="1.5" />
-        </g></g>
+        {/* ---- Butterfly companion on her shoulder ---- */}
+        <Butterfly x={118} y={336} s={1.1} />
       </g>
       <ArchFrame id={id} />
     </svg>

@@ -190,6 +190,11 @@ export function Providers({ children }: { children: ReactNode }) {
         sound.play("chime");
         toast({ kind: "info", title: "A bird chirps somewhere.", body: "Iniquity: “Birdie, I have a plan.” Arty, from very far away: “No.”" });
         buf = "";
+      } else if (buf.endsWith("butterfly")) {
+        rawDispatch({ type: "FIND_EGG", id: "butterfly" });
+        sound.play("chime");
+        toast({ kind: "egg", title: "A butterfly flutters past.", body: "Iniquity, once: “Saw a butterfly and thought of you.” Arty screenshotted it. Obviously." });
+        buf = "";
       } else if (buf.endsWith("emote")) {
         sound.play("chime");
         window.dispatchEvent(new Event("chronicles:emote"));

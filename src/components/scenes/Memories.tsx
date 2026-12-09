@@ -9,6 +9,7 @@ import { useAmbience } from "@/components/game/useAmbience";
 import { Atmosphere } from "@/components/ui/Atmosphere";
 import { Divider, Parchment } from "@/components/ui/Ornaments";
 import { OrnateLink } from "@/components/ui/OrnateButton";
+import { Butterfly } from "@/components/art/Butterfly";
 import { MEMORIES } from "@/content/memories";
 import { sound } from "@/lib/audio";
 
@@ -69,6 +70,13 @@ export function Memories() {
       <Atmosphere snow={50} motes={16} warm />
       <div className="relative mx-auto max-w-6xl px-3 pt-20 sm:px-6">
         <header className="text-center">
+          <svg viewBox="0 0 240 70" className="mx-auto mb-1 h-14 w-48" aria-hidden="true">
+            <circle cx="120" cy="34" r="22" fill="#fbf5e6" />
+            <circle cx="130" cy="28" r="20" fill="#13213a" />
+            {[[40, 30, 2.4], [70, 14, 1.6], [86, 46, 1.8], [168, 16, 2], [190, 44, 2.4], [212, 24, 1.5], [24, 52, 1.4]].map(([x, y, r], i) => (
+              <circle key={i} cx={x} cy={y} r={r} fill="#ead08c" className="twinkle" style={{ animationDelay: `${i * 0.4}s` }} />
+            ))}
+          </svg>
           <p className="font-heading text-xs tracking-[0.4em] text-teal-300">AN APPENDIX, ADDED BY HAND</p>
           <h1 className="gilded-text font-display text-4xl sm:text-6xl">The Book of Memories</h1>
           <Divider className="mt-2" />
@@ -106,7 +114,10 @@ export function Memories() {
               </motion.li>
             ))}
           </ul>
-          <p className="mt-12 text-center font-fell text-base italic text-ink-soft">The rest of the pages are blank. We&apos;ll fill them in. Same time tomorrow.</p>
+          <svg viewBox="-40 -32 80 56" className="mx-auto mt-12 h-10 w-14" aria-hidden="true">
+            <Butterfly />
+          </svg>
+          <p className="mt-2 text-center font-fell text-base italic text-ink-soft">The rest of the pages are blank. We&apos;ll fill them in. Same time tomorrow.</p>
         </Parchment>
 
         <div className="mt-10 flex justify-center">

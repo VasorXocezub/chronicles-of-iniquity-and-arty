@@ -233,6 +233,20 @@ const ICONS: Record<string, ReactElement> = {
       <rect x="29" y="4" width="6" height="6" rx="2" fill="#c9a24a" stroke="#4a3624" />
     </g>
   ),
+  elixir: (
+    <g>
+      <rect x="20" y="8" width="24" height="50" rx="6" fill="#1a1d1f" stroke="#2b1d12" strokeWidth="2" />
+      <rect x="22" y="6" width="20" height="6" rx="2" fill="#9aa3ad" stroke="#2b1d12" strokeWidth="1.2" />
+      <circle cx="32" cy="34" r="14" fill="#5ac08a" opacity="0.25" />
+      <ellipse cx="32" cy="38" rx="5" ry="6" fill="#7cf0a0" />
+      {[[-7, -4], [-2.5, -9], [2.5, -9], [7, -4]].map(([dx, dy], i) => (
+        <path key={i} d={`M${32 + dx} ${32 + dy} l${dx * 0.25} -5`} stroke="#7cf0a0" strokeWidth="2.6" strokeLinecap="round" />
+      ))}
+      <path d="M24 14 v38" stroke="#ffffff" strokeOpacity="0.25" strokeWidth="2" />
+      <circle cx="48" cy="14" r="1.6" fill="#7cf0a0" />
+      <circle cx="51" cy="20" r="1.1" fill="#7cf0a0" />
+    </g>
+  ),
   rusk: (
     <g>
       <rect x="12" y="20" width="40" height="34" rx="4" fill="#3f7f7a" stroke="#1d3d3a" strokeWidth="2" />

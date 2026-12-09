@@ -46,6 +46,11 @@ Legend: ✅ implemented and tested · 🟡 implemented, needs your live credenti
 - ✅ Typing `emote` anywhere makes both heroes dance
 - ✅ Backgrounds change with the story: 14 extra full illustrated scenes crossfade in at story beats (Ch1: first meeting on the hilltop, ambush at the ruined tower, the storm and the stolen loot, the north/south 'Same time tomorrow?' montage; Ch2: Old Mags' bar, the cellar sword, the snowy lane; Ch3: the singing mushroom glade, the sprites' toll bridge; Ch4: the rope bridge, Gary's ice office, the blizzard campfire; Ch5: dawn outside the cave; Ch6: the castle steps). Which node shows which scene is set in `src/content/scenes.ts`. All 19 scenes were reached in automated play-throughs with no console errors
 - ✅ Chapter 1 montage shows them going from strangers to best friends (Day 1, Day 12, Day 47, Day 120, Day 200, Day 300), and the nicknames appear gradually: first 'bro', then Birdie or Fleefer depending on your choice, then the other one, then Good Boy
+- ✅ Artemis is Arty's full name on her sheet ("Artemis, called Arty") and in the first meeting; Arty everywhere in dialogue
+- ✅ Butterflies are Arty's motif: a butterfly companion on her portrait, butterflies on her sheet (click one for an Easter egg, or type `butterfly`), the "saw a butterfly and thought of you" moment in the montage, and a butterfly on the chest at the end
+- ✅ Starry skies and the moon: a moon in the montage, Jinglevale, the castle steps, Arty's portrait and the Book of Memories; the ending has a "same moon" moment
+- ✅ Elixir of the Green Claw (their energy drink, an original fantasy design with no real branding): a satchel item from the montage, on the tavern menu, and in the ending
+- ✅ Birdie and Fleefer are used as inside jokes with no explanation of where they came from
 - ✅ Character sheets line up row by row on wide screens (shared CSS subgrid rows); checked at 1280, 1440 and 1920 px wide
 - ✅ Re-tested after these changes: four full play-throughs (desktop first, second and third-choice paths; mobile second-choice path) reached the treasure and letter with no console errors; endings heartfelt, heartfelt, chaotic, heartfelt. *Dance Partners*, *Daylight Robbery* and *Certified Complainer* all unlocked during those runs
 

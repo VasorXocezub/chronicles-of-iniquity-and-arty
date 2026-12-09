@@ -2,6 +2,7 @@
 
 import { AnimatePresence, motion } from "framer-motion";
 import { MapPin, Sparkles } from "lucide-react";
+import { Butterfly } from "@/components/art/Butterfly";
 import { useState } from "react";
 import { ArtyPortrait, IniquityPortrait } from "@/components/art/Portraits";
 import { Goose } from "@/components/art/Creatures";
@@ -107,7 +108,31 @@ function Sheet({ hero }: { hero: "iniquity" | "arty" }) {
       {/* On wide screens both sheets share one set of grid rows, so matching sections line up exactly. */}
       <header className="text-center xl:col-span-2 xl:self-start">
         <div className="font-heading text-[11px] uppercase tracking-[0.35em] text-burgundy-700">Character Sheet</div>
-        <h2 className="font-display text-4xl text-ink sm:text-5xl">{H.name}</h2>
+        {H.fullName ? (
+          <>
+            <h2 className="flex items-center justify-center gap-2 font-display text-4xl text-ink sm:text-5xl">
+              <button
+                type="button"
+                onClick={() => {
+                  if (!state.eggsFound.includes("butterfly")) findEgg("butterfly", "A butterfly lands on the page.", "Iniquity, once: “Saw a butterfly and thought of you.” She screenshotted it. Obviously.");
+                }}
+                aria-label="A small blue butterfly resting on the page"
+                className="h-10 w-12 transition hover:scale-110"
+              >
+                <svg viewBox="-40 -32 80 56" className="h-full w-full" aria-hidden="true">
+                  <Butterfly />
+                </svg>
+              </button>
+              {H.fullName}
+              <svg viewBox="-40 -32 80 56" className="h-10 w-12 -scale-x-100 opacity-80" aria-hidden="true">
+                <Butterfly flap={false} color="#7fb0dc" />
+              </svg>
+            </h2>
+            <p className="-mt-1 font-heading text-xs uppercase tracking-[0.3em] text-burgundy-700">called {H.name}</p>
+          </>
+        ) : (
+          <h2 className="font-display text-4xl text-ink sm:text-5xl">{H.name}</h2>
+        )}
         <p className="font-fell text-lg italic text-ink-soft">{cls.title}</p>
         <div className="mt-1 flex flex-wrap items-center justify-center gap-x-4 gap-y-1 font-heading text-xs uppercase tracking-[0.18em] text-ink-soft">
           <span className="inline-flex items-center gap-1">
