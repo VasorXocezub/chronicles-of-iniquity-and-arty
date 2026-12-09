@@ -16,6 +16,7 @@ import { DiceRoller, type RollOutcome } from "@/components/game/DiceRoller";
 import { HeroStage } from "@/components/game/HeroStage";
 import { useGame } from "@/components/game/Providers";
 import { useAmbience } from "@/components/game/useAmbience";
+import { useParallax } from "@/components/game/useParallax";
 import { CHAPTERS, getChapter } from "@/content/chapters";
 import { ITEMS } from "@/content/catalog";
 import { sceneFor } from "@/content/scenes";
@@ -86,6 +87,7 @@ export function ChapterPlayer({ chapterId }: { chapterId: string }) {
   const revealed = rev.node === nodeId ? rev.n : 1;
   const [rolling, setRolling] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const par = useParallax();
   const [flash, setFlash] = useState<{ kind: "nat20" | "good" | "bad" | "nat1"; k: number } | null>(null);
   const logRef = useRef<HTMLDivElement>(null);
   const flashSeq = useRef(0);
@@ -190,7 +192,8 @@ export function ChapterPlayer({ chapterId }: { chapterId: string }) {
   }
 
   return (
-    <div className="relative h-dvh min-h-[600px] overflow-hidden bg-midnight-950">
+    <motion.div className="relative h-dvh min-h-[600px] overflow-hidden bg-midnight-950" style={{ ["--px" as string]: par.x, ["--py" as string]: par.y }}>
+      <div className="px-scene absolute inset-0">
       <div
         key={flash?.kind === "nat1" ? `shake-${flash.k}` : "scene"}
         className={`absolute inset-0 ${flash?.kind === "nat1" ? "screen-shake" : ""} ${chapter.scene === "jinglevale" ? (beat.lit ? "scene-lit" : "scene-grey") : ""}`}
@@ -204,6 +207,7 @@ export function ChapterPlayer({ chapterId }: { chapterId: string }) {
             {sceneId === chapter.scene ? <ChapterScene scene={chapter.scene} eggs={eggs} beat={beat} /> : <BeatScene id={sceneId as BeatSceneKey} />}
           </motion.div>
         </AnimatePresence>
+      </div>
       </div>
       {/* dice result flash */}
       <AnimatePresence>
@@ -226,8 +230,10 @@ export function ChapterPlayer({ chapterId }: { chapterId: string }) {
           />
         )}
       </AnimatePresence>
-      {chapter.scene !== "tavern" && chapter.scene !== "cave" && <Atmosphere snow={chapter.scene === "realm" ? 0 : 110} motes={22} warm={chapter.scene === "jinglevale"} />}
-      {(chapter.scene === "tavern" || chapter.scene === "cave") && <Atmosphere snow={0} motes={30} warm />}
+      <div className="px-atmos pointer-events-none absolute inset-0">
+        {chapter.scene !== "tavern" && chapter.scene !== "cave" && <Atmosphere snow={chapter.scene === "realm" ? 0 : 110} motes={22} warm={chapter.scene === "jinglevale"} />}
+        {(chapter.scene === "tavern" || chapter.scene === "cave") && <Atmosphere snow={0} motes={30} warm />}
+      </div>
 
       {/* chapter heading */}
       <div className="pointer-events-none absolute left-3 top-[6.5rem] z-20 max-w-[80vw] sm:left-6 sm:top-5 sm:max-w-[45vw]">
@@ -267,7 +273,9 @@ export function ChapterPlayer({ chapterId }: { chapterId: string }) {
       {node && (
         <div className="absolute inset-x-0 bottom-0 z-20 flex justify-center px-2 pb-2 sm:px-6 sm:pb-6">
           <motion.div key={chapterId} initial={{ y: 40, opacity: 0 }} animate={{ y: 0, opacity: 1 }} className="w-full max-w-4xl">
-            <HeroStage moods={moods} npc={npc} loot={loot} />
+            <div className="px-stage">
+              <HeroStage moods={moods} npc={npc} loot={loot} />
+            </div>
             <Parchment className="px-4 pb-4 pt-5 sm:px-8 sm:pb-6 sm:pt-7">
               <div ref={logRef} className="max-h-[38vh] space-y-3 overflow-y-auto pr-1 scroll-thin sm:max-h-[34vh]" aria-live="polite">
                 <AnimatePresence initial={false}>
@@ -391,6 +399,6 @@ export function ChapterPlayer({ chapterId }: { chapterId: string }) {
       <Modal open={menuOpen} onClose={() => setMenuOpen(false)} title="Today at The Questionable Decision">
         {TAVERN_MENU}
       </Modal>
-    </div>
+    </motion.div>
   );
 }

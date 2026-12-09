@@ -283,3 +283,13 @@ html[data-motion="reduced"] *::after {
 .fig-mouth-talk { animation: fig-mouth-talk 0.22s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
 @keyframes fig-bag-gulp { 0% { transform: scale(1); } 35% { transform: scale(1.35, 1.2); } 60% { transform: scale(0.92); } 100% { transform: scale(1); } }
 .fig-bag-gulp { animation: fig-bag-gulp 0.5s ease-out 1; }
+
+/* ---- parallax: --px/--py run -1..1 (mouse or phone tilt). Inner layers only shift on desktop, to keep phones smooth ---- */
+.px-scene { transform: translate3d(calc(var(--px, 0) * -14px), calc(var(--py, 0) * -9px), 0) scale(1.06); will-change: transform; }
+.px-atmos { transform: translate3d(calc(var(--px, 0) * -30px), calc(var(--py, 0) * -16px), 0); will-change: transform; }
+.px-stage { transform: translate3d(calc(var(--px, 0) * 6px), calc(var(--py, 0) * 3px), 0); }
+@media (pointer: fine) {
+  .px-mid { transform: translate(calc(var(--px, 0) * -10px), calc(var(--py, 0) * -5px)); }
+  .px-far { transform: translate(calc(var(--px, 0) * 8px), calc(var(--py, 0) * 5px)); }
+  .px-near { transform: translate(calc(var(--px, 0) * -18px), calc(var(--py, 0) * -4px)); }
+}

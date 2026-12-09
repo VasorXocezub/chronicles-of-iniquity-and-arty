@@ -8,7 +8,7 @@ export function rand(i: number, seed = 1) {
 
 export function Stars({ count = 60, w = 1600, h = 400, seed = 1 }: { count?: number; w?: number; h?: number; seed?: number }) {
   return (
-    <g>
+    <g className="px-far">
       {Array.from({ length: count }).map((_, i) => {
         const x = rand(i, seed) * w;
         const y = rand(i, seed + 1) * h;
@@ -331,7 +331,7 @@ export function Haze({ y, color = "#f6e6c8", height = 160, opacity = 0.35 }: { y
 export function Hill({ d, top, bottom, rim, tufts = 0, seed = 1, tuftColor, yMin = 500, yMax = 900 }: { d: string; top: string; bottom: string; rim?: string; tufts?: number; seed?: number; tuftColor?: string; yMin?: number; yMax?: number }) {
   const id = `hill-${seed}-${top.replace("#", "")}`;
   return (
-    <g>
+    <g className="px-near">
       <defs>
         <linearGradient id={id} x1="0" y1="0" x2="0" y2="1">
           <stop offset="0" stopColor={top} />

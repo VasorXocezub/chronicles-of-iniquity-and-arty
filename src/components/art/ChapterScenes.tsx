@@ -18,7 +18,7 @@ export const Frame = ({ children, sky }: { children: React.ReactNode; sky: [stri
       </linearGradient>
     </defs>
     <rect width="1600" height="900" fill={`url(#sky-${sky.join("")})`} />
-    {children}
+    <g className="px-mid">{children}</g>
     {/* painterly finish: soft light from above, blotchy brush texture and fine paper grain */}
     <rect width="1600" height="900" fill="url(#paint-light)" pointerEvents="none" style={{ mixBlendMode: "soft-light" }} />
     <rect width="1600" height="900" filter="url(#paint-blotch)" opacity="0.32" pointerEvents="none" style={{ mixBlendMode: "soft-light" }} />
