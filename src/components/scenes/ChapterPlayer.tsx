@@ -288,7 +288,7 @@ export function ChapterPlayer({ chapterId }: { chapterId: string }) {
           />
         )}
       </AnimatePresence>
-      <Weather kind={weatherFor(chapter.scene, sceneId, !!beat.lit)} />
+      <Weather kind={weatherFor(chapter.scene, sceneId, !!beat.lit, nodeId)} />
 
       {/* chapter heading */}
       <div className="pointer-events-none absolute left-3 top-[6.5rem] z-20 max-w-[80vw] sm:left-6 sm:top-5 sm:max-w-[45vw]">

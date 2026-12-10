@@ -102,10 +102,10 @@ const ch1: Chapter = {
         { speaker: "narrator", text: "Iniquity dives. Iniquity lands. Iniquity reaches for the glowing chest…" },
         { speaker: "narrator", text: "…and it's already open. Empty. Arty is standing beside it with a suspiciously full bag, doing a small victory dance." },
         { speaker: "iniquity", text: "Did you just steal my chest? We've known each other for forty seconds.", mood: "shocked" },
-        { speaker: "arty", text: "Finders keepers, bro.", mood: "smug" },
+        { speaker: "arty", text: "Finders keepers.", mood: "smug" },
         { speaker: "iniquity", text: "That's not how it works. I FOUND it.", mood: "annoyed" },
         { speaker: "arty", text: "And I kept it. Both halves of the rule. Very legal.", mood: "smug" },
-        { speaker: "narrator", text: "This became the founding law of their friendship. Ian has been complaining about it ever since." },
+        { speaker: "narrator", text: "This became the founding law of their friendship. Iniquity has been complaining about it ever since." },
       ],
       effects: [{ type: "count", key: "complaints" }],
       next: "c1-ambush",
@@ -142,8 +142,8 @@ const ch1: Chapter = {
     {
       id: "c1-ambush-win",
       lines: [
-        { speaker: "narrator", text: "Iniquity slides into cover behind the rock just in time. Arrows fly. Arty picks off two of the Trio from the other side of it like she planned the whole thing. (She didn't. She's taking credit anyway.)" },
-        { speaker: "arty", text: "Not bad, bro." },
+        { speaker: "narrator", text: "Iniquity slides into cover behind the rock just in time. Shots fly. Arty picks off two of the Trio from the other side of it like she planned the whole thing. (She didn't. She's taking credit anyway.)" },
+        { speaker: "arty", text: "Not bad." },
         { speaker: "iniquity", text: "Not bad? I was incredible." },
         { speaker: "arty", text: "You were adequate. Incredible is a different word." },
       ],
@@ -165,7 +165,7 @@ const ch1: Chapter = {
       lines: [
         { speaker: "narrator", text: "NATURAL 1. Out of pure panic, Iniquity tries to place a wall. In the Zero Build Lands. Nothing happens. He presses it again. Still nothing." },
         { speaker: "iniquity", text: "Why isn't it… where are my walls?" },
-        { speaker: "arty", text: "Bro. We don't BUILD. We have never built. It's *Zero Build*." },
+        { speaker: "arty", text: "We don't BUILD. Nobody here builds. It's *Zero Build*." },
         { speaker: "narrator", text: "Arty wins the fight alone, then stands over him in silence for a very long time." },
       ],
       effects: [{ type: "chaos", amount: 1 }],
@@ -222,7 +222,7 @@ const ch1: Chapter = {
         { speaker: "iniquity", text: "Every time. EVERY time. I do the fighting, you do the shopping. Out of MY inventory.", mood: "annoyed" },
         { speaker: "iniquity", text: "And now you're dancing. On my loot. Do you know how disrespectful the dancing is?", mood: "annoyed" },
         { speaker: "arty", text: "Mm-hm. Keep going, I'm emoting to the rhythm of your complaining.", mood: "emote" },
-        { speaker: "narrator", text: "He kept going. For roughly the next several years." },
+        { speaker: "narrator", text: "He kept going. He has, technically, never stopped." },
       ],
       next: "c1-after",
     },
@@ -233,7 +233,7 @@ const ch1: Chapter = {
         { speaker: "narrator", text: "Arty drops a single, slightly used bandage at his feet." },
         { speaker: "arty", text: "Don't spend it all at once.", mood: "smug" },
         { speaker: "iniquity", text: "This is daylight robbery.", mood: "annoyed" },
-        { speaker: "arty", text: "It's evening in my time zone, bro.", mood: "laugh" },
+        { speaker: "arty", text: "It's evening in my time zone.", mood: "laugh" },
       ],
       next: "c1-after",
     },
@@ -584,7 +584,7 @@ const ch2: Chapter = {
     {
       id: "c2-brawl",
       lines: [
-        { speaker: "narrator", text: "Outside the tavern, a hulking troll in shiny armour steps out of an alley. A glowing ward hums around him: a full overshield. He swings once, and Iniquity, who was standing right there, goes down. Dramatically." },
+        { speaker: "narrator", text: "Outside the tavern, a hulking troll in shiny armour steps out of an alley. A glowing ward hums around him: a full overshield. He swings once, and Iniquity, who was standing right next to Arty, goes down. Dramatically." },
         { speaker: "arty", text: "You're so far away from me, bro." },
         { speaker: "iniquity", text: "Bro, what do you mean? You were right beside me.", mood: "shocked" },
         { speaker: "arty", text: "Was I?" },
@@ -595,7 +595,7 @@ const ch2: Chapter = {
         hero: "arty",
         ability: "DEX",
         dc: 13,
-        label: "Loose a volley of arrows at the Overshield Troll",
+        label: "Hit the Overshield Troll with everything you've got",
         success: "c2-brawl-win",
         failure: "c2-brawl-half",
         nat20: "c2-brawl-win",
@@ -605,7 +605,7 @@ const ch2: Chapter = {
     {
       id: "c2-brawl-win",
       lines: [
-        { speaker: "narrator", text: "Every arrow lands. The troll's overshield pops like a soap bubble, and he flees into the snow, deeply embarrassed." },
+        { speaker: "narrator", text: "Every shot lands. The troll's overshield pops like a soap bubble, and he flees into the snow, deeply embarrassed." },
         { speaker: "iniquity", text: "Bro, did you even hit… oh. Oh, you hit him.", mood: "shocked" },
         { speaker: "arty", text: "Avenged. You're welcome, Good Boy.", mood: "smug" },
         { speaker: "iniquity", text: "I was about to get up anyway." },
@@ -616,9 +616,8 @@ const ch2: Chapter = {
     {
       id: "c2-brawl-half",
       lines: [
-        { speaker: "narrator", text: "Half the volley thunks into the troll. The other half thunks into a nearby snowman, who did nothing to deserve this." },
+        { speaker: "narrator", text: "Half of Arty's shot hits the troll. The other half hits a nearby snowman, who did nothing to deserve this." },
         { speaker: "iniquity", text: "You missed half your shot. Bro, did you even hit him?", mood: "annoyed" },
-        { speaker: "arty", text: "I did." },
         { speaker: "iniquity", text: "He's got full health, full shields from what I see." },
         { speaker: "arty", text: "Impossible. Then he had overshield." },
         { speaker: "iniquity", text: "His overshield says full too. You sure you hit him?" },
@@ -632,8 +631,8 @@ const ch2: Chapter = {
     {
       id: "c2-end",
       lines: [
-        { speaker: "narrator", text: (s) => `And so the ${iClass(s)} and the ${aClass(s)} stepped out into the snow, armed with a talking sword, a vague plan, and the unshakeable confidence of two people who had absolutely not read the quest details.` },
-        { speaker: "narrator", text: "Outside, Iniquity has somehow acquired a sleigh. Nobody asks where from. He leans out of it, extremely pleased with himself." },
+        { speaker: "narrator", text: (s) => `And so the ${iClass(s)} and the ${aClass(s)} set off into the snow, armed with a talking sword, a vague plan, and the unshakeable confidence of two people who had absolutely not read the quest details.` },
+        { speaker: "narrator", text: "Around the corner, Iniquity has somehow acquired a sleigh. Nobody asks where from. He leans out of it, extremely pleased with himself." },
         { speaker: "iniquity", text: "Get in, my passenger princess.", mood: "smug" },
         { speaker: "arty", text: "Only because it's cold, bro.", mood: "soft" },
         { speaker: "narrator", text: "Arty climbs in, finds the snack bag in under three seconds, and is halfway through it before the sleigh even moves." },
@@ -1093,7 +1092,7 @@ const ch4: Chapter = {
         { speaker: "narrator", text: "Thwip. Arty sails up and lands beside him, just as a snow bandit creeps up behind Iniquity with a very large icicle." },
         { speaker: "arty", text: "Jeez, then why didn't you say so? The person is here.", mood: "shocked" },
         { speaker: "iniquity", text: "A person is here, yes." },
-        { speaker: "narrator", text: "Arty bonks the bandit clean off the tower with the end of her bow." },
+        { speaker: "narrator", text: "Arty bonks the bandit clean off the tower." },
         { speaker: "arty", text: "Saved your life.", mood: "smug" },
         { speaker: "narrator", text: "The tower, which has had enough of both of them, tips over. They fall off. In opposite directions. Arty lands on a high ledge; Iniquity rolls all the way down to the bottom." },
         { speaker: "arty", text: "Where are you going, bro?" },
@@ -1203,7 +1202,7 @@ const ch4: Chapter = {
     {
       id: "c4-camp",
       lines: [
-        { speaker: "narrator", text: "Night falls. A blizzard rolls in. The two of them shelter in a little cave beneath the summit, around a small crackling campfire." },
+        { speaker: "narrator", text: "Night falls, and the blizzard howls even harder. The two of them shelter in a little cave beneath the summit, around a small crackling campfire." },
         { speaker: "narrator", text: "For a while, neither of them says anything. The wind howls. The fire pops." },
         { speaker: "iniquity", text: "Birdie… why do you always wait for me in the lobby? Even when I'm late. Even when it's, like, the middle of the night for you." },
         { speaker: "arty", text: "Because it's not the same game without you, bro." },
@@ -1465,6 +1464,7 @@ const ch5: Chapter = {
         { speaker: "arty", text: "Wow. You saw that?! HE stole MY ammo!", mood: "shocked" },
         { speaker: "iniquity", text: "That's as it should be.", mood: "smug" },
         { speaker: "arty", text: "Oh, for flip's sake.", mood: "annoyed" },
+        { speaker: "narrator", text: "Robbed, Arty takes the one thing left in reach: something small, red and suspiciously warm." },
         { speaker: "iniquity", text: "Ooh. Did you keep that spicy one, at least?" },
         { speaker: "arty", text: "I did, yeah.", mood: "smug" },
         { speaker: "iniquity", text: "Good. The spicy ones are worth more." },
@@ -1679,10 +1679,10 @@ const ch6: Chapter = {
         { speaker: "arty", text: "Absolutely not." },
         { speaker: "iniquity", text: "You haven't even heard it." },
         { speaker: "arty", text: "…Fine. Same time tomorrow?", mood: "soft" },
-        { speaker: "narrator", text: "Iniquity digs in his pockets and tips a small mountain of shiny bolts into Arty's lap. Her ammo. Every last one, plus a few extra." },
+        { speaker: "narrator", text: "Iniquity digs in his pockets and tips a glittering heap into Arty's lap. Her ammo. Every last bit of it, plus a few extra." },
         { speaker: "iniquity", text: "There. And you say I don't give you anything.", mood: "smug" },
         { speaker: "arty", text: "…Okay. Ten points to Fleefer.", mood: "soft" },
-        { speaker: "arty", text: "But first. One more thing.", mood: "smug" },
+        { speaker: "arty", text: "One more thing, though.", mood: "smug" },
         { speaker: "narrator", text: "Arty stands up on the castle steps and starts to emote. Right there. In front of the entire kingdom." },
         {
           speaker: "narrator",

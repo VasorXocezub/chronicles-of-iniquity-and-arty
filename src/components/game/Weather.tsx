@@ -5,9 +5,9 @@ import { Atmosphere } from "@/components/ui/Atmosphere";
 import type { SceneKey } from "@/lib/types";
 
 /** The journey's weather and time of day: dusk snow → tavern night → forest mist → mountain blizzard → dawn at the cave → Christmas morning. */
-export type WeatherKey = "dusk" | "night-snow" | "indoors" | "mist" | "blizzard" | "pre-dawn" | "dawn" | "grey-morning" | "christmas-morning";
+export type WeatherKey = "dusk" | "night-snow" | "indoors" | "mist" | "blizzard" | "pre-dawn" | "dawn" | "in-cave" | "grey-morning" | "christmas-morning";
 
-export function weatherFor(scene: SceneKey, sceneId: string, lit: boolean): WeatherKey {
+export function weatherFor(scene: SceneKey, sceneId: string, lit: boolean, nodeId?: string): WeatherKey {
   switch (scene) {
     case "realm":
       return "dusk";
@@ -16,9 +16,9 @@ export function weatherFor(scene: SceneKey, sceneId: string, lit: boolean): Weat
     case "forest":
       return "mist";
     case "mountain":
-      return sceneId === "campfire" ? "night-snow" : "blizzard";
+      return nodeId === "c4-end" ? "dawn" : "blizzard";
     case "cave":
-      return sceneId === "dawn" ? "dawn" : "pre-dawn";
+      return sceneId === "dawn" ? "dawn" : "in-cave";
     case "jinglevale":
       return lit ? "christmas-morning" : "grey-morning";
   }
@@ -31,6 +31,7 @@ const TINTS: Record<WeatherKey, string> = {
   mist: "linear-gradient(to bottom, rgba(20,40,40,.2), transparent 50%)",
   blizzard: "linear-gradient(to bottom, rgba(220,235,255,.28), rgba(200,220,245,.12) 60%, rgba(240,248,255,.25))",
   "pre-dawn": "linear-gradient(to bottom, rgba(30,30,80,.3), transparent 60%)",
+  "in-cave": "radial-gradient(ellipse at 50% 30%, rgba(255,200,140,.14), transparent 70%)",
   dawn: "linear-gradient(to top, rgba(255,170,110,.35) 0%, rgba(255,210,160,.15) 40%, transparent 70%)",
   "grey-morning": "linear-gradient(to bottom, rgba(170,180,195,.28), rgba(150,160,175,.12))",
   "christmas-morning": "radial-gradient(ellipse at 70% 0%, rgba(255,230,170,.45), transparent 60%), linear-gradient(to bottom, rgba(255,245,220,.12), transparent)",
@@ -44,6 +45,7 @@ const LABELS: Record<WeatherKey, string> = {
   blizzard: "Blizzard",
   "pre-dawn": "Before dawn",
   dawn: "Dawn",
+  "in-cave": "Morning · inside the cave",
   "grey-morning": "Christmas morning · grey",
   "christmas-morning": "Christmas morning",
 };
@@ -72,6 +74,7 @@ export function Weather({ kind }: { kind: WeatherKey }) {
         {kind === "mist" && <Atmosphere snow={0} motes={40} />}
         {kind === "blizzard" && <Atmosphere snow={320} motes={0} wind={2.4} speed={2.2} />}
         {kind === "pre-dawn" && <Atmosphere snow={0} motes={26} warm />}
+        {kind === "in-cave" && <Atmosphere snow={0} motes={26} warm />}
         {kind === "dawn" && <Atmosphere snow={0} motes={34} warm />}
         {kind === "grey-morning" && <Atmosphere snow={70} motes={6} />}
         {kind === "christmas-morning" && <Atmosphere snow={60} motes={40} warm />}
