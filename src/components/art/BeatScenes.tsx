@@ -143,21 +143,20 @@ function Storm() {
       <Hill d="M-50 580 C300 540 700 560 1000 570 C1300 580 1500 560 1650 570 V900 H-50Z" top="#4a5a5a" bottom="#1b2a2a" rim="#e0c8ff" tufts={70} seed={17} tuftColor="#0c1a14" yMin={590} yMax={900} />
       {/* scattered loot, glowing by rarity */}
       {[
-        [300, 520, "#ffd98a", 1.3],
-        [480, 560, "#b07ae0", 1],
-        [640, 500, "#7ab8ff", 0.9],
-        [820, 540, "#ffd98a", 1.1],
-        [960, 510, "#8ad0a0", 0.9],
-        [560, 430, "#ffd98a", 0.8],
+        [690, 600, "#ffd98a", 0.75],
+        [760, 586, "#b07ae0", 0.6],
+        [830, 604, "#7ab8ff", 0.6],
+        [900, 590, "#8ad0a0", 0.55],
+        [790, 570, "#ffd98a", 0.5],
       ].map(([x, y, c, s], i) => (
         <g key={i} transform={`translate(${x} ${y}) scale(${s})`}>
           <path d="M-14 0 L-60 -260 L60 -260 L14 0Z" fill="url(#beam-fade)" opacity="0.8" />
-          <circle r="40" fill={c as string} opacity="0.35" className="pulse-glow" style={{ animationDelay: `${i * 0.4}s` }} />
+          <circle r="26" fill={c as string} opacity="0.3" className="pulse-glow" style={{ animationDelay: `${i * 0.4}s` }} />
           <rect x="-22" y="-10" width="44" height="14" rx="3" fill={c as string} stroke="#2b1d12" strokeWidth="2" transform={`rotate(${i * 25 - 40})`} />
         </g>
       ))}
       {/* the loot bag, suspiciously full */}
-      <g transform="translate(1080 470)">
+      <g transform="translate(985 614) scale(0.55)">
         <path d="M-50 0 C-70 -60 -30 -90 0 -90 C30 -90 70 -60 50 0Z" fill="#6b4416" stroke="#2b1d12" strokeWidth="3" />
         <path d="M-20 -88 q20 -14 40 0" stroke="#c9a24a" strokeWidth="5" fill="none" />
         <circle cx="0" cy="-50" r="70" fill="url(#glow-warm)" className="pulse-glow" />

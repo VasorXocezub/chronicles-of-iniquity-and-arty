@@ -4,7 +4,6 @@ import { AnimatePresence, motion } from "framer-motion";
 import { useEffect, useRef, useState, type RefObject } from "react";
 import { HeroFigure } from "@/components/art/HeroFigures";
 import { ItemIcon } from "@/components/art/ItemIcon";
-import { ArtyPortrait, IniquityPortrait } from "@/components/art/Portraits";
 import { SPEAKER_NAMES, SpeakerAvatar } from "@/components/art/Creatures";
 import type { StageMoods } from "@/lib/mood";
 import type { HeroId, Mood, Speaker } from "@/lib/types";
@@ -12,35 +11,8 @@ import { useGame } from "./Providers";
 
 export const EMOTE_EVENT = "chronicles:emote";
 
-function HeroCard({ hero, mood, active, dim }: { hero: HeroId; mood: Mood; active: boolean; dim: boolean }) {
-  const P = hero === "iniquity" ? IniquityPortrait : ArtyPortrait;
-  const dancing = mood === "emote";
-  return (
-    <motion.div
-      animate={{ scale: active ? 1.06 : 1, y: active ? -4 : 0, filter: dim ? "brightness(0.62) saturate(0.6)" : "brightness(1) saturate(1)" }}
-      transition={{ type: "spring", stiffness: 260, damping: 22 }}
-      className={`relative shrink-0 ${hero === "arty" ? "origin-bottom-right" : "origin-bottom-left"}`}
-      data-testid={`stage-${hero}`}
-      data-mood={mood}
-    >
-      <div className={dancing ? "hero-dance" : mood === "laugh" ? "hero-giggle" : mood === "shocked" ? "hero-jolt" : undefined}>
-        <div
-          className={`h-16 w-16 overflow-hidden rounded-full border-[3px] shadow-lg sm:h-24 sm:w-24 lg:h-28 lg:w-28 ${
-            active ? "border-gold-300 shadow-gold-500/40" : "border-gold-700/80"
-          }`}
-        >
-          <P crop mood={mood} className="h-full w-full" aria-label={`${hero === "iniquity" ? "Iniquity" : "Arty"} looks ${mood === "neutral" ? "on" : mood}`} />
-        </div>
-      </div>
-      <div className="absolute -bottom-2 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-sm bg-midnight-950/85 px-2 py-0.5 font-heading text-[9px] uppercase tracking-[0.2em] text-gold-200 sm:text-[10px]">
-        {hero === "iniquity" ? "Iniquity" : "Arty"}
-      </div>
-    </motion.div>
-  );
-}
-
 /** The heroes walk on when a chapter opens, then pose for every line. */
-function Figure({ hero, mood, talking, dim, gulp, innerRef }: { hero: HeroId; mood: Mood; talking: boolean; dim: boolean; gulp?: number; innerRef: RefObject<HTMLDivElement | null> }) {
+function Figure({ hero, mood, talking, active, dim, gulp, innerRef }: { hero: HeroId; mood: Mood; talking: boolean; active: boolean; dim: boolean; gulp?: number; innerRef: RefObject<HTMLDivElement | null> }) {
   const [walking, setWalking] = useState(true);
   useEffect(() => {
     const t = window.setTimeout(() => setWalking(false), 1500);
@@ -54,7 +26,15 @@ function Figure({ hero, mood, talking, dim, gulp, innerRef }: { hero: HeroId; mo
       animate={{ x: 0, filter: dim ? "brightness(0.75)" : "brightness(1)" }}
       transition={{ x: { duration: 1.5, ease: [0.25, 0.6, 0.35, 1] }, filter: { duration: 0.3 } }}
     >
-      <HeroFigure hero={hero} mood={mood} talking={talking && !walking} walking={walking} gulp={gulp} className={`h-24 w-[3.6rem] sm:h-40 sm:w-24 lg:h-48 lg:w-[7.2rem] ${hero === "iniquity" ? "" : "-scale-x-100"}`} />
+      {active && <div className="absolute inset-x-[-30%] bottom-0 h-1/2 rounded-full bg-[radial-gradient(ellipse_at_50%_100%,rgba(245,228,179,.45),transparent_70%)]" />}
+      <HeroFigure hero={hero} mood={mood} talking={talking && !walking} walking={walking} gulp={gulp} className={`relative h-28 w-[4.2rem] sm:h-44 sm:w-[6.6rem] lg:h-52 lg:w-[7.8rem] ${hero === "iniquity" ? "" : "-scale-x-100"}`} />
+      <div
+        className={`absolute -bottom-2 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-sm px-2 py-0.5 font-heading text-[9px] uppercase tracking-[0.2em] transition sm:text-[10px] ${
+          active ? "bg-gold-500 text-ink" : "bg-midnight-950/85 text-gold-200"
+        }`}
+      >
+        {hero === "iniquity" ? "Iniquity" : "Arty"}
+      </div>
     </motion.div>
   );
 }
@@ -127,9 +107,8 @@ export function HeroStage({ moods, npc, loot, typing = false }: { moods: StageMo
   const art = emoteEgg ? "emote" : moods.arty;
   const heroTalking = moods.speaking === "iniquity" || moods.speaking === "arty";
   return (
-    <div ref={stageRef} className="pointer-events-none relative mb-3 flex items-end justify-between gap-1 px-1 sm:px-4">
-      <HeroCard hero="iniquity" mood={ini} active={moods.speaking === "iniquity"} dim={heroTalking && moods.speaking !== "iniquity"} />
-      <Figure hero="iniquity" mood={ini} talking={typing && moods.speaking === "iniquity"} dim={heroTalking && moods.speaking !== "iniquity"} innerRef={iniRef} />
+    <div ref={stageRef} className="pointer-events-none relative mb-3 flex items-end justify-between gap-1 px-4 sm:px-16">
+      <Figure hero="iniquity" mood={ini} talking={typing && moods.speaking === "iniquity"} active={moods.speaking === "iniquity"} dim={heroTalking && moods.speaking !== "iniquity"} innerRef={iniRef} />
       <div className="flex min-w-0 flex-1 justify-center">
         <AnimatePresence mode="wait">
           {npc && (
@@ -142,8 +121,7 @@ export function HeroStage({ moods, npc, loot, typing = false }: { moods: StageMo
           )}
         </AnimatePresence>
       </div>
-      <Figure hero="arty" mood={art} talking={typing && moods.speaking === "arty"} dim={heroTalking && moods.speaking !== "arty"} gulp={gulp} innerRef={artRef} />
-      <HeroCard hero="arty" mood={art} active={moods.speaking === "arty"} dim={heroTalking && moods.speaking !== "arty"} />
+      <Figure hero="arty" mood={art} talking={typing && moods.speaking === "arty"} active={moods.speaking === "arty"} dim={heroTalking && moods.speaking !== "arty"} gulp={gulp} innerRef={artRef} />
 
       {/* loot and new items arcing into Arty's bag */}
       <div className="absolute inset-0" data-testid={loot ? "loot-sparkle" : undefined}>
