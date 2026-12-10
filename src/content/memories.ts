@@ -45,7 +45,35 @@ export const MEMORIES: Memory[] = [
   { id: "video-6", kind: "video", youtube: "https://youtu.be/dJA_XITzb2I", alt: "A clip of Iniquity and Arty playing together." },
   { id: "video-7", kind: "video", youtube: "https://youtu.be/-R7Z0oc64Y0", alt: "A clip of Iniquity and Arty playing together." },
   { id: "video-8", kind: "video", youtube: "https://youtu.be/tZqNTmlmhVY", alt: "A clip of Iniquity and Arty playing together." },
+  { id: "video-9", kind: "video", youtube: "https://youtu.be/9D8wAjOZcuU", alt: "A clip of Iniquity and Arty playing together." },
 ];
+
+/**
+ * The album shows memories in a scrambled order, not the order they were added.
+ * The shuffle is seeded by each memory's id, so it is the same on every visit
+ * and new photos and videos are mixed in automatically.
+ */
+function scrambleKey(id: string): number {
+  let h = 2166136261;
+  for (const ch of `birdie-${id}-fleefer`) h = Math.imul(h ^ ch.charCodeAt(0), 16777619);
+  return h >>> 0;
+}
+function buildAlbum(): Memory[] {
+  const mix = (list: Memory[]) => [...list].sort((a, b) => scrambleKey(a.id) - scrambleKey(b.id));
+  const photos = mix(MEMORIES.filter((m) => m.kind === "photo"));
+  const videos = mix(MEMORIES.filter((m) => m.kind === "video"));
+  // spread the photos evenly through the videos so neither bunches up
+  const out: Memory[] = [];
+  const gap = (videos.length + photos.length) / Math.max(photos.length, 1);
+  let p = 0;
+  for (let i = 0; out.length < MEMORIES.length; i++) {
+    if (p < photos.length && (i >= Math.round(p * gap + gap / 3) || videos.length === 0)) out.push(photos[p++]);
+    else if (videos.length) out.push(videos.shift()!);
+    else out.push(photos[p++]);
+  }
+  return out;
+}
+export const ALBUM: Memory[] = buildAlbum();
 
 /** Pull the video id out of any common YouTube link (or accept a bare id). */
 export function youtubeId(link: string): string | null {

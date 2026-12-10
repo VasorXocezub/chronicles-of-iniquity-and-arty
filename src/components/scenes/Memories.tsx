@@ -10,7 +10,7 @@ import { Atmosphere } from "@/components/ui/Atmosphere";
 import { Divider, Parchment } from "@/components/ui/Ornaments";
 import { OrnateLink } from "@/components/ui/OrnateButton";
 import { Butterfly } from "@/components/art/Butterfly";
-import { MEMORIES, youtubeId, type Memory } from "@/content/memories";
+import { ALBUM as MEMORIES, youtubeId, type Memory } from "@/content/memories";
 import { sound } from "@/lib/audio";
 
 export function GoldFrame({ children }: { children: React.ReactNode }) {
