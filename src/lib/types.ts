@@ -43,6 +43,7 @@ export interface GameState {
   stats: { chaos: number; heart: number; rolls: number; nat20s: number; nat1s: number };
   eggsFound: string[];
   geeseFound: string[];
+  cansFound: string[];
   markersVisited: string[];
   ending: EndingId | null;
   questComplete: boolean;

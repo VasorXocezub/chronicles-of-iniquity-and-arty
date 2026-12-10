@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import { HiddenCan } from "@/components/game/HiddenCan";
 import { CheckCircle2, Lock } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
@@ -58,6 +59,7 @@ export function QuestHub() {
             {/* left page: contents */}
             <div className="parchment relative px-5 py-7 sm:px-9 md:border-r md:border-ink/20">
               <div className="pointer-events-none absolute inset-y-0 right-0 hidden w-10 bg-gradient-to-l from-black/20 to-transparent md:block" />
+              <HiddenCan id="can-quest" className="bottom-2 left-2 z-20" tilt={-8} />
               <h2 className="text-center font-display text-2xl text-burgundy-800">Contents</h2>
               <Divider tone="ink" className="my-3" />
               <ol className="space-y-2">

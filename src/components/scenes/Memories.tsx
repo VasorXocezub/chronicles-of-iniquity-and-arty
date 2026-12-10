@@ -6,6 +6,7 @@ import Image from "next/image";
 import { useCallback, useEffect, useState } from "react";
 import { useGame } from "@/components/game/Providers";
 import { useAmbience } from "@/components/game/useAmbience";
+import { HiddenCan } from "@/components/game/HiddenCan";
 import { Atmosphere } from "@/components/ui/Atmosphere";
 import { Divider, Parchment } from "@/components/ui/Ornaments";
 import { OrnateLink } from "@/components/ui/OrnateButton";
@@ -123,6 +124,7 @@ export function Memories() {
           <svg viewBox="-40 -32 80 56" className="mx-auto mt-12 h-10 w-14" aria-hidden="true">
             <Butterfly />
           </svg>
+          <HiddenCan id="can-memories" className="bottom-3 right-4 z-20" tilt={20} />
         </Parchment>
 
         <div className="mt-10 flex justify-center">

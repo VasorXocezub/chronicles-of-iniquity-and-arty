@@ -12,6 +12,7 @@ import { Modal } from "@/components/ui/Modal";
 import { SoundToggle } from "@/components/game/Hud";
 import { useGame } from "@/components/game/Providers";
 import { useAmbience } from "@/components/game/useAmbience";
+import { HiddenCan } from "@/components/game/HiddenCan";
 import { hasProgress } from "@/lib/game";
 import { sound } from "@/lib/audio";
 
@@ -139,6 +140,7 @@ export function Opening() {
         }
       />
       <Atmosphere snow={160} motes={30} />
+      <HiddenCan id="can-title" className="bottom-[7%] left-[3%] z-20 sm:left-[12%]" tilt={-18} />
 
       {/* top controls */}
       <div className="absolute right-3 top-3 z-20 flex items-center gap-2 sm:right-5 sm:top-5">

@@ -174,6 +174,7 @@ const ch1: Chapter = {
     {
       id: "c1-loot",
       scene: "realm",
+      effects: [{ type: "achievement", id: "loot-goblin" }],
       lines: [
         { speaker: "narrator", text: "When the dust settles, the Sweaty Trio's loot lies scattered across the grass. Shiny weapons. Shield potions. A gleaming golden legendary that Iniquity had personally earned." },
         { speaker: "narrator", text: "He blinks. It's gone. All of it. Straight into Arty's bag." },
@@ -617,7 +618,7 @@ const ch2: Chapter = {
         { speaker: "arty", text: "Avenged. You're welcome, Good Boy.", mood: "smug" },
         { speaker: "iniquity", text: "I was about to get up anyway. Legit." },
       ],
-      effects: [{ type: "heart", amount: 1 }],
+      effects: [{ type: "heart", amount: 1 }, { type: "achievement", id: "avenged" }],
       next: "c2-end",
     },
     {
@@ -646,7 +647,7 @@ const ch2: Chapter = {
         { speaker: "iniquity", text: "Those were MY snacks.", mood: "annoyed", react: { arty: "smug" } },
         { speaker: "arty", text: "Passenger princess tax.", mood: "smug" },
       ],
-      effects: [{ type: "count", key: "complaints" }],
+      effects: [{ type: "count", key: "complaints" }, { type: "achievement", id: "passenger-princess" }],
       end: true,
     },
   ]),

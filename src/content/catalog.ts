@@ -106,6 +106,13 @@ export const ITEMS: Record<string, Item> = {
     lore: "Brewed in both the north and the south. They always crack one open at the same moment, nine hours apart.",
     rarity: "uncommon",
   },
+  "golden-claw": {
+    id: "golden-claw",
+    name: "The Golden Claw",
+    description: "A solid-gold can of Elixir of the Green Claw, awarded for finding every hidden can in the realm. Arty insists it counts as a glass of water.",
+    lore: "Somewhere, two flasks crack open at the same moment, nine hours apart. This one never runs out.",
+    rarity: "legendary",
+  },
   hiccups: {
     id: "hiccups",
     name: "Bottled Hiccups of Prophecy",
@@ -213,6 +220,41 @@ export const ACHIEVEMENTS: Record<string, Achievement> = {
     name: "Long Live the Goose",
     description: "Finish the quest in a manner most chaotic.",
   },
+  "loot-goblin": {
+    id: "loot-goblin",
+    name: "Loot Goblin",
+    description: "Watch everything you've ever earned disappear into Arty's bag. Iniquity always notices.",
+  },
+  "survived-goose": {
+    id: "survived-goose",
+    name: "Survived the Goose",
+    description: "Make it out of the Forest of Terrible Ideas with all your fingers. Sir Honksworth allowed it.",
+  },
+  avenged: {
+    id: "avenged",
+    name: "Avenge Me",
+    description: "Arty hits the Overshield Troll with everything she's got. He was NOT an infinite.",
+  },
+  "passenger-princess": {
+    id: "passenger-princess",
+    name: "Passenger Princess",
+    description: "Ride in the sleigh. Eat the driver's snacks. Pay nothing.",
+  },
+  "monster-hunter": {
+    id: "monster-hunter",
+    name: "Hydrated (Arty's Definition)",
+    description: "Find every hidden can of Elixir of the Green Claw in the realm.",
+  },
+  "wrote-back": {
+    id: "wrote-back",
+    name: "Return to Sender",
+    description: "Write back to Arty. Sir Honksworth delivered it personally.",
+  },
+  "roll-credits": {
+    id: "roll-credits",
+    name: "Stayed for the Bloopers",
+    description: "Watch the end credits all the way to the blooper reel.",
+  },
   "real-treasure": {
     id: "real-treasure",
     name: "The Real Treasure Was…",
@@ -278,3 +320,15 @@ export const EASTER_EGGS = [
 ] as const;
 
 export const GEESE = ["goose-village", "goose-map", "goose-tavern", "goose-forest", "goose-heroes"] as const;
+
+/** Hidden cans of Elixir of the Green Claw, one per spot. Find them all for the Golden Claw. */
+export const CANS = [
+  { id: "can-title", line: "Tucked behind a lamp post in the snow. Still cold. Perfect." },
+  { id: "can-heroes", line: "Wedged behind Iniquity's character sheet. He says it's for emergencies." },
+  { id: "can-map", line: "Floating in the sea between the two kingdoms. It's been there since the first game." },
+  { id: "can-quest", line: "Being used as a bookmark in the Book of Chapters. Classic Arty." },
+  { id: "can-tavern", line: "Hidden on the tavern shelf, between two very confused bottles of mead." },
+  { id: "can-mountain", line: "Frozen solid halfway up the mountain. Iniquity drinks it anyway." },
+  { id: "can-jinglevale", line: "Hanging on the Jinglevale tree like a bauble. Festive AND caffeinated." },
+  { id: "can-memories", line: "Pressed between two pages of the Book of Memories. Slightly flat." },
+] as const;

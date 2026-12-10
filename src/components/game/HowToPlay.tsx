@@ -50,7 +50,7 @@ export function HowToPlay() {
           Sometimes there&apos;s a little game instead of a roll. You can always roll the dice instead.
         </Step>
         <Step icon={<MousePointerClick className="h-4 w-4" />} title="6. Poke at things">
-          Tap things on the map, the hero sheets and the title page. Some of them hide secrets. Keep an eye out for geese.
+          Tap things on the map, the hero sheets and the title page. Some of them hide secrets. Keep an eye out for geese, and for little green cans hidden around the realm (there are eight).
         </Step>
       </ol>
 

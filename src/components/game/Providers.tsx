@@ -12,7 +12,7 @@ import {
   useState,
   type ReactNode,
 } from "react";
-import { ACHIEVEMENTS, ITEMS } from "@/content/catalog";
+import { ACHIEVEMENTS, CANS, ITEMS } from "@/content/catalog";
 import { initialState, loadLocal, newItems, newlyUnlocked, reducer, saveLocal, type Action } from "@/lib/game";
 import { sound, type Sfx } from "@/lib/audio";
 import { PREVIEW_KEY, PREVIEW_TOKEN } from "@/lib/preview";
@@ -30,6 +30,7 @@ interface GameCtx {
   play: (s: Sfx) => void;
   findEgg: (id: string, title: string, body: string) => void;
   findGoose: (id: string, line: string) => void;
+  findCan: (id: string) => void;
 }
 
 const EPOCH = "1970-01-01T00:00:00.000Z";
@@ -187,6 +188,23 @@ export function Providers({ children }: { children: ReactNode }) {
     [toast],
   );
 
+  const findCan = useCallback(
+    (id: string) => {
+      const c = CANS.find((x) => x.id === id);
+      if (!c || state.cansFound.includes(id)) return;
+      rawDispatch({ type: "FIND_CAN", id });
+      sound.play("item");
+      const n = state.cansFound.length + 1;
+      toast({
+        kind: "item",
+        itemId: "elixir",
+        title: `Elixir of the Green Claw (${n}/${CANS.length})`,
+        body: n === CANS.length ? `${c.line} That's every can. Arty: “See? I'm hydrated.”` : c.line,
+      });
+    },
+    [state.cansFound, toast],
+  );
+
   /* ---- Secret words typed anywhere ---- */
   useEffect(() => {
     let buf = "";
@@ -225,7 +243,7 @@ export function Providers({ children }: { children: ReactNode }) {
   }, [toast]);
 
   const value = useMemo(
-    () => ({ state, dispatch, hydrated, cloud, toast, play, findEgg, findGoose }),
+    () => ({ state, dispatch, hydrated, cloud, toast, play, findEgg, findGoose, findCan }),
     [state, dispatch, hydrated, cloud, toast, play, findEgg, findGoose],
   );
 

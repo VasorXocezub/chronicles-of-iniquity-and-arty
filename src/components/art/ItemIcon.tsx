@@ -256,6 +256,19 @@ const ICONS: Record<string, ReactElement> = {
       <circle cx="51" cy="20" r="1.1" fill="#7cf0a0" />
     </g>
   ),
+  "golden-claw": (
+    <g>
+      <circle cx="32" cy="33" r="27" fill="#ffd98a" opacity="0.28" />
+      <rect x="20" y="8" width="24" height="50" rx="6" fill="#c9a24a" stroke="#7d5f1f" strokeWidth="2" />
+      <rect x="22" y="6" width="20" height="6" rx="2" fill="#f5e4b3" stroke="#7d5f1f" strokeWidth="1.2" />
+      <ellipse cx="32" cy="38" rx="5" ry="6" fill="#fff3c4" />
+      {[[-7, -4], [-2.5, -9], [2.5, -9], [7, -4]].map(([dx, dy], i) => (
+        <path key={i} d={`M${32 + dx} ${32 + dy} l${dx * 0.25} -5`} stroke="#fff3c4" strokeWidth="2.6" strokeLinecap="round" />
+      ))}
+      <path d="M24 14 v38" stroke="#ffffff" strokeOpacity="0.5" strokeWidth="2" />
+      <path d="M52 10 l1.5 4 l4 1.5 l-4 1.5 l-1.5 4 l-1.5 -4 l-4 -1.5 l4 -1.5z" fill="#fff3c4" />
+    </g>
+  ),
   "spicy-one": (
     <g>
       <circle cx="32" cy="34" r="22" fill="#ff8a3c" opacity="0.22" />

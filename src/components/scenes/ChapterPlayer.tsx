@@ -12,6 +12,7 @@ import { Divider, Parchment } from "@/components/ui/Ornaments";
 import { Modal } from "@/components/ui/Modal";
 import { OrnateButton, OrnateLink } from "@/components/ui/OrnateButton";
 import { DiceRoller, type RollOutcome } from "@/components/game/DiceRoller";
+import { HiddenCan } from "@/components/game/HiddenCan";
 import { GooseChase } from "@/components/game/GooseChase";
 import { HeroStage } from "@/components/game/HeroStage";
 import { Weather, weatherFor } from "@/components/game/Weather";
@@ -289,6 +290,9 @@ export function ChapterPlayer({ chapterId }: { chapterId: string }) {
         )}
       </AnimatePresence>
       <Weather kind={weatherFor(chapter.scene, sceneId, !!beat.lit, nodeId)} />
+      {chapterId === "tavern" && <HiddenCan id="can-tavern" className="left-[5%] top-[46%] z-[15]" tilt={8} />}
+      {chapterId === "mountain" && <HiddenCan id="can-mountain" className="right-[5%] top-[34%] z-[15]" tilt={-22} />}
+      {chapterId === "jinglevale" && <HiddenCan id="can-jinglevale" className="left-[46%] top-[26%] z-[15]" tilt={6} />}
 
       {/* chapter heading */}
       <div className="pointer-events-none absolute left-3 top-[6.5rem] z-20 max-w-[80vw] sm:left-6 sm:top-5 sm:max-w-[45vw]">

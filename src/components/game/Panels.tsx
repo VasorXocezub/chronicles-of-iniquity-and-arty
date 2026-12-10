@@ -2,7 +2,7 @@
 
 import { CheckCircle2, Circle, Cloud, CloudOff, Lock, RotateCcw, Trophy } from "lucide-react";
 import { useState } from "react";
-import { ACHIEVEMENTS, GEESE, ITEMS, QUESTS } from "@/content/catalog";
+import { ACHIEVEMENTS, GEESE, ITEMS, QUESTS, CANS } from "@/content/catalog";
 import { CHAPTERS } from "@/content/chapters";
 import { ItemIcon } from "@/components/art/ItemIcon";
 import { OrnateButton } from "@/components/ui/OrnateButton";
@@ -179,6 +179,9 @@ export function AchievementsPanel() {
     <div>
       <p className="mb-3 text-center font-heading text-sm tracking-[0.2em] text-burgundy-700">
         {count} / {all.length} UNLOCKED
+      </p>
+      <p className="-mt-2 mb-3 text-center font-serif text-sm text-ink-soft">
+        Hidden cans of Elixir of the Green Claw found: {state.cansFound.length} / {CANS.length}
       </p>
       <ul className="grid gap-2 sm:grid-cols-2">
         {all.map((a) => {

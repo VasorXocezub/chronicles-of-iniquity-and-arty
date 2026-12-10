@@ -15,6 +15,7 @@ import { MEMORIES } from "@/content/memories";
 import { GoldFrame, Thumb } from "@/components/scenes/Memories";
 import { Butterfly } from "@/components/art/Butterfly";
 import Link from "next/link";
+import { ReplyToArty } from "@/components/game/ReplyToArty";
 import { sound } from "@/lib/audio";
 
 const ENDING_LINE = {
@@ -250,6 +251,7 @@ export function Treasure() {
               <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: reduce ? 0 : 6 }} className="mt-12 flex flex-col items-center gap-3">
                 <p className="font-display text-2xl text-gold-200 text-glow">Merry Christmas, Iniquity.</p>
               </motion.div>
+              <ReplyToArty delay={reduce ? 0 : 6.5} />
               <MemorySurfaced delay={reduce ? 0 : 7} />
               <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: reduce ? 0 : 8 }} className="mt-12 flex flex-col items-center gap-3">
                 <div className="flex flex-col gap-3 sm:flex-row">
@@ -264,6 +266,9 @@ export function Treasure() {
                   </OrnateButton>
                   <OrnateLink href="/quest">Back to the Book</OrnateLink>
                 </div>
+                <OrnateLink href="/credits" variant="burgundy" className="mt-2">
+                  ✦ Roll the credits (and bloopers) ✦
+                </OrnateLink>
               </motion.div>
             </motion.div>
           )}

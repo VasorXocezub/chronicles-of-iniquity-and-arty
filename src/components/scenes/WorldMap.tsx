@@ -1,6 +1,7 @@
 "use client";
 
 import { AnimatePresence, motion } from "framer-motion";
+import { HiddenCan } from "@/components/game/HiddenCan";
 import { Castle as CastleIcon, Flame, Gem, Landmark, Mountain, Skull, Trees, Beer, X } from "lucide-react";
 import { useState } from "react";
 import { WorldMapArt } from "@/components/art/WorldMapArt";
@@ -88,7 +89,8 @@ export function WorldMap() {
 
         <div className="relative mt-6">
           <div className="overflow-x-auto rounded-sm border-4 border-gold-700/80 shadow-[0_30px_60px_rgba(0,0,0,.6)] scroll-thin">
-            <div className="min-w-[980px]">
+            <div className="relative min-w-[980px]">
+              <HiddenCan id="can-map" className="bottom-[14%] left-[39%] z-20" tilt={-30} />
               <WorldMapArt
                 chestFound={state.eggsFound.includes("hidden-chest")}
                 onBottle={() =>

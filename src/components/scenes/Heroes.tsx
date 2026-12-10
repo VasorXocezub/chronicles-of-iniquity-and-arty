@@ -13,6 +13,7 @@ import { Divider, Parchment } from "@/components/ui/Ornaments";
 import { OrnateLink } from "@/components/ui/OrnateButton";
 import { useGame } from "@/components/game/Providers";
 import { useAmbience } from "@/components/game/useAmbience";
+import { HiddenCan } from "@/components/game/HiddenCan";
 import { ABILITY_NAMES, ARTY_CLASSES, HEROES, INIQUITY_CLASSES, formatMod, modifier, type ClassInfo } from "@/content/heroes";
 import type { Ability, ArtyClass, IniquityClass } from "@/lib/types";
 import { sound } from "@/lib/audio";
@@ -339,7 +340,8 @@ export function Heroes() {
           </motion.div>
         </div>
 
-        <div className="mt-12 flex flex-col items-center gap-3 text-center">
+        <div className="relative mt-12 flex flex-col items-center gap-3 text-center">
+          <HiddenCan id="can-heroes" className="-top-8 right-[4%] z-20" tilt={14} />
           <p className="font-fell text-lg italic text-cream/80">{firstTime ? "Your party is assembled. Well, it's two people. That counts." : "The party stands ready."}</p>
           {firstTime && <p className="font-serif text-sm text-cream/70">Stuck at any point? Tap the ? button at the top for how to play.</p>}
           <div className="flex flex-col gap-3 sm:flex-row">

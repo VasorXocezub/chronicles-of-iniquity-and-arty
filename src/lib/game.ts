@@ -1,5 +1,5 @@
 import { CHAPTERS, getChapter } from "@/content/chapters";
-import { ACHIEVEMENTS, EASTER_EGGS, GEESE } from "@/content/catalog";
+import { ACHIEVEMENTS, CANS, EASTER_EGGS, GEESE } from "@/content/catalog";
 import { MARKERS } from "@/content/map";
 import type {
   ArtyClass,
@@ -34,6 +34,7 @@ export function initialState(now: string = new Date().toISOString()): GameState 
     stats: { chaos: 0, heart: 0, rolls: 0, nat20s: 0, nat1s: 0 },
     eggsFound: [],
     geeseFound: [],
+    cansFound: [],
     markersVisited: [],
     ending: null,
     questComplete: false,
@@ -65,6 +66,7 @@ export function normaliseState(raw: unknown): GameState {
     completedChapters: Array.isArray(r.completedChapters) ? r.completedChapters : [],
     eggsFound: Array.isArray(r.eggsFound) ? r.eggsFound : [],
     geeseFound: Array.isArray(r.geeseFound) ? r.geeseFound : [],
+    cansFound: Array.isArray(r.cansFound) ? r.cansFound : [],
     markersVisited: Array.isArray(r.markersVisited) ? r.markersVisited : [],
   };
 }
@@ -107,6 +109,7 @@ export type Action =
   | { type: "SET_NAME"; value: string }
   | { type: "FIND_EGG"; id: string }
   | { type: "FIND_GOOSE"; id: string }
+  | { type: "FIND_CAN"; id: string }
   | { type: "VISIT_MARKER"; id: string }
   | { type: "GRANT"; effects: Effect[] }
   | { type: "OPEN_TREASURE" }
@@ -174,6 +177,8 @@ function checkDerived(s: GameState): GameState {
     if (n.quests["geese-everywhere"] !== "completed") n = { ...n, quests: { ...n.quests, "geese-everywhere": "completed" } };
   }
   if (EASTER_EGGS.every((e) => n.eggsFound.includes(e))) n = unlock(n, "nosy");
+  if (CANS.every((c) => n.cansFound.includes(c.id))) n = unlock(n, "monster-hunter");
+  if (n.completedChapters.includes("forest")) n = unlock(n, "survived-goose");
   return n;
 }
 
@@ -251,6 +256,12 @@ function reduceInner(s: GameState, a: Action): GameState {
     case "FIND_GOOSE":
       if (s.geeseFound.includes(a.id)) return s;
       return { ...s, geeseFound: [...s.geeseFound, a.id] };
+    case "FIND_CAN": {
+      if (s.cansFound.includes(a.id)) return s;
+      const n = { ...s, cansFound: [...s.cansFound, a.id] };
+      // all of them: a golden can for the satchel
+      return CANS.every((c) => n.cansFound.includes(c.id)) ? applyEffects(n, [{ type: "item", id: "golden-claw" }]) : n;
+    }
     case "VISIT_MARKER":
       if (s.markersVisited.includes(a.id)) return s;
       return { ...s, markersVisited: [...s.markersVisited, a.id] };
