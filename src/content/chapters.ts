@@ -44,11 +44,11 @@ const ch1: Chapter = {
     {
       id: "c1-meet",
       lines: [
-        { speaker: "iniquity", text: "Who's Artemis? …Fine. One game." },
-        { speaker: "arty", text: "Hey. I'm Artemis. So… where are we dropping?" },
-        { speaker: "iniquity", text: "Artemis. That's a lot of name for someone I just met.", mood: "smug" },
-        { speaker: "arty", text: "Everyone just calls me Arty.", mood: "soft" },
-        { speaker: "narrator", text: "The omnibus doors swung open over the island. What does Iniquity say?" },
+        { speaker: "narrator", text: "Artemis loads into the lobby. Her mic clicks on, and the whole party hears it." },
+        { speaker: "arty", text: "Hey everyone! I'm Artemis. Everyone just calls me Arty." },
+        { speaker: "iniquity", text: "Hey. Welcome to the squad." },
+        { speaker: "arty", text: "Thanks! So… where are we dropping?", mood: "soft" },
+        { speaker: "narrator", text: "The omnibus doors swing open over the island. What does Iniquity say?" },
       ],
       choices: [
         {
