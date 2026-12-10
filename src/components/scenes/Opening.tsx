@@ -133,6 +133,12 @@ function BookTransition({
   line: string;
 }) {
   const done = useRef(false);
+  // opening -> hold (spread stays open until a tap) -> zoom (slowly falls into the page)
+  const [phase, setPhase] = useState<"opening" | "hold" | "zoom">("opening");
+  useEffect(() => {
+    const h = window.setTimeout(() => setPhase((p) => (p === "opening" ? "hold" : p)), (BOOK.textAt + 1.2) * 1000);
+    return () => window.clearTimeout(h);
+  }, []);
   useEffect(() => {
     const t = window.setTimeout(() => sound.play("creak"), BOOK.coverAt * 1000);
     const pages = Array.from({ length: LEAVES }, (_, i) =>
@@ -149,31 +155,56 @@ function BookTransition({
     onDone();
   };
   const at = (sec: number) => sec / BOOK.total;
+  const turn = () => {
+    if (phase === "hold") {
+      sound.play("page");
+      setPhase("zoom");
+    } else if (phase === "opening") finish();
+  };
   const openEnd = BOOK.coverAt + BOOK.coverDur;
   return (
     <motion.div
       className="fixed inset-0 z-50 grid place-items-center overflow-hidden bg-midnight-950/90"
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
-      onClick={finish}
+      onClick={turn}
     >
       <button
         type="button"
-        onClick={finish}
+        onClick={(e) => {
+          e.stopPropagation();
+          finish();
+        }}
         className="absolute bottom-6 right-6 z-10 font-heading text-[10px] uppercase tracking-[0.25em] text-gold-200/70 hover:text-gold-200"
       >
         Skip ›
       </button>
+      <AnimatePresence>
+        {phase === "hold" && (
+          <motion.button
+            key="turn"
+            type="button"
+            onClick={(e) => {
+              e.stopPropagation();
+              turn();
+            }}
+            initial={{ opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0 }}
+            className="absolute inset-x-0 bottom-[6vh] z-10 mx-auto w-fit rounded-full border border-gold-500/70 bg-midnight-900/85 px-6 py-3 font-heading text-xs font-bold uppercase tracking-[0.3em] text-gold-100 shadow-lg hover:border-gold-200"
+          >
+            <span className="animate-pulse">Turn the page ›</span>
+          </motion.button>
+        )}
+      </AnimatePresence>
       {/* zoom into the page at the end */}
       <motion.div
         style={{ perspective: 2200 }}
-        animate={{ scale: [1, 1, 2.3], opacity: [1, 1, 0] }}
-        transition={{
-          duration: BOOK.total,
-          times: [0, at(BOOK.zoomAt), 1],
-          ease: "easeIn",
+        animate={phase === "zoom" ? { scale: 2.3, opacity: 0 } : { scale: 1, opacity: 1 }}
+        transition={{ duration: phase === "zoom" ? 2.2 : 0, ease: "easeIn" }}
+        onAnimationComplete={() => {
+          if (phase === "zoom") finish();
         }}
-        onAnimationComplete={finish}
       >
         {/* the book: rises closed (cover centred), then slides so the open spread is centred */}
         <motion.div
