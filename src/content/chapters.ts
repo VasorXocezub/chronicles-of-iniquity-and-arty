@@ -245,7 +245,7 @@ const ch1: Chapter = {
         { speaker: "arty", text: "GG. You're alright, I suppose.", mood: "soft" },
         { speaker: "iniquity", text: "…Same time tomorrow?" },
         { speaker: "narrator", text: "Neither of them expected to mean it." },
-        { speaker: "narrator", text: "*Day 2.* Same time. *Day 3.* Same time. In the north it was breakfast. In the south it was dinner. Between them lay an entire ocean, somewhere between seven and ten hours of time-zone maths, and a connection that occasionally sounded like a robot gargling." },
+        { speaker: "narrator", text: "*Day 2.* Same time. *Day 3.* Same time. A different time of day for each of them, and a whole ocean in between. They showed up anyway." },
         { speaker: "narrator", text: "*Day 12.* The friend who introduced them is busy. They queue up anyway. Just the two of them." },
         { speaker: "iniquity", text: "Bro, you can't just take all my loot.", mood: "annoyed" },
         { speaker: "arty", text: "Bro, I literally can.", mood: "smug" },
