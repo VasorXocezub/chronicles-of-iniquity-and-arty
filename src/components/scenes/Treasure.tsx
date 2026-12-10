@@ -267,7 +267,7 @@ export function Treasure() {
                   <OrnateLink href="/quest">Back to the Book</OrnateLink>
                 </div>
                 <OrnateLink href="/credits" variant="burgundy" className="mt-2">
-                  ✦ Roll the credits (and bloopers) ✦
+                  ✦ Roll the credits ✦
                 </OrnateLink>
               </motion.div>
             </motion.div>

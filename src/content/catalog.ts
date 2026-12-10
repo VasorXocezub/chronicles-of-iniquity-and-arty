@@ -252,8 +252,8 @@ export const ACHIEVEMENTS: Record<string, Achievement> = {
   },
   "roll-credits": {
     id: "roll-credits",
-    name: "Stayed for the Bloopers",
-    description: "Watch the end credits all the way to the blooper reel.",
+    name: "Stayed Till the End",
+    description: "Watch the end credits all the way through.",
   },
   "real-treasure": {
     id: "real-treasure",

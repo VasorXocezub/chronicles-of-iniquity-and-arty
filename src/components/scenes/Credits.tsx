@@ -13,7 +13,7 @@ import { useGame } from "@/components/game/Providers";
 import { useAmbience } from "@/components/game/useAmbience";
 import type { Speaker } from "@/lib/types";
 
-/* End credits, then a blooper reel of real lines from their games. */
+/* End credits: cast and crew. */
 
 const CAST: [Speaker, string, string][] = [
   ["iniquity", "Iniquity", "the sweat that never misses, as himself"],
@@ -36,74 +36,6 @@ const CREW: [string, string][] = [
   ["Catering", "Elixir of the Green Claw"],
   ["Ping", "140, on a good day"],
   ["Filmed on location in", "The Zero Build Lands"],
-];
-
-type Line = { who: "ian" | "arty"; text: string };
-const BLOOPERS: { title: string; lines: Line[] }[] = [
-  {
-    title: "Take 1: Avenge Me",
-    lines: [
-      { who: "ian", text: "You better not let him kill me… Avenge me." },
-      { who: "arty", text: "I don't even see where he is." },
-      { who: "ian", text: "Avenge me." },
-      { who: "arty", text: "He's gonna kill me before I kill him." },
-    ],
-  },
-  {
-    title: "Take 2: The Infinite",
-    lines: [
-      { who: "ian", text: "You missed half of your shotgun shot. Bro, did you even hit him?" },
-      { who: "arty", text: "Impossible. Then he had overshield." },
-      { who: "ian", text: "His overshield says full too. You sure you hit him?" },
-      { who: "arty", text: "Wow. He's probably an infinite." },
-      { who: "ian", text: "He's not an infinite. We just tried to do the math." },
-    ],
-  },
-  {
-    title: "Take 3: Directly Above You",
-    lines: [
-      { who: "ian", text: "Bro, I'm all the way up here. Why are you down there?" },
-      { who: "arty", text: "Where's up here, bro?" },
-      { who: "ian", text: "Use your plunger gun. I am directly above you. I'm on the top of this building." },
-      { who: "arty", text: "Jeez, then why didn't you say so? The person is here." },
-      { who: "ian", text: "A person is here, yes." },
-      { who: "arty", text: "Saved your life." },
-    ],
-  },
-  {
-    title: "Take 4: To You",
-    lines: [
-      { who: "arty", text: "Where are you going, bro?" },
-      { who: "ian", text: "To you." },
-    ],
-  },
-  {
-    title: "Take 5: The Infinity Chest",
-    lines: [
-      { who: "arty", text: "Wow. You saw that? He stole my ammo." },
-      { who: "ian", text: "Did you keep that spicy one, at least?" },
-      { who: "ian", text: "The spicy ones are worth more." },
-      { who: "ian", text: "And you say I don't give you anything." },
-    ],
-  },
-  {
-    title: "Take 6: Lobby Life",
-    lines: [
-      { who: "arty", text: "HOP ON THE GAMMMMMME. I'M WAITING." },
-      { who: "ian", text: "Get in, my passenger princess." },
-      { who: "arty", text: "Can you use that big stick to heal me at least?" },
-      { who: "ian", text: "Or more to the point, we dead, BRA." },
-      { who: "arty", text: "Get me a crown." },
-      { who: "ian", text: "Wow." },
-    ],
-  },
-  {
-    title: "Take 7: The Loot",
-    lines: [
-      { who: "arty", text: "Still complaining about me taking your loot?" },
-      { who: "ian", text: "Oh, you took my loot? I didn't notice." },
-    ],
-  },
 ];
 
 export function Credits() {
@@ -149,7 +81,7 @@ export function Credits() {
         <Parchment className="max-w-lg p-10 text-center">
           <Lock className="mx-auto h-10 w-10 text-burgundy-700" />
           <h1 className="mt-2 font-display text-3xl text-ink">The credits haven&apos;t rolled yet</h1>
-          <p className="mt-2 font-fell text-lg italic text-ink-soft">Finish the quest first. No skipping to the bloopers, Fleefer.</p>
+          <p className="mt-2 font-fell text-lg italic text-ink-soft">Finish the quest first. No skipping to the end, Fleefer.</p>
           <OrnateLink href="/quest" className="mt-6">
             Back to the Book of Chapters
           </OrnateLink>
@@ -199,41 +131,10 @@ export function Credits() {
 
         <p className="mt-[12vh] font-fell text-lg italic text-cream/80">No geese were harmed in the making of this quest. Several were annoyed.</p>
 
-        <div className="mt-[16vh]">
-          <h2 className="gilded-text font-display text-4xl sm:text-5xl">Bloopers</h2>
-          <p className="mt-2 font-fell text-lg italic text-cream/80">Real lines. Real games. No retakes.</p>
-          <Divider className="mt-3" />
-        </div>
-        <div className="mt-8 space-y-6 text-left">
-          {BLOOPERS.map((b, i) => (
-            <motion.div
-              key={b.title}
-              initial={{ opacity: 0, y: 20, rotate: i % 2 ? 1 : -1 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-40px" }}
-              onViewportEnter={() => {
-                if (i === BLOOPERS.length - 1) dispatch({ type: "GRANT", effects: [{ type: "achievement", id: "roll-credits" }] });
-              }}
-            >
-              <Parchment className="px-5 py-5 sm:px-8">
-                <div className="flex items-center justify-between font-heading text-xs font-bold uppercase tracking-[0.25em] text-burgundy-700">
-                  <span>{b.title}</span>
-                  <span className="rounded-sm border border-burgundy-700/60 px-1.5 py-0.5 text-[10px]">Blooper</span>
-                </div>
-                <ul className="mt-3 space-y-2">
-                  {b.lines.map((l, j) => (
-                    <li key={j} className="flex gap-3">
-                      <span className={`w-12 shrink-0 pt-1 font-heading text-[11px] font-bold uppercase tracking-[0.15em] ${l.who === "ian" ? "text-burgundy-700" : "text-forest-700"}`}>{l.who === "ian" ? "Ian" : "Arty"}</span>
-                      <span className="font-serif text-lg leading-snug text-ink">“{l.text}”</span>
-                    </li>
-                  ))}
-                </ul>
-              </Parchment>
-            </motion.div>
-          ))}
-        </div>
-
-        <div className="mt-[16vh]">
+        <motion.div
+          className="mt-[16vh]"
+          onViewportEnter={() => dispatch({ type: "GRANT", effects: [{ type: "achievement", id: "roll-credits" }] })}
+        >
           <svg viewBox="-40 -32 80 56" className="mx-auto h-12 w-16" aria-hidden="true">
             <Butterfly />
           </svg>
@@ -245,7 +146,7 @@ export function Credits() {
               Back to the letter
             </OrnateLink>
           </div>
-        </div>
+        </motion.div>
       </div>
     </div>
   );
