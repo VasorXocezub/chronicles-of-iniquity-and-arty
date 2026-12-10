@@ -105,7 +105,7 @@ export function VictoryScreen({ onContinue }: { onContinue: () => void }) {
           transition={{ delay: reduce ? 0 : 0.9, duration: reduce ? 0.2 : 0.6, ease: [0.2, 0.8, 0.2, 1] }}
           className="relative mt-1 w-full max-w-md"
         >
-          <svg viewBox="0 0 600 110" className="w-full" aria-hidden>
+          <svg viewBox="0 0 600 110" className="w-full" role="img" aria-label="Victory">
             <defs>
               <linearGradient id="vic-ribbon" x1="0" x2="0" y1="0" y2="1">
                 <stop offset="0" stopColor="#f7dc8c" />
@@ -118,8 +118,22 @@ export function VictoryScreen({ onContinue }: { onContinue: () => void }) {
             <path d="M40 16 L560 16 L560 84 L40 84 Z" fill="url(#vic-ribbon)" stroke="#5a3f12" strokeWidth="3" />
             <path d="M40 84 L60 92 L60 84 Z M560 84 L540 92 L540 84 Z" fill="#5a3f12" />
             <path d="M52 24 L548 24" stroke="#fff3c9" strokeWidth="2" opacity="0.7" />
+            {/* Centred inside the ribbon (16..84): alphabetic baseline placed so the caps sit on the middle line. */}
+            <text
+              x="300"
+              y="50"
+              dy="0.35em"
+              textAnchor="middle"
+              textLength="370"
+              lengthAdjust="spacing"
+              style={{ fontFamily: "var(--font-cinzel-deco), var(--font-cinzel), serif" }}
+              fontWeight="900"
+              fontSize="56"
+              fill="#3b2208"
+            >
+              VICTORY
+            </text>
           </svg>
-          <span className="absolute inset-x-0 top-[13%] font-display text-[2.6rem] font-black tracking-[0.12em] text-[#3b2208] sm:text-[3.4rem]">VICTORY</span>
         </motion.div>
 
         {/* the heroes, celebrating */}
