@@ -99,7 +99,8 @@ export function Opening() {
     if (sessionStorage.getItem("chronicles-skip-intro") === "1") setSkip(true);
   }, []);
 
-  const quick = skip || reduce;
+  // wait for hydration: the server cannot know the visitor's motion preference
+  const quick = skip || (hydrated && !!reduce);
   const returning = hydrated && hasProgress(state);
 
   const go = (dest: string) => {
@@ -189,9 +190,12 @@ export function Opening() {
               </OrnateButton>
             </>
           ) : (
-            <OrnateButton onClick={() => go("/heroes")} className="px-12 py-4 text-base">
-              ✦ Start Adventure ✦
-            </OrnateButton>
+            <div className="flex flex-col items-center gap-2">
+              <OrnateButton onClick={() => go("/heroes")} className="px-12 py-4 text-base">
+                ✦ Start Adventure ✦
+              </OrnateButton>
+              <p className="font-serif text-sm text-cream/75 text-glow">First you&apos;ll meet the heroes and choose their classes.</p>
+            </div>
           )}
         </motion.div>
         {returning && (

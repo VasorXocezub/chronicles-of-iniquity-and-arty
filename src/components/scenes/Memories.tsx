@@ -13,7 +13,7 @@ import { Butterfly } from "@/components/art/Butterfly";
 import { MEMORIES, youtubeId, type Memory } from "@/content/memories";
 import { sound } from "@/lib/audio";
 
-function GoldFrame({ children }: { children: React.ReactNode }) {
+export function GoldFrame({ children }: { children: React.ReactNode }) {
   return (
     <div className="relative rounded-[3px] bg-gradient-to-br from-gold-200 via-gold-500 to-gold-700 p-[10px] shadow-[0_0_0_2px_#2b1d12,0_14px_30px_rgba(40,20,5,.45)]">
       <div className="rounded-[2px] bg-gradient-to-br from-gold-700 via-gold-300 to-gold-600 p-[3px]">
@@ -26,7 +26,7 @@ function GoldFrame({ children }: { children: React.ReactNode }) {
   );
 }
 
-function Thumb({ mem, large = false }: { mem: Memory; large?: boolean }) {
+export function Thumb({ mem, large = false }: { mem: Memory; large?: boolean }) {
   if (mem.kind === "photo")
     return <Image src={mem.image} alt={mem.alt} placeholder="blur" sizes={large ? "100vw" : "(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"} className="h-auto w-full transition duration-500 group-hover:scale-[1.03]" />;
   const id = youtubeId(mem.youtube);
@@ -47,10 +47,26 @@ function Thumb({ mem, large = false }: { mem: Memory; large?: boolean }) {
 }
 
 export function Memories() {
-  const { state } = useGame();
+  const { state, dispatch } = useGame();
   useAmbience("fire");
   const [open, setOpen] = useState<number | null>(null);
   const unlocked = state.treasureOpened;
+  const seen = !!state.flags.memoriesSeen;
+
+  /* First visit: stop the HUD button glowing. ?open=<id> (from the memory that surfaces after the letter) opens that one. */
+  useEffect(() => {
+    if (!unlocked) return;
+    if (!seen) dispatch({ type: "GRANT", effects: [{ type: "flag", key: "memoriesSeen", value: true }] });
+    const url = new URL(window.location.href);
+    const want = url.searchParams.get("open");
+    if (!want) return;
+    const i = MEMORIES.findIndex((m) => m.id === want);
+    // Reading the URL is a sync with an external system, so setting state here is intended.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    if (i >= 0) setOpen(i);
+    url.searchParams.delete("open");
+    window.history.replaceState(null, "", url.pathname + url.search + url.hash);
+  }, [unlocked, seen, dispatch]);
 
   const step = useCallback((d: number) => {
     sound.play("page");

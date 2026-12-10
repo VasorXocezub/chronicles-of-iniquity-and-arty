@@ -11,6 +11,10 @@ import { OrnateButton, OrnateLink } from "@/components/ui/OrnateButton";
 import { useGame } from "@/components/game/Providers";
 import { useAmbience } from "@/components/game/useAmbience";
 import { LETTER } from "@/content/letter";
+import { MEMORIES } from "@/content/memories";
+import { GoldFrame, Thumb } from "@/components/scenes/Memories";
+import { Butterfly } from "@/components/art/Butterfly";
+import Link from "next/link";
 import { sound } from "@/lib/audio";
 
 const ENDING_LINE = {
@@ -121,6 +125,54 @@ function Letter() {
   );
 }
 
+/** After the letter: one random memory floats up, so the Book of Memories can't be missed. */
+function MemorySurfaced({ delay }: { delay: number }) {
+  const [i, setI] = useState(() => Math.floor(Math.random() * MEMORIES.length));
+  const mem = MEMORIES[i];
+  if (!mem) return null;
+  const another = () => {
+    sound.play("page");
+    setI((n) => (MEMORIES.length < 2 ? n : (n + 1 + Math.floor(Math.random() * (MEMORIES.length - 1))) % MEMORIES.length));
+  };
+  return (
+    <motion.section
+      initial={{ opacity: 0, y: 30 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ delay, duration: 1.2 }}
+      aria-label="A memory has surfaced"
+      className="relative mt-14 flex w-full flex-col items-center"
+    >
+      <div className="pointer-events-none absolute left-1/2 top-24 h-80 w-80 -translate-x-1/2 rounded-full bg-[radial-gradient(circle,rgba(255,214,140,.45),transparent_65%)] blur-md" aria-hidden />
+      <p className="relative font-heading text-xs font-bold tracking-[0.4em] text-teal-300">THE BOOK OF MEMORIES HAS OPENED</p>
+      <h2 className="gilded-text relative mt-1 font-display text-3xl sm:text-5xl">A memory has surfaced…</h2>
+      <Divider className="mt-2" />
+      <AnimatePresence mode="wait">
+        <motion.div key={mem.id} initial={{ opacity: 0, scale: 0.9, rotate: -2 }} animate={{ opacity: 1, scale: 1, rotate: -1.5 }} exit={{ opacity: 0, scale: 0.95 }} transition={{ duration: 0.6 }} className="relative mt-6 w-72 sm:w-96">
+          <motion.div animate={{ y: [0, -6, 0] }} transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}>
+            <Link href={`/memories?open=${mem.id}`} onClick={() => sound.play("page")} className="group block" aria-label={mem.kind === "video" ? `Play this memory: ${mem.alt}` : `Open this memory: ${mem.alt}`}>
+              <GoldFrame>
+                <Thumb mem={mem} />
+              </GoldFrame>
+            </Link>
+          </motion.div>
+          <svg viewBox="-40 -32 80 56" className="absolute -right-6 -top-6 h-10 w-14 rotate-12" aria-hidden>
+            <Butterfly />
+          </svg>
+        </motion.div>
+      </AnimatePresence>
+      <p className="relative mt-5 font-fell text-lg italic text-cream/90 text-glow">Tap it to {mem.kind === "video" ? "play it" : "look closer"}. There are more where that came from.</p>
+      <OrnateLink href="/memories" className="relative mt-4 px-10 py-4 text-base">
+        ✦ Open the Book of Memories ✦
+      </OrnateLink>
+      {MEMORIES.length > 1 && (
+        <button type="button" onClick={another} className="relative mt-3 font-heading text-[11px] font-bold uppercase tracking-[0.25em] text-gold-200/80 underline underline-offset-4 hover:text-gold-100">
+          Show me another
+        </button>
+      )}
+    </motion.section>
+  );
+}
+
 export function Treasure() {
   const { state, dispatch } = useGame();
   const [opened, setOpened] = useState(false);
@@ -197,6 +249,9 @@ export function Treasure() {
               <Letter />
               <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: reduce ? 0 : 6 }} className="mt-12 flex flex-col items-center gap-3">
                 <p className="font-display text-2xl text-gold-200 text-glow">Merry Christmas, Iniquity.</p>
+              </motion.div>
+              <MemorySurfaced delay={reduce ? 0 : 7} />
+              <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: reduce ? 0 : 8 }} className="mt-12 flex flex-col items-center gap-3">
                 <div className="flex flex-col gap-3 sm:flex-row">
                   <OrnateButton
                     variant="ghost"
@@ -209,9 +264,6 @@ export function Treasure() {
                   </OrnateButton>
                   <OrnateLink href="/quest">Back to the Book</OrnateLink>
                 </div>
-                <OrnateLink href="/memories" className="mt-2">
-                  ✦ Turn to the Book of Memories ✦
-                </OrnateLink>
               </motion.div>
             </motion.div>
           )}

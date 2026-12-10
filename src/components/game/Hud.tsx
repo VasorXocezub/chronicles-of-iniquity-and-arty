@@ -1,15 +1,16 @@
 "use client";
 
-import { Backpack, BookHeart, BookOpen, Lock, Map, ScrollText, Settings, Trophy, Users, Volume2, VolumeX } from "lucide-react";
+import { Backpack, BookHeart, BookOpen, CircleHelp, Lock, Map, ScrollText, Settings, Trophy, Users, Volume2, VolumeX } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState, type ReactNode } from "react";
 import { Modal } from "@/components/ui/Modal";
 import { sound } from "@/lib/audio";
+import { HowToPlay } from "./HowToPlay";
 import { AchievementsPanel, InventoryPanel, QuestLogPanel, SettingsPanel } from "./Panels";
 import { useGame } from "./Providers";
 
-type PanelKey = "inventory" | "quests" | "achievements" | "settings" | null;
+type PanelKey = "inventory" | "quests" | "achievements" | "settings" | "help" | null;
 
 function HudButton({ label, onClick, href, active, children, badge }: { label: string; onClick?: () => void; href?: string; active?: boolean; children: ReactNode; badge?: number }) {
   const cls = `group relative grid h-10 w-10 place-items-center rounded-full border-2 transition sm:h-11 sm:w-11 ${
@@ -86,6 +87,12 @@ export function Hud() {
           active={path === "/memories"}
         >
           <BookHeart className={`h-5 w-5 ${state.treasureOpened ? "" : "opacity-50"}`} />
+          {state.treasureOpened && !state.flags.memoriesSeen && (
+            <>
+              <span className="pointer-events-none absolute -inset-1 animate-ping rounded-full border-2 border-gold-200" aria-hidden />
+              <span className="absolute -right-1 -top-1 grid h-5 min-w-5 place-items-center rounded-full border border-gold-200 bg-burgundy-700 px-1 font-heading text-[10px] text-gold-100">!</span>
+            </>
+          )}
           {!state.treasureOpened && (
             <span className="absolute -bottom-1 -right-1 grid h-5 w-5 place-items-center rounded-full border border-gold-300 bg-burgundy-700 text-gold-100">
               <Lock className="h-3 w-3" aria-hidden />
@@ -101,9 +108,15 @@ export function Hud() {
         <HudButton label="Achievements" onClick={() => open("achievements")}>
           <Trophy className="h-5 w-5" />
         </HudButton>
-        <SoundToggle />
+        {/* on phones the sound switch lives in Settings, so the buttons fit in two short rows */}
+        <span className="hidden sm:contents">
+          <SoundToggle />
+        </span>
         <HudButton label="Settings" onClick={() => open("settings")}>
           <Settings className="h-5 w-5" />
+        </HudButton>
+        <HudButton label="How to play" onClick={() => open("help")}>
+          <CircleHelp className="h-5 w-5" />
         </HudButton>
       </nav>
 
@@ -115,6 +128,9 @@ export function Hud() {
       </Modal>
       <Modal open={panel === "achievements"} onClose={() => setPanel(null)} title="Achievements" subtitle="Feats of heroism, menace and goose-related incidents" wide>
         <AchievementsPanel />
+      </Modal>
+      <Modal open={panel === "help"} onClose={() => setPanel(null)} title="How to Play" subtitle="Everything you can tap, poke and roll" wide>
+        <HowToPlay />
       </Modal>
       <Modal open={panel === "settings"} onClose={() => setPanel(null)} title="Settings" subtitle="Adjust the magic">
         <SettingsPanel onClose={() => setPanel(null)} />

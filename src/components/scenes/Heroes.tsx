@@ -4,7 +4,8 @@ import { AnimatePresence, motion } from "framer-motion";
 import { MapPin, Sparkles } from "lucide-react";
 import { Butterfly } from "@/components/art/Butterfly";
 import { useState } from "react";
-import { ArtyPortrait, IniquityPortrait } from "@/components/art/Portraits";
+import { HeroFigure } from "@/components/art/HeroFigures";
+import type { Mood } from "@/lib/types";
 import { Goose } from "@/components/art/Creatures";
 import { ItemIcon } from "@/components/art/ItemIcon";
 import { Atmosphere } from "@/components/ui/Atmosphere";
@@ -96,12 +97,48 @@ function ClassPicker<T extends string>({ options, value, onChange, label }: { op
   );
 }
 
+/* Same full-body figure as in the story, standing in a little moonlit frame. Tap to make them react. */
+const PLATE_MOODS: Record<"iniquity" | "arty", Mood[]> = {
+  iniquity: ["neutral", "smug", "annoyed", "laugh", "emote"],
+  arty: ["neutral", "smug", "emote", "laugh", "soft"],
+};
+
+function HeroPlate({ hero }: { hero: "iniquity" | "arty" }) {
+  const [n, setN] = useState(0);
+  const moods = PLATE_MOODS[hero];
+  const mood = moods[n % moods.length];
+  return (
+    <button
+      type="button"
+      onClick={() => {
+        setN((v) => v + 1);
+        sound.play("click");
+      }}
+      aria-label={`${hero === "iniquity" ? "Iniquity" : "Arty"}: tap to make them react`}
+      className="relative block aspect-[4/5] w-full overflow-hidden rounded-[3px] border-[3px] border-gold-600 bg-[radial-gradient(ellipse_at_50%_25%,#2c4670,#101c33_60%,#070d18)] shadow-[inset_0_0_0_2px_#2b1d12,inset_0_0_30px_rgba(0,0,0,.6)]"
+    >
+      <svg viewBox="0 0 200 250" className="absolute inset-0 h-full w-full" aria-hidden preserveAspectRatio="xMidYMid slice">
+        <circle cx={hero === "iniquity" ? 158 : 42} cy="44" r="16" fill="#fbf5e6" opacity="0.9" />
+        <circle cx={hero === "iniquity" ? 165 : 49} cy="39" r="14" fill="#16253f" />
+        {[[30, 30], [70, 18], [110, 40], [140, 90], [20, 100], [180, 120], [96, 76], [60, 110]].map(([x, y], i) => (
+          <circle key={i} cx={hero === "iniquity" ? x : 200 - x} cy={y} r={i % 3 === 0 ? 1.6 : 1} fill="#ead08c" className="twinkle" style={{ animationDelay: `${i * 0.5}s` }} />
+        ))}
+        <path d="M0 205 Q50 188 100 198 T200 192 V250 H0z" fill="#dfe8f0" />
+        <path d="M0 222 Q60 210 120 218 T200 214 V250 H0z" fill="#c4d2df" />
+      </svg>
+      <div className={`absolute inset-x-0 bottom-[4%] mx-auto w-[62%] ${hero === "arty" ? "-scale-x-100" : ""}`}>
+        <HeroFigure hero={hero} mood={mood} talking={mood !== "neutral"} className="h-auto w-full" />
+      </div>
+      <span className="absolute bottom-1.5 right-2 font-heading text-[9px] font-bold uppercase tracking-[0.2em] text-midnight-900/70">Tap me</span>
+    </button>
+  );
+}
+
 function Sheet({ hero }: { hero: "iniquity" | "arty" }) {
   const { state, dispatch, findEgg, findGoose } = useGame();
   const [revealed, setRevealed] = useState(state.eggsFound.includes("fleefer"));
   const H = HEROES[hero];
   const cls = hero === "iniquity" ? INIQUITY_CLASSES[state.classes.iniquity] : ARTY_CLASSES[state.classes.arty];
-  const Portrait = hero === "iniquity" ? IniquityPortrait : ArtyPortrait;
 
   return (
     <Parchment as="article" className="px-5 pb-8 pt-9 sm:px-8 xl:row-span-8 xl:grid xl:grid-cols-[minmax(0,240px)_1fr] xl:grid-rows-subgrid xl:gap-x-6 xl:gap-y-4">
@@ -147,17 +184,17 @@ function Sheet({ hero }: { hero: "iniquity" | "arty" }) {
       <div className="mt-5 grid gap-6 md:grid-cols-[minmax(0,240px)_1fr] xl:contents">
         <div className="mx-auto w-full max-w-[260px] xl:col-start-1 xl:row-span-7 xl:row-start-2">
           <motion.div whileHover={{ rotate: hero === "iniquity" ? -1.5 : 1.5, scale: 1.02 }} className="drop-shadow-[0_12px_20px_rgba(40,20,5,.45)]">
-            <Portrait className="w-full" />
+            <HeroPlate hero={hero} />
           </motion.div>
           <div className="mt-3 text-center">
-            <div className="font-heading text-[11px] uppercase tracking-[0.25em] text-burgundy-700">Class</div>
+            <div className="font-heading text-[11px] font-bold uppercase tracking-[0.25em] text-burgundy-700">Choose a class (tap one)</div>
             {hero === "iniquity" ? (
               <ClassPicker<IniquityClass> label="Choose Iniquity's class" options={INIQUITY_CLASSES} value={state.classes.iniquity} onChange={(v) => dispatch({ type: "SET_CLASS", hero: "iniquity", value: v })} />
             ) : (
               <ClassPicker<ArtyClass> label="Choose Arty's class" options={ARTY_CLASSES} value={state.classes.arty} onChange={(v) => dispatch({ type: "SET_CLASS", hero: "arty", value: v })} />
             )}
             <p className="mt-1 font-fell text-sm italic text-ink-soft">
-              {hero === "iniquity" ? "Not yet canon. Pick the one that fits." : "Choose her calling."} Key ability: {ABILITY_NAMES[cls.keyAbility]} (+2 on checks).
+              {hero === "iniquity" ? "Not yet canon. Pick the one that fits." : "Choose her calling."} You can change it any time. Key ability: {ABILITY_NAMES[cls.keyAbility]} (+2 on checks).
             </p>
           </div>
         </div>
@@ -275,6 +312,24 @@ export function Heroes() {
           </p>
         </motion.header>
 
+        {firstTime && (
+          <motion.ol
+            initial={{ opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.5 }}
+            aria-label="Before you begin"
+            className="mx-auto mt-6 flex max-w-3xl flex-col gap-2 border-2 border-gold-500/70 bg-midnight-900/80 px-4 py-3 text-left font-serif text-base text-cream shadow-[0_0_24px_rgba(201,162,74,.25)] sm:flex-row sm:items-center sm:gap-5 sm:px-5"
+          >
+            <li className="font-heading text-xs font-bold uppercase tracking-[0.25em] text-gold-300">Before you begin</li>
+            <li>
+              <strong className="text-gold-200">1.</strong> Choose a class for each hero: tap one under their portrait.
+            </li>
+            <li>
+              <strong className="text-gold-200">2.</strong> Then tap <strong className="text-gold-200">Begin Chapter I</strong> at the bottom.
+            </li>
+          </motion.ol>
+        )}
+
         <div className="mt-10 grid gap-10 xl:grid-cols-2 xl:gap-y-0">
           <motion.div initial={{ opacity: 0, x: -30 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.1 }} className="xl:row-span-8 xl:grid xl:grid-rows-subgrid">
             <Sheet hero="iniquity" />
@@ -286,6 +341,7 @@ export function Heroes() {
 
         <div className="mt-12 flex flex-col items-center gap-3 text-center">
           <p className="font-fell text-lg italic text-cream/80">{firstTime ? "Your party is assembled. Well, it's two people. That counts." : "The party stands ready."}</p>
+          {firstTime && <p className="font-serif text-sm text-cream/70">Stuck at any point? Tap the ? button at the top for how to play.</p>}
           <div className="flex flex-col gap-3 sm:flex-row">
             <OrnateLink href="/map" variant="ghost">
               View the World Map

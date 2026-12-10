@@ -372,13 +372,17 @@ export function ChapterPlayer({ chapterId }: { chapterId: string }) {
 
               <div className="mt-4 border-t border-gold-700/40 pt-4">
                 {!allShown ? (
-                  <div className="flex justify-end">
+                  <div className="flex items-center justify-end gap-3">
+                    {chapter.number === 1 && !completed && (
+                      <p className="flex-1 font-serif text-sm leading-snug text-ink-soft">Tap Continue to read on. Tap the words to skip the typing.</p>
+                    )}
                     <OrnateButton variant="burgundy" onClick={advanceLine} autoFocus>
                       Continue <ChevronRight className="h-4 w-4" />
                     </OrnateButton>
                   </div>
                 ) : node.choices ? (
                   <div className="grid gap-2" role="group" aria-label="Choose your response">
+                    <p className="font-heading text-[11px] font-bold uppercase tracking-[0.2em] text-burgundy-700">What do you do? Tap a choice.</p>
                     {node.choices.map((c) => {
                       const ok = meetsRequirement(c.requires, state);
                       if (!ok && c.hideIfLocked) return null;
@@ -426,6 +430,7 @@ export function ChapterPlayer({ chapterId }: { chapterId: string }) {
                   <div className="flex flex-col items-center gap-2 sm:flex-row sm:justify-between">
                     <p className="font-fell text-lg italic text-ink-soft">
                       {rollHero?.name} must make a {ABILITY_NAMES[node.roll.ability]} check.
+                      <span className="block font-serif text-sm not-italic">Roll the d20 and beat the target number.</span>
                     </p>
                     <OrnateButton onClick={() => setRolling(true)}>
                       <Sparkles className="h-4 w-4" /> Roll for it
