@@ -37,6 +37,9 @@ export const MEMORIES: Memory[] = [
     image: sameTimeTomorrow,
     alt: "An illustration of their two masked avatars on a sofa in a neon-lit gaming room, controllers in hand, with popcorn on the table.",
   },
+  { id: "video-1", kind: "video", youtube: "https://youtu.be/S9tCzNJj80c", alt: "A clip of Iniquity and Arty playing together." },
+  { id: "video-2", kind: "video", youtube: "https://youtu.be/z7VWecAvyIU", alt: "A clip of Iniquity and Arty playing together." },
+  { id: "video-3", kind: "video", youtube: "https://youtu.be/7GZyR_2aHW0", alt: "A clip of Iniquity and Arty playing together." },
 ];
 
 /** Pull the video id out of any common YouTube link (or accept a bare id). */
