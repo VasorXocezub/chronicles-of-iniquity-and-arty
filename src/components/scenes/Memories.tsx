@@ -1,7 +1,7 @@
 "use client";
 
 import { AnimatePresence, motion } from "framer-motion";
-import { ChevronLeft, ChevronRight, Lock, X } from "lucide-react";
+import { ChevronLeft, ChevronRight, Lock, Play, X } from "lucide-react";
 import Image from "next/image";
 import { useCallback, useEffect, useState } from "react";
 import { useGame } from "@/components/game/Providers";
@@ -10,7 +10,7 @@ import { Atmosphere } from "@/components/ui/Atmosphere";
 import { Divider, Parchment } from "@/components/ui/Ornaments";
 import { OrnateLink } from "@/components/ui/OrnateButton";
 import { Butterfly } from "@/components/art/Butterfly";
-import { MEMORIES } from "@/content/memories";
+import { MEMORIES, youtubeId, type Memory } from "@/content/memories";
 import { sound } from "@/lib/audio";
 
 function GoldFrame({ children }: { children: React.ReactNode }) {
@@ -22,6 +22,26 @@ function GoldFrame({ children }: { children: React.ReactNode }) {
       {["left-1 top-1", "right-1 top-1", "bottom-1 left-1", "bottom-1 right-1"].map((pos) => (
         <span key={pos} className={`absolute ${pos} h-2.5 w-2.5 rotate-45 border border-ink/60 bg-gold-200`} />
       ))}
+    </div>
+  );
+}
+
+function Thumb({ mem, large = false }: { mem: Memory; large?: boolean }) {
+  if (mem.kind === "photo")
+    return <Image src={mem.image} alt={mem.alt} placeholder="blur" sizes={large ? "100vw" : "(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"} className="h-auto w-full transition duration-500 group-hover:scale-[1.03]" />;
+  const id = youtubeId(mem.youtube);
+  return (
+    <div className="relative aspect-video w-full">
+      {id && (
+        // YouTube's own thumbnail; a plain img keeps it off the image optimiser
+        // eslint-disable-next-line @next/next/no-img-element
+        <img src={`https://i.ytimg.com/vi/${id}/hqdefault.jpg`} alt={mem.alt} loading="lazy" onError={(e) => (e.currentTarget.style.display = "none")} className="absolute inset-0 h-full w-full object-cover transition duration-500 group-hover:scale-[1.03]" />
+      )}
+      <span className="absolute inset-0 grid place-items-center bg-ink/20">
+        <span className="grid h-14 w-14 place-items-center rounded-full border-2 border-gold-200 bg-burgundy-700/90 text-gold-100 shadow-lg transition group-hover:scale-110">
+          <Play className="ml-1 h-6 w-6" fill="currentColor" />
+        </span>
+      </span>
     </div>
   );
 }
@@ -77,47 +97,33 @@ export function Memories() {
               <circle key={i} cx={x} cy={y} r={r} fill="#ead08c" className="twinkle" style={{ animationDelay: `${i * 0.4}s` }} />
             ))}
           </svg>
-          <p className="font-heading text-xs tracking-[0.4em] text-teal-300">AN APPENDIX, ADDED BY HAND</p>
-          <h1 className="gilded-text font-display text-4xl sm:text-6xl">The Book of Memories</h1>
+                    <h1 className="gilded-text font-display text-4xl sm:text-6xl">The Book of Memories</h1>
           <Divider className="mt-2" />
-          <p className="mx-auto mt-3 max-w-2xl font-fell text-lg italic text-cream/90 sm:text-xl">Illustrated plates of true events. Every one of them really happened. Mostly in the lobby.</p>
         </header>
 
         <Parchment className="mt-10 px-4 py-10 sm:px-10">
-          <ul className="grid gap-x-10 gap-y-14 md:grid-cols-2">
+          <ul className="columns-1 gap-6 sm:columns-2 lg:columns-3">
             {MEMORIES.map((mem, i) => (
-              <motion.li
-                key={mem.id}
-                initial={{ opacity: 0, y: 16 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-60px" }}
-                className={`flex flex-col ${i === MEMORIES.length - 1 && MEMORIES.length % 2 ? "md:col-span-2 md:mx-auto md:w-1/2" : ""}`}
-              >
+              <motion.li key={mem.id} initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: "-60px" }} className="mb-6 break-inside-avoid">
                 <button
                   type="button"
                   onClick={() => {
                     sound.play("page");
                     setOpen(i);
                   }}
-                  className={`group block text-left transition ${i % 2 ? "md:rotate-[0.8deg]" : "md:-rotate-[0.8deg]"} hover:rotate-0`}
-                  aria-label={`Open ${mem.plate}: ${mem.title}`}
+                  className={`group block w-full text-left transition ${i % 3 === 1 ? "sm:rotate-[0.8deg]" : i % 3 === 2 ? "sm:-rotate-[0.5deg]" : "sm:-rotate-[0.8deg]"} hover:rotate-0`}
+                  aria-label={mem.kind === "video" ? `Play video: ${mem.alt}` : `Open photo: ${mem.alt}`}
                 >
                   <GoldFrame>
-                    <Image src={mem.image} alt={mem.alt} placeholder="blur" sizes="(min-width: 768px) 50vw, 100vw" className="h-auto w-full transition duration-500 group-hover:scale-[1.03]" />
+                    <Thumb mem={mem} />
                   </GoldFrame>
                 </button>
-                <div className="mt-4 text-center">
-                  <div className="font-heading text-[11px] uppercase tracking-[0.3em] text-burgundy-700">{mem.plate}</div>
-                  <h2 className="font-display text-2xl text-ink">{mem.title}</h2>
-                  <p className="mx-auto mt-1 max-w-md font-hand text-xl leading-snug text-ink-soft">{mem.caption}</p>
-                </div>
               </motion.li>
             ))}
           </ul>
           <svg viewBox="-40 -32 80 56" className="mx-auto mt-12 h-10 w-14" aria-hidden="true">
             <Butterfly />
           </svg>
-          <p className="mt-2 text-center font-fell text-base italic text-ink-soft">The rest of the pages are blank. We&apos;ll fill them in. Same time tomorrow.</p>
         </Parchment>
 
         <div className="mt-10 flex justify-center">
@@ -138,27 +144,38 @@ export function Memories() {
             onClick={() => setOpen(null)}
             role="dialog"
             aria-modal="true"
-            aria-label={`${m.plate}: ${m.title}`}
+            aria-label={m.kind === "video" ? "Video" : "Photo"}
           >
             <motion.div key={m.id} initial={{ scale: 0.95, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} className="w-full max-w-5xl" onClick={(e) => e.stopPropagation()}>
               <GoldFrame>
-                <Image src={m.image} alt={m.alt} placeholder="blur" sizes="100vw" className="h-auto max-h-[72vh] w-full object-contain" priority />
+                {m.kind === "photo" ? (
+                  <Image src={m.image} alt={m.alt} placeholder="blur" sizes="100vw" className="h-auto max-h-[82vh] w-full object-contain" priority />
+                ) : (
+                  <div className="relative aspect-video max-h-[82vh] w-full">
+                    {youtubeId(m.youtube) ? (
+                      <iframe
+                        src={`https://www.youtube-nocookie.com/embed/${youtubeId(m.youtube)}?autoplay=1&rel=0&modestbranding=1&playsinline=1`}
+                        title={m.alt}
+                        allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+                        allowFullScreen
+                        className="absolute inset-0 h-full w-full"
+                      />
+                    ) : (
+                      <p className="absolute inset-0 grid place-items-center font-fell text-cream">This video link doesn&apos;t look right.</p>
+                    )}
+                  </div>
+                )}
               </GoldFrame>
-              <div className="mt-4 text-center">
-                <div className="font-heading text-[11px] uppercase tracking-[0.3em] text-gold-300">{m.plate}</div>
-                <div className="font-display text-2xl text-cream">{m.title}</div>
-                <p className="mx-auto max-w-2xl font-hand text-xl text-cream/85">{m.caption}</p>
-              </div>
             </motion.div>
             <button onClick={() => setOpen(null)} aria-label="Close" className="absolute right-3 top-3 grid h-11 w-11 place-items-center rounded-full border-2 border-gold-500/80 bg-midnight-900/80 text-gold-200">
               <X className="h-5 w-5" />
             </button>
             {MEMORIES.length > 1 && (
               <>
-                <button onClick={(e) => (e.stopPropagation(), step(-1))} aria-label="Previous plate" className="absolute left-2 top-1/2 grid h-11 w-11 -translate-y-1/2 place-items-center rounded-full border-2 border-gold-500/80 bg-midnight-900/80 text-gold-200">
+                <button onClick={(e) => (e.stopPropagation(), step(-1))} aria-label="Previous" className="absolute left-2 top-1/2 grid h-11 w-11 -translate-y-1/2 place-items-center rounded-full border-2 border-gold-500/80 bg-midnight-900/80 text-gold-200">
                   <ChevronLeft className="h-5 w-5" />
                 </button>
-                <button onClick={(e) => (e.stopPropagation(), step(1))} aria-label="Next plate" className="absolute right-2 top-1/2 grid h-11 w-11 -translate-y-1/2 place-items-center rounded-full border-2 border-gold-500/80 bg-midnight-900/80 text-gold-200">
+                <button onClick={(e) => (e.stopPropagation(), step(1))} aria-label="Next" className="absolute right-2 top-1/2 grid h-11 w-11 -translate-y-1/2 place-items-center rounded-full border-2 border-gold-500/80 bg-midnight-900/80 text-gold-200">
                   <ChevronRight className="h-5 w-5" />
                 </button>
               </>

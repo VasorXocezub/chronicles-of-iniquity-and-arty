@@ -4,42 +4,45 @@ import viewFromTheTop from "@/assets/memories/view-from-the-top.webp";
 import sameTimeTomorrow from "@/assets/memories/same-time-tomorrow.webp";
 
 /**
- * The Book of Memories: real moments, framed as plates in an old book.
- * Unlocks after the letter is read. To add a plate, drop a compressed image
- * (WebP, about 1600px wide) in src/assets/memories and add an entry here.
+ * The Book of Memories: a photo album of real moments, no captions.
+ * Unlocks after the letter is read.
+ *
+ * To add a photo: drop a compressed image (WebP, about 1600px wide) in
+ * src/assets/memories, import it above and add { kind: "photo", ... } below.
+ *
+ * To add a video: upload it to YouTube (Unlisted is fine) and paste its link
+ * into { kind: "video", youtube: "https://youtu.be/..." }. Any YouTube link
+ * format works: youtu.be, youtube.com/watch?v=, /shorts/ or /embed/.
  */
-export interface Memory {
-  id: string;
-  plate: string;
-  title: string;
-  caption: string;
-  alt: string;
-  image: StaticImageData;
-}
+export type Memory =
+  | { id: string; kind: "photo"; image: StaticImageData; alt: string }
+  | { id: string; kind: "video"; youtube: string; alt: string };
 
 export const MEMORIES: Memory[] = [
   {
     id: "bee-team",
-    plate: "Plate I",
-    title: "The Bee Team",
-    caption: "Matching skins, matching squats, zero shame. Arty: “Hold the emote.” Ian: “I've been holding it for a whole minute, Birdie.”",
-    alt: "Their two bee-skinned characters crouching side by side on a sunny clifftop above a lake ringed with autumn trees.",
+    kind: "photo",
     image: beeTeam,
+    alt: "Their two bee-skinned characters crouching side by side on a sunny clifftop above a lake ringed with autumn trees.",
   },
   {
     id: "view-from-the-top",
-    plate: "Plate II",
-    title: "The View From the Top",
-    caption: "One snowy hill, a whole island below, and for once nobody was stealing anybody's loot. (She was. Just not yet.)",
-    alt: "The two bee-skinned characters standing together on a snowy hilltop, looking out over autumn woods and a lake under a deep blue sky.",
+    kind: "photo",
     image: viewFromTheTop,
+    alt: "The two bee-skinned characters standing together on a snowy hilltop, looking out over autumn woods and a lake under a deep blue sky.",
   },
   {
     id: "same-time-tomorrow",
-    plate: "Plate III",
-    title: "Same Time Tomorrow",
-    caption: "Two controllers, one ocean in between, and a couch that only exists in the lobby. Popcorn not shared with Fleefers.",
-    alt: "An illustration of their two masked avatars on a sofa in a neon-lit gaming room, controllers in hand, with popcorn on the table.",
+    kind: "photo",
     image: sameTimeTomorrow,
+    alt: "An illustration of their two masked avatars on a sofa in a neon-lit gaming room, controllers in hand, with popcorn on the table.",
   },
 ];
+
+/** Pull the video id out of any common YouTube link (or accept a bare id). */
+export function youtubeId(link: string): string | null {
+  const s = link.trim();
+  if (/^[\w-]{11}$/.test(s)) return s;
+  const m = s.match(/(?:youtu\.be\/|[?&]v=|\/shorts\/|\/embed\/|\/live\/)([\w-]{11})/);
+  return m ? m[1] : null;
+}
