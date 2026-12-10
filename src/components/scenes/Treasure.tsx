@@ -143,7 +143,7 @@ function MemorySurfaced({ delay }: { delay: number }) {
       className="relative mt-14 flex w-full flex-col items-center"
     >
       <div className="pointer-events-none absolute left-1/2 top-24 h-80 w-80 -translate-x-1/2 rounded-full bg-[radial-gradient(circle,rgba(255,214,140,.45),transparent_65%)] blur-md" aria-hidden />
-      <p className="relative font-heading text-xs font-bold tracking-[0.4em] text-teal-300">THE BOOK OF MEMORIES HAS OPENED</p>
+      <p className="relative font-heading text-xs font-bold tracking-[0.4em] text-teal-300">FROM THE BOOK OF MEMORIES</p>
       <h2 className="gilded-text relative mt-1 font-display text-3xl sm:text-5xl">A memory has surfaced…</h2>
       <Divider className="mt-2" />
       <AnimatePresence mode="wait">

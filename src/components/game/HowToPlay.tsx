@@ -21,7 +21,7 @@ const TOOLS: [ReactNode, string, string][] = [
   [<BookOpen key="b" className="h-4 w-4" />, "Chapters", "jump back to any chapter"],
   [<Map key="m" className="h-4 w-4" />, "World Map", "tap the markers for lore"],
   [<Users key="u" className="h-4 w-4" />, "Heroes", "change classes any time"],
-  [<BookHeart key="h" className="h-4 w-4" />, "Book of Memories", "opens when the quest is done"],
+  [<BookHeart key="h" className="h-4 w-4" />, "Book of Memories", "photos and videos, open any time"],
   [<Backpack key="p" className="h-4 w-4" />, "Satchel", "everything you've collected"],
   [<ScrollText key="s" className="h-4 w-4" />, "Quest Log", "side quests in progress"],
   [<Trophy key="t" className="h-4 w-4" />, "Achievements", "feats and silly secrets"],

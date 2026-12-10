@@ -1,7 +1,7 @@
 "use client";
 
 import { AnimatePresence, motion } from "framer-motion";
-import { ChevronLeft, ChevronRight, Lock, Play, X } from "lucide-react";
+import { ChevronLeft, ChevronRight, Play, X } from "lucide-react";
 import Image from "next/image";
 import { useCallback, useEffect, useState } from "react";
 import { useGame } from "@/components/game/Providers";
@@ -50,12 +50,10 @@ export function Memories() {
   const { state, dispatch } = useGame();
   useAmbience("fire");
   const [open, setOpen] = useState<number | null>(null);
-  const unlocked = state.treasureOpened;
   const seen = !!state.flags.memoriesSeen;
 
-  /* First visit: stop the HUD button glowing. ?open=<id> (from the memory that surfaces after the letter) opens that one. */
+  /* First visit: stop the HUD button glowing (the book is open from the start). ?open=<id> (from the memory that surfaces after the letter) opens that one. */
   useEffect(() => {
-    if (!unlocked) return;
     if (!seen) dispatch({ type: "GRANT", effects: [{ type: "flag", key: "memoriesSeen", value: true }] });
     const url = new URL(window.location.href);
     const want = url.searchParams.get("open");
@@ -66,7 +64,7 @@ export function Memories() {
     if (i >= 0) setOpen(i);
     url.searchParams.delete("open");
     window.history.replaceState(null, "", url.pathname + url.search + url.hash);
-  }, [unlocked, seen, dispatch]);
+  }, [seen, dispatch]);
 
   const step = useCallback((d: number) => {
     sound.play("page");
@@ -83,21 +81,6 @@ export function Memories() {
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, [open, step]);
-
-  if (!unlocked) {
-    return (
-      <div className="relative grid min-h-dvh place-items-center bg-[radial-gradient(ellipse_at_top,#1c2f4f,#070d18_70%)] px-4">
-        <Parchment className="max-w-lg p-10 text-center">
-          <Lock className="mx-auto h-10 w-10 text-burgundy-700" />
-          <h1 className="mt-2 font-display text-3xl text-ink">The Book of Memories is sealed</h1>
-          <p className="mt-2 font-fell text-lg italic text-ink-soft">Its clasp only opens once the whole quest is finished and the treasure at the end has been found. No peeking, Fleefer.</p>
-          <OrnateLink href="/quest" className="mt-6">
-            Back to the Book of Chapters
-          </OrnateLink>
-        </Parchment>
-      </div>
-    );
-  }
 
   const m = open !== null ? MEMORIES[open] : null;
 
@@ -143,9 +126,15 @@ export function Memories() {
         </Parchment>
 
         <div className="mt-10 flex justify-center">
-          <OrnateLink href="/treasure" variant="ghost">
-            Back to the letter
-          </OrnateLink>
+          {state.treasureOpened ? (
+            <OrnateLink href="/treasure" variant="ghost">
+              Back to the letter
+            </OrnateLink>
+          ) : (
+            <OrnateLink href="/quest" variant="ghost">
+              Back to the quest
+            </OrnateLink>
+          )}
         </div>
       </div>
 

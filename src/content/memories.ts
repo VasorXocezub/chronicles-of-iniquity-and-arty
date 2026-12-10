@@ -5,7 +5,7 @@ import sameTimeTomorrow from "@/assets/memories/same-time-tomorrow.webp";
 
 /**
  * The Book of Memories: a photo album of real moments, no captions.
- * Unlocks after the letter is read.
+ * Open from the start (behind the Christmas lock), and offered again after the letter.
  *
  * To add a photo: drop a compressed image (WebP, about 1600px wide) in
  * src/assets/memories, import it above and add { kind: "photo", ... } below.

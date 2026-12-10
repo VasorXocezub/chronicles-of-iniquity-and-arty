@@ -1,13 +1,14 @@
 "use client";
 
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { FastForward } from "lucide-react";
+import { BookHeart, FastForward } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { KingdomScene } from "@/components/art/KingdomScene";
 import { Atmosphere } from "@/components/ui/Atmosphere";
 import { Divider } from "@/components/ui/Ornaments";
 import { OrnateButton } from "@/components/ui/OrnateButton";
+import { Modal } from "@/components/ui/Modal";
 import { SoundToggle } from "@/components/game/Hud";
 import { useGame } from "@/components/game/Providers";
 import { useAmbience } from "@/components/game/useAmbience";
@@ -110,6 +111,19 @@ export function Opening() {
     else setOpening(true);
   };
 
+  /* First visit: offer the Book of Memories straight away, now or later. */
+  const shouldAsk = hydrated && !state.flags.memoriesSeen && !state.flags.memoriesPrompted;
+  const [askReady, setAskReady] = useState(false);
+  useEffect(() => {
+    if (!shouldAsk) return;
+    const t = window.setTimeout(() => setAskReady(true), quick ? 400 : 5200);
+    return () => window.clearTimeout(t);
+  }, [shouldAsk, quick]);
+  const answerMemories = (now: boolean) => {
+    dispatch({ type: "GRANT", effects: [{ type: "flag", key: "memoriesPrompted", value: true }] });
+    if (now) go("/memories");
+  };
+
   const letterDelay = (i: number, base: number) => (quick ? 0 : base + i * 0.05);
 
   return (
@@ -188,6 +202,9 @@ export function Opening() {
               <OrnateButton variant="ghost" onClick={() => go("/heroes")}>
                 Meet the Heroes
               </OrnateButton>
+              <OrnateButton variant="ghost" onClick={() => go("/memories")}>
+                Book of Memories
+              </OrnateButton>
             </>
           ) : (
             <div className="flex flex-col items-center gap-2">
@@ -195,6 +212,9 @@ export function Opening() {
                 ✦ Start Adventure ✦
               </OrnateButton>
               <p className="font-serif text-sm text-cream/75 text-glow">First you&apos;ll meet the heroes and choose their classes.</p>
+              <button type="button" onClick={() => go("/memories")} className="mt-1 font-heading text-[11px] font-bold uppercase tracking-[0.25em] text-gold-200/80 underline underline-offset-4 hover:text-gold-100">
+                Or open the Book of Memories
+              </button>
             </div>
           )}
         </motion.div>
@@ -211,6 +231,25 @@ export function Opening() {
           </button>
         )}
       </div>
+
+      <Modal open={shouldAsk && askReady && !opening} onClose={() => answerMemories(false)} title="Before You Begin…" subtitle="Arty tucked something in with the story">
+        <div className="flex flex-col items-center text-center">
+          <span className="grid h-16 w-16 place-items-center rounded-full border-2 border-gold-500 bg-midnight-900 text-gold-200 shadow-[0_0_24px_rgba(201,162,74,.5)]">
+            <BookHeart className="h-8 w-8" />
+          </span>
+          <h3 className="mt-3 font-display text-2xl text-ink">The Book of Memories</h3>
+          <p className="mt-2 max-w-md font-serif text-lg leading-snug text-ink">Photos and videos of the two of you. Would you like to look now, or save it for later?</p>
+          <div className="mt-5 flex flex-col items-center gap-3 sm:flex-row">
+            <OrnateButton onClick={() => answerMemories(true)} className="px-8 text-base">
+              ✦ View it now ✦
+            </OrnateButton>
+            <OrnateButton variant="ghost" onClick={() => answerMemories(false)}>
+              Save it for later
+            </OrnateButton>
+          </div>
+          <p className="mt-4 max-w-md font-fell text-base italic text-ink-soft">It will wait for you behind the glowing book button at the top of every page.</p>
+        </div>
+      </Modal>
 
       <AnimatePresence>{opening && <BookTransition onDone={() => router.push(target)} />}</AnimatePresence>
     </div>
