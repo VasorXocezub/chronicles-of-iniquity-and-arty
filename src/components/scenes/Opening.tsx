@@ -108,7 +108,8 @@ export function Opening() {
   const go = (dest: string) => {
     setTarget(dest);
     sound.play("page");
-    if (quick) router.push(dest);
+    // the storybook opening is for starting the story; the treasure goes straight to the chest
+    if (quick || dest === "/treasure") router.push(dest);
     else setOpening(true);
   };
 
