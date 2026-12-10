@@ -219,14 +219,16 @@ export function Opening() {
               </OrnateButton>
             </>
           ) : (
-            <div className="flex flex-col items-center gap-2">
+            <div className="flex flex-col items-center gap-3">
               <OrnateButton onClick={() => go("/heroes")} className="px-12 py-4 text-base">
                 ✦ Start Adventure ✦
               </OrnateButton>
-              <p className="font-serif text-sm text-cream/75 text-glow">First you&apos;ll meet the heroes and choose their classes.</p>
-              <button type="button" onClick={() => go("/memories")} className="mt-1 font-heading text-[11px] font-bold uppercase tracking-[0.25em] text-gold-200/80 underline underline-offset-4 hover:text-gold-100">
-                Or open the Book of Memories
-              </button>
+              <p className="rounded-lg border border-gold-500/35 bg-midnight-950/85 px-4 py-2 text-center font-serif text-[15px] leading-snug text-cream shadow-lg shadow-black/40 sm:text-lg">
+                First you&apos;ll meet the heroes and choose their classes.
+              </p>
+              <OrnateButton variant="burgundy" onClick={() => go("/memories")} className="mt-1">
+                <BookHeart className="mr-2 inline h-4 w-4 align-[-2px]" aria-hidden /> Book of Memories
+              </OrnateButton>
             </div>
           )}
         </motion.div>

@@ -84,7 +84,7 @@ const TAVERN_MENU: ReactNode = (
         ["Pie of Uncertain Origin", "4 gold", "Sentient on Tuesdays. Today is Tuesday."],
         ["Fleefer's Feast", "12 gold", "Whatever Ian ordered last time, but more of it."],
         ["Birdie's Usual", "free", "Rusks and coffee. Do not touch the rusks."],
-        ["Elixir of the Green Claw", "2 for 1", "One for each time zone. Fizzes ominously. Ian and Arty's tab is ongoing."],
+        ["Elixir of the Green Claw", "2 for 1", "One for each of you. Fizzes ominously. Ian and Arty's tab is ongoing."],
         ["Roast Goose", "NOT FOOD", "Sir Honksworth has asked us to stop writing this."],
         ["Glass of Water", "1 gold", "In this economy?"],
         ["Building Materials", "NOT SOLD", "This is a Zero Build establishment. Please slide responsibly."],
