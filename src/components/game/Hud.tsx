@@ -87,7 +87,7 @@ export function Hud() {
           active={path === "/memories"}
         >
           <BookHeart className="h-5 w-5" />
-          {!state.flags.memoriesSeen && (
+          {!state.flags.memoriesSeen && !(state.questComplete && !state.treasureOpened) && (
             <>
               <span className="pointer-events-none absolute -inset-1 animate-ping rounded-full border-2 border-gold-200" aria-hidden />
               <span className="absolute -right-1 -top-1 grid h-5 min-w-5 place-items-center rounded-full border border-gold-200 bg-burgundy-700 px-1 font-heading text-[10px] text-gold-100">!</span>

@@ -113,7 +113,8 @@ export function Opening() {
   };
 
   /* First visit: offer the Book of Memories straight away, now or later. */
-  const shouldAsk = hydrated && !state.flags.memoriesSeen && !state.flags.memoriesPrompted;
+  // at the end of the quest the chest comes first; the memories surface after the letter instead
+  const shouldAsk = hydrated && !state.questComplete && !state.flags.memoriesSeen && !state.flags.memoriesPrompted;
   const [askReady, setAskReady] = useState(false);
   useEffect(() => {
     if (!shouldAsk) return;
