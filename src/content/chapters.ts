@@ -19,7 +19,7 @@ const ch1: Chapter = {
   subtitle: "In which a friend adds someone new to the squad, and neither of them realises what is starting.",
   scene: "realm",
   start: "c1-start",
-  epigraph: "“Every legend begins with someone pressing ‘Accept’.”",
+  epigraph: "“Every legend begins with a new name in the party.”",
   nodes: nodes([
     {
       id: "c1-start",

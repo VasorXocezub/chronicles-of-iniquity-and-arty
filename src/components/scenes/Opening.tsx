@@ -104,6 +104,13 @@ export function Opening() {
 
   // wait for hydration: the server cannot know the visitor's motion preference
   const quick = skip || (hydrated && !!reduce);
+  // Hide the Skip button once the intro has finished playing.
+  const [introDone, setIntroDone] = useState(false);
+  useEffect(() => {
+    if (quick) return;
+    const t = window.setTimeout(() => setIntroDone(true), 5200);
+    return () => window.clearTimeout(t);
+  }, [quick]);
   const returning = hydrated && hasProgress(state);
 
   const go = (dest: string) => {
@@ -147,7 +154,7 @@ export function Opening() {
 
       {/* top controls */}
       <div className="absolute right-3 top-3 z-20 flex items-center gap-2 sm:right-5 sm:top-5">
-        {!quick && (
+        {!quick && !introDone && (
           <button
             onClick={() => {
               setSkip(true);
@@ -162,7 +169,7 @@ export function Opening() {
       </div>
 
       {/* title block */}
-      <div className="relative z-10 flex h-full flex-col items-center justify-center px-4 pb-[16vh] text-center">
+      <div className="relative z-10 flex h-full flex-col items-center justify-center px-4 pb-[8vh] pt-16 text-center sm:pb-[16vh] sm:pt-0">
         <div className="absolute left-1/2 top-[40%] h-[60vh] w-[min(1100px,120vw)] -translate-x-1/2 -translate-y-1/2 rounded-[50%] bg-[radial-gradient(closest-side,rgba(7,13,24,.7),transparent)]" aria-hidden />
         <h1 className="relative">
           <span className="block font-heading text-sm tracking-[0.5em] text-gold-200 sm:text-lg" aria-label={TITLE_TOP}>
@@ -225,7 +232,7 @@ export function Opening() {
         </motion.div>
         {returning && (
           <button
-            className="relative mt-4 font-heading text-[10px] uppercase tracking-[0.25em] text-gold-200/60 hover:text-gold-200"
+            className="relative mt-4 rounded-full bg-midnight-950/55 px-3 py-1 font-heading text-[10px] uppercase tracking-[0.25em] text-gold-200/80 hover:text-gold-200"
             onClick={() => {
               if (window.confirm("Start a brand-new adventure? Your current progress will be erased.")) {
                 dispatch({ type: "RESET" });
