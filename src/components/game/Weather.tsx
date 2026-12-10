@@ -83,7 +83,7 @@ export function Weather({ kind }: { kind: WeatherKey }) {
       <AnimatePresence mode="wait">
         <motion.div
           key={kind}
-          className="absolute left-3 top-[8.9rem] rounded-sm sm:left-auto sm:right-6 bg-midnight-950/60 px-2 py-0.5 font-heading text-[9px] uppercase tracking-[0.25em] text-gold-200/80 sm:top-[4.5rem] sm:text-[10px]"
+          className="absolute right-6 top-[4.5rem] hidden rounded-sm sm:block bg-midnight-950/60 px-2 py-0.5 font-heading text-[9px] uppercase tracking-[0.25em] text-gold-200/80 sm:top-[4.5rem] sm:text-[10px]"
           initial={{ opacity: 0, y: -4 }}
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0 }}

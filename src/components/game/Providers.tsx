@@ -65,8 +65,11 @@ export function Providers({ children }: { children: ReactNode }) {
     rawDispatch({ type: "LOAD", state: local ?? initialState() });
     const url = new URL(window.location.href);
     if (url.searchParams.get(PREVIEW_KEY) === PREVIEW_TOKEN) {
-      rawDispatch({ type: "PREVIEW_UNLOCK" });
+      // ?peek=… only gets past the Christmas lock (the story starts fresh, just as Ian will see it).
+      // ?peek=…&unlock=all also skips to the end, with the letter and the Book of Memories open.
+      if (url.searchParams.get("unlock") === "all") rawDispatch({ type: "PREVIEW_UNLOCK" });
       url.searchParams.delete(PREVIEW_KEY);
+      url.searchParams.delete("unlock");
       window.history.replaceState(null, "", url.pathname + url.search + url.hash);
     }
     // Reading localStorage is a sync with an external system, so setting state here is intended.

@@ -15,7 +15,7 @@ import { hasProgress } from "@/lib/game";
 import { sound } from "@/lib/audio";
 
 const TITLE_TOP = "THE CHRONICLES OF";
-const TITLE_MAIN = "INIQUITY & ARTY";
+const TITLE_MAIN = "Iniquity & Arty";
 
 /**
  * The book opening, about 4.6 seconds: the closed book rises and rests for a

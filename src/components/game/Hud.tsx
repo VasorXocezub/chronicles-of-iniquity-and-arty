@@ -81,7 +81,7 @@ export function Hud() {
           <Users className="h-5 w-5" />
         </HudButton>
         <HudButton
-          label={state.treasureOpened ? "Book of Memories" : "Book of Memories (sealed until the letter is read)"}
+          label={state.treasureOpened ? "Book of Memories" : "Book of Memories (opens at the end of the quest)"}
           href="/memories"
           active={path === "/memories"}
         >

@@ -324,7 +324,7 @@ const ch1: Chapter = {
       id: "c1-end",
       lines: [
         { speaker: "narrator", text: "Somewhere between all those games, the two of them each picked up a strange bracelet. Nobody remembers where it came from. It only works across very long distances." },
-        { speaker: "narrator", text: "And then, hundreds of games later, on one perfectly ordinary December evening (morning, for some), a letter arrived. Sealed with wax. Smelling faintly of gingerbread and panic." },
+        { speaker: "narrator", text: "And then, hundreds of games later, on one perfectly ordinary December evening (morning, for some), a royal summons arrived. Sealed with wax. Smelling faintly of gingerbread and panic." },
       ],
       effects: [
         { type: "item", id: "bracelet" },
@@ -350,7 +350,7 @@ const ch2: Chapter = {
     {
       id: "c2-start",
       lines: [
-        { speaker: "narrator", text: "The letter instructed both heroes to meet at The Questionable Decision, a tavern in the snowy Kingdom of Jinglevale, precisely halfway between north and south." },
+        { speaker: "narrator", text: "The summons instructed both heroes to meet at The Questionable Decision, a tavern in the snowy Kingdom of Jinglevale, precisely halfway between north and south." },
         { speaker: "narrator", text: "Inside: a roaring fire, low beams strung with holly, and a chalkboard menu above the bar on which some of the items appear to be moving. Behind the bar stands Old Mags, polishing a tankard and judging everyone." },
         { speaker: "mags", text: "You two must be the heroes. You're… smaller than I expected." },
         { speaker: "arty", text: "He's smaller. I'm the right size." },

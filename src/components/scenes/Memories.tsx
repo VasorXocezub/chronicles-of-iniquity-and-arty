@@ -74,7 +74,7 @@ export function Memories() {
         <Parchment className="max-w-lg p-10 text-center">
           <Lock className="mx-auto h-10 w-10 text-burgundy-700" />
           <h1 className="mt-2 font-display text-3xl text-ink">The Book of Memories is sealed</h1>
-          <p className="mt-2 font-fell text-lg italic text-ink-soft">Its clasp only opens for someone who has read the letter in the chest. No peeking, Fleefer.</p>
+          <p className="mt-2 font-fell text-lg italic text-ink-soft">Its clasp only opens once the whole quest is finished and the treasure at the end has been found. No peeking, Fleefer.</p>
           <OrnateLink href="/quest" className="mt-6">
             Back to the Book of Chapters
           </OrnateLink>

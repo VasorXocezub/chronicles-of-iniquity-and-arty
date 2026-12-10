@@ -35,10 +35,10 @@
   --color-ink: #2b1d12;
   --color-ink-soft: #4a3624;
 
-  --font-display: var(--font-cinzel-deco), "Cinzel Decorative", serif;
-  --font-heading: var(--font-cinzel), "Cinzel", serif;
-  --font-serif: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
-  --font-fell: var(--font-fell), "IM Fell English", Georgia, serif;
+  --font-display: var(--font-cinzel-deco), "Uncial Antiqua", serif;
+  --font-heading: var(--font-cinzel), "Alegreya SC", serif;
+  --font-serif: var(--font-cormorant), "Alegreya", Georgia, serif;
+  --font-fell: var(--font-cormorant), "Alegreya", Georgia, serif;
   --font-script: var(--font-script), "Pinyon Script", cursive;
   --font-hand: var(--font-caveat), "Caveat", cursive;
 }

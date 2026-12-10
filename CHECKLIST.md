@@ -78,6 +78,8 @@ Legend: ✅ implemented and tested · 🟡 implemented, needs your live credenti
 - ✅ Parallax: scene layers follow the mouse or phone tilt; phones move only the large layers; off with reduced motion
 - ✅ Full-body animated heroes walk on each chapter, pose for each line, and new items fly into Arty's bag
 - ✅ Weather and time of day: dusk snow (Ch1), night snow outside the tavern (Ch2), forest mist (Ch3), a windy blizzard on the mountain (Ch4), dawn at the cave (Ch5), grey then golden Christmas morning (Ch6)
+- ✅ Fonts: Uncial Antiqua for titles, Alegreya for story text, Alegreya SC for labels (bolder and easier to read on scenes and parchment)
+- ✅ Preview links: `?peek=…` only gets past the Christmas lock (story starts fresh); `?peek=…&unlock=all` also opens the ending. Nothing on the site mentions the letter before the quest is done
 - ✅ Christmas lock: before midnight on 25 December (in the visitor's own time zone) every page shows a chained storybook cover with a live countdown, snow and a goose guard; it opens by itself at midnight. Tested in Toronto time, including the second it ticks over
 - ✅ Book of Memories shortcut in the top icon bar: shows a lock until the letter has been read, then opens the gallery directly
 
