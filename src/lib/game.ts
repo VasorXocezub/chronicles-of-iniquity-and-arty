@@ -283,7 +283,7 @@ function reduceInner(s: GameState, a: Action): GameState {
         ...s,
         completedChapters: CHAPTERS.map((c) => c.id),
         questComplete: true,
-        treasureOpened: true,
+        treasureOpened: false,
         ending: s.ending ?? "heartfelt",
       };
       n = unlock(n, "christmas-saved");

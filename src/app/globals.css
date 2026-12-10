@@ -321,3 +321,13 @@ html[data-motion="reduced"] *::after {
 .goose-bob { animation: goose-bob 0.28s ease-in-out infinite alternate; transform-origin: 50% 100%; }
 @keyframes goose-bob { from { transform: rotate(-5deg); } to { transform: rotate(5deg) translateY(-2px); } }
 @media (prefers-reduced-motion: reduce) { .goose-bob { animation: none; } }
+
+@keyframes victory-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.victory-spin {
+  animation: victory-spin 40s linear infinite;
+  transform-origin: 0 0;
+}

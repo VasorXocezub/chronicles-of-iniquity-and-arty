@@ -118,6 +118,7 @@ Legend: ✅ implemented and tested · 🟡 implemented, needs your live credenti
 
 - ✅ Eight hidden cans of Elixir of the Green Claw (title, heroes, map, Book of Chapters, Book of Memories, tavern, mountain, Jinglevale). Each gives a toast with a count; all eight give the Golden Claw item and the "Hydrated (Arty's Definition)" achievement. Count shown in Achievements. Tested by collecting all eight in a real browser.
 - ✅ New achievements: Loot Goblin, Survived the Goose, Avenge Me, Passenger Princess, Hydrated, Stayed Till the End, Return to Sender.
-- ✅ End credits at `/credits` (after the quest): cast and crew. Slowly auto-scrolls until touched; reaching the last blooper unlocks Stayed Till the End.
+- ✅ "#1 Victory" screen (confetti, both heroes celebrating, squad stats) before the chest; shown until the chest is opened.
+- ✅ End credits at `/credits` (after the quest): cast and crew. Slowly auto-scrolls until touched; reaching the end unlocks Stayed Till the End.
 - ✅ "Write back to Arty" box under the letter. Sends with Web3Forms from the browser; set `NEXT_PUBLIC_WEB3FORMS_KEY` (or paste the key into `src/content/reply.ts`). Drafts are saved locally; failures show a retry message. Tested with a mocked endpoint (payload checked); live delivery untested until a key is set.
 - ✅ Christmas lock checked in Canadian time zones: stays locked before local midnight and opens at local midnight on the visitor's own clock.

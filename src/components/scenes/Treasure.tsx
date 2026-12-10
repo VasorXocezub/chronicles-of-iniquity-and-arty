@@ -17,6 +17,7 @@ import { Butterfly } from "@/components/art/Butterfly";
 import Link from "next/link";
 import { ReplyToArty } from "@/components/game/ReplyToArty";
 import { sound } from "@/lib/audio";
+import { VictoryScreen } from "@/components/game/VictoryScreen";
 
 const ENDING_LINE = {
   heartfelt: "You saved Christmas with a heart full of friendship.",
@@ -175,8 +176,9 @@ function MemorySurfaced({ delay }: { delay: number }) {
 }
 
 export function Treasure() {
-  const { state, dispatch } = useGame();
+  const { state, dispatch, hydrated } = useGame();
   const [opened, setOpened] = useState(false);
+  const [victoryDone, setVictoryDone] = useState(false);
   const [showLetter, setShowLetter] = useState(false);
   const reduce = useReducedMotion();
   useAmbience(state.questComplete ? "festive" : "wind");
@@ -225,6 +227,8 @@ export function Treasure() {
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(255,200,120,.18),transparent_60%)]" />
       <Atmosphere snow={140} motes={40} warm />
       <StringLights />
+
+      <AnimatePresence>{hydrated && !state.treasureOpened && !victoryDone && <VictoryScreen key="victory" onContinue={() => setVictoryDone(true)} />}</AnimatePresence>
 
       <div className="relative mx-auto flex min-h-dvh max-w-4xl flex-col items-center px-4 pb-24 pt-28 text-center">
         <AnimatePresence mode="wait">
