@@ -16,7 +16,7 @@ export const CHRISTMAS_NOTE = {
     "Sir Honksworth insisted on delivering this personally. He's been waiting by the door since midnight. Don't make eye contact.",
     "I made you a little something. Grab a Monster, get comfy & hop on. I'm waiting.",
   ],
-  signoff: "Your favourite Birdie,",
+  signoff: "Your favourite duo,",
   signature: "Arty",
 };
 
