@@ -56,6 +56,7 @@ export const MEMORIES: Memory[] = [
   { id: "video-17", kind: "video", youtube: "https://youtu.be/Ak9YoWGUNXM", alt: "A clip of Iniquity and Arty playing together." },
   { id: "video-18", kind: "video", youtube: "https://youtu.be/qvK9Ua1twNQ", alt: "A clip of Iniquity and Arty playing together." },
   { id: "video-19", kind: "video", youtube: "https://youtu.be/149MOwESX9Y", alt: "A clip of Iniquity and Arty playing together." },
+  { id: "video-20", kind: "video", youtube: "https://youtu.be/4QTsmMyHvFE", alt: "A clip of Iniquity and Arty playing together." },
 ];
 
 /**
