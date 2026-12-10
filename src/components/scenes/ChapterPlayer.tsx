@@ -13,6 +13,7 @@ import { Modal } from "@/components/ui/Modal";
 import { OrnateButton, OrnateLink } from "@/components/ui/OrnateButton";
 import { DiceRoller, type RollOutcome } from "@/components/game/DiceRoller";
 import { HiddenCan } from "@/components/game/HiddenCan";
+import { PhotoMode } from "@/components/game/PhotoMode";
 import { GooseChase } from "@/components/game/GooseChase";
 import { HeroStage } from "@/components/game/HeroStage";
 import { Weather, weatherFor } from "@/components/game/Weather";
@@ -300,6 +301,7 @@ export function ChapterPlayer({ chapterId }: { chapterId: string }) {
           <BookOpen className="h-3.5 w-3.5" /> Chapter {ROMAN[chapter.number - 1]}
         </Link>
         <div className="font-display text-lg leading-tight text-cream text-glow sm:text-2xl">{chapter.title}</div>
+        {node && <PhotoMode chapterLabel={`Chapter ${ROMAN[chapter.number - 1]}: ${chapter.title}`} />}
       </div>
 
       {/* ---------------- title card ---------------- */}

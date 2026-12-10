@@ -23,8 +23,8 @@ function Figure({ hero, mood, talking, active, dim, gulp, innerRef }: { hero: He
       ref={innerRef}
       className="relative shrink-0"
       initial={{ x: hero === "iniquity" ? "-45vw" : "45vw" }}
-      animate={{ x: 0, filter: dim ? "brightness(0.75)" : "brightness(1)" }}
-      transition={{ x: { duration: 1.5, ease: [0.25, 0.6, 0.35, 1] }, filter: { duration: 0.3 } }}
+      animate={{ x: 0, opacity: dim ? 0.8 : 1 }}
+      transition={{ x: { duration: 1.5, ease: [0.25, 0.6, 0.35, 1] }, opacity: { duration: 0.3 } }}
     >
       {active && <div className="absolute inset-x-[-30%] bottom-0 h-1/2 rounded-full bg-[radial-gradient(ellipse_at_50%_100%,rgba(245,228,179,.45),transparent_70%)]" />}
       <HeroFigure hero={hero} mood={mood} talking={talking && !walking} walking={walking} gulp={gulp} className={`relative h-28 w-[4.2rem] sm:h-44 sm:w-[6.6rem] lg:h-52 lg:w-[7.8rem] ${hero === "iniquity" ? "" : "-scale-x-100"}`} />

@@ -13,6 +13,7 @@ import { SoundToggle } from "@/components/game/Hud";
 import { useGame } from "@/components/game/Providers";
 import { useAmbience } from "@/components/game/useAmbience";
 import { HiddenCan } from "@/components/game/HiddenCan";
+import { ChristmasMorning } from "@/components/game/ChristmasMorning";
 import { hasProgress } from "@/lib/game";
 import { sound } from "@/lib/audio";
 
@@ -115,7 +116,7 @@ export function Opening() {
 
   /* First visit: offer the Book of Memories straight away, now or later. */
   // at the end of the quest the chest comes first; the memories surface after the letter instead
-  const shouldAsk = hydrated && !state.questComplete && !state.flags.memoriesSeen && !state.flags.memoriesPrompted;
+  const shouldAsk = hydrated && !state.questComplete && !!state.flags.christmasGreeted && !state.flags.memoriesSeen && !state.flags.memoriesPrompted;
   const [askReady, setAskReady] = useState(false);
   useEffect(() => {
     if (!shouldAsk) return;
@@ -254,6 +255,8 @@ export function Opening() {
           <p className="mt-4 max-w-md font-fell text-base italic text-ink-soft">It will wait for you behind the glowing book button at the top of every page.</p>
         </div>
       </Modal>
+
+      <ChristmasMorning />
 
       <AnimatePresence>{opening && <BookTransition onDone={() => router.push(target)} />}</AnimatePresence>
     </div>

@@ -16,7 +16,7 @@ const ch1: Chapter = {
   id: "accidental-fellowship",
   number: 1,
   title: "The Accidental Fellowship",
-  subtitle: "In which a friend sends an invitation, and neither party realises it is a prophecy.",
+  subtitle: "In which a friend adds someone new to the squad, and neither of them realises what is starting.",
   scene: "realm",
   start: "c1-start",
   epigraph: "“Every legend begins with someone pressing ‘Accept’.”",
@@ -26,7 +26,7 @@ const ch1: Chapter = {
       lines: [
         {
           speaker: "narrator",
-          text: "Long ago (or, depending on your time zone, tomorrow) there was a sprawling multiplayer realm. Every day, a hundred hopeful adventurers leapt from a flying omnibus onto an island that shrank whenever a magical storm got bored. In this particular corner of the realm, building was forbidden by ancient law. No walls. No ramps. Just running, sliding, mantling and pure nerve. They called it the Zero Build Lands.",
+          text: "Once upon a time, there was a sprawling multiplayer realm. Every day, a hundred hopeful adventurers leapt from a flying omnibus onto an island that shrank whenever a magical storm got bored. In this particular corner of the realm, building was forbidden by ancient law. No walls. No ramps. Just running, sliding, mantling and pure nerve. They called it the Zero Build Lands.",
         },
         {
           speaker: "narrator",
@@ -34,26 +34,26 @@ const ch1: Chapter = {
         },
         {
           speaker: "narrator",
-          text: "Then a mutual friend sent an invitation. It read: ‘Join my party. I want you to meet someone.’ Neither of them knew it was a prophecy.",
+          text: "Then, one ordinary evening, a mutual friend added someone new to the squad. No introductions. No warning. Just a new name in the party: Artemis. Neither of them knew it was the start of something.",
         },
       ],
       next: "c1-meet",
-      continueLabel: "Accept the invitation",
+      continueLabel: "Load into the game",
       effects: [{ type: "quest", id: "find-squad", status: "active" }],
     },
     {
       id: "c1-meet",
       lines: [
         { speaker: "iniquity", text: "Who's Artemis? …Fine. One game." },
-        { speaker: "arty", text: "Hi. I'm Artemis. Don't worry, I'll be carrying you today." },
+        { speaker: "arty", text: "Hey. I'm Artemis. So… where are we dropping?" },
         { speaker: "iniquity", text: "Artemis. That's a lot of name for someone I just met.", mood: "smug" },
         { speaker: "arty", text: "Everyone just calls me Arty.", mood: "soft" },
-        { speaker: "narrator", text: "The omnibus doors swung open over the island. How should Iniquity respond to this outrageous claim?" },
+        { speaker: "narrator", text: "The omnibus doors swung open over the island. What does Iniquity say?" },
       ],
       choices: [
         {
           id: "banter",
-          label: "“Carrying me? Bold claim from someone standing in the storm.”",
+          label: "“Wherever. Just try not to stand in the storm.”",
           hint: "+ Chaos",
           next: "c1-meet-banter",
           effects: [{ type: "chaos", amount: 1 }, { type: "flag", key: "c1_banter" }],
