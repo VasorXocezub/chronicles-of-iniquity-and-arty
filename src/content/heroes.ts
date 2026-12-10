@@ -129,7 +129,7 @@ export const HEROES = {
       "Always shows up for the daily game",
       "The sweat that never misses: try-hard energy, deadly aim",
       "His calls win games (when Arty actually listens)",
-      "Elite-tier banter",
+      "Elite-tier banter. Fluent in 'wow', 'pfft' and 'kk'",
       "World-class complainer (it's basically a sport)",
       "Loyal to the bone (will deny this)",
       "Never queues up without an Elixir of the Green Claw",
@@ -141,6 +141,7 @@ export const HEROES = {
       "Geese",
       "Has not kept a single piece of his own loot since meeting Arty",
       "Being told he's right (it's never happened, so untested)",
+      "'I'll be on in like 30-ish mins.' It is never 30 minutes",
     ],
     gear: [
       { icon: "bracelet", name: "Friendship Bracelet", tip: "Unreasonable range. Works from Canada to South Africa with only minor lag." },
@@ -176,7 +177,7 @@ export const HEROES = {
     strengths: [
       "Spots every loot drop first. Every. Single. One.",
       "Revives Ian with only mild judgement",
-      "Unmatched deadpan",
+      "Unmatched deadpan. Can fit at least five o's in one 'wooooow'",
       "Steals ALL of Ian's loot. All of it. Every time.",
       "Will emote on any surface, mid-fight if necessary",
       "Infinite patience (finite in practice)",
@@ -188,6 +189,7 @@ export const HEROES = {
       "Believes Ian when he says 'trust me'",
       "Snacks (shared only with the worthy)",
       "Butterflies. Will stop mid-fight to watch one",
+      "Counts a Monster as a glass of water",
     ],
     gear: [
       { icon: "bracelet", name: "Friendship Bracelet", tip: "Matching set. She'd never admit she checks it's still on." },
