@@ -1,24 +1,24 @@
 import type { Metadata, Viewport } from "next";
-import { Alegreya, Alegreya_SC, Caveat, Pinyon_Script, Uncial_Antiqua } from "next/font/google";
+import { Caveat, Cinzel, EB_Garamond, Pinyon_Script } from "next/font/google";
 import "./globals.css";
 import { Providers } from "@/components/game/Providers";
 import { ChristmasLock } from "@/components/game/ChristmasLock";
 
-/* Storybook type: a bold uncial for titles, sturdy Alegreya for reading, Alegreya small caps for labels.
+/* Storybook type (Suzette's pick, option 2): heavy Cinzel for titles and labels, EB Garamond for reading.
    (The CSS variable names are historical; see globals.css.) */
-const cinzelDeco = Uncial_Antiqua({
+const cinzelDeco = Cinzel({
   variable: "--font-cinzel-deco",
   subsets: ["latin"],
-  weight: "400",
+  weight: ["700", "800", "900"],
   display: "swap",
 });
-const cinzel = Alegreya_SC({
+const cinzel = Cinzel({
   variable: "--font-cinzel",
   subsets: ["latin"],
-  weight: ["500", "700", "800"],
+  weight: ["500", "600", "700", "800"],
   display: "swap",
 });
-const cormorant = Alegreya({
+const cormorant = EB_Garamond({
   variable: "--font-cormorant",
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
