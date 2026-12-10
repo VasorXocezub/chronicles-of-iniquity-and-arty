@@ -64,10 +64,13 @@ export function Providers({ children }: { children: ReactNode }) {
     const local = loadLocal();
     rawDispatch({ type: "LOAD", state: local ?? initialState() });
     const url = new URL(window.location.href);
+    let previewing = false;
     if (url.searchParams.get(PREVIEW_KEY) === PREVIEW_TOKEN) {
-      // ?peek=… only gets past the Christmas lock (the story starts fresh, just as Ian will see it).
-      // ?peek=…&unlock=all also skips to the end, with the letter and the Book of Memories open.
+      previewing = true;
+      // ?peek=… gets past the Christmas lock and wipes saved progress, so the story starts fresh, just as Ian will see it.
+      // ?peek=…&unlock=all skips to the end instead, with the letter and the Book of Memories open.
       if (url.searchParams.get("unlock") === "all") rawDispatch({ type: "PREVIEW_UNLOCK" });
+      else rawDispatch({ type: "RESET" });
       url.searchParams.delete(PREVIEW_KEY);
       url.searchParams.delete("unlock");
       window.history.replaceState(null, "", url.pathname + url.search + url.hash);
@@ -80,7 +83,7 @@ export function Providers({ children }: { children: ReactNode }) {
     fetchCloudSave()
       .then((remote) => {
         if (cancelled) return;
-        if (remote && (!local || remote.updatedAt > local.updatedAt)) {
+        if (remote && !previewing && (!local || remote.updatedAt > local.updatedAt)) {
           rawDispatch({ type: "LOAD", state: { ...remote, settings: local?.settings ?? remote.settings } });
         }
         setCloud("synced");
