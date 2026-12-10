@@ -46,8 +46,8 @@ const ch1: Chapter = {
       lines: [
         { speaker: "iniquity", text: "Who's Artemis? …Fine. One game." },
         { speaker: "arty", text: "Hi. I'm Artemis. Don't worry, I'll be carrying you today." },
-        { speaker: "iniquity", text: "Artemis. That's a lot of name for someone I just met. Arty?", mood: "smug" },
-        { speaker: "arty", text: "…Fine. Arty. Only you, though.", mood: "soft" },
+        { speaker: "iniquity", text: "Artemis. That's a lot of name for someone I just met.", mood: "smug" },
+        { speaker: "arty", text: "Everyone just calls me Arty.", mood: "soft" },
         { speaker: "narrator", text: "The omnibus doors swung open over the island. How should Iniquity respond to this outrageous claim?" },
       ],
       choices: [

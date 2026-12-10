@@ -200,7 +200,7 @@ export const HEROES = {
       { icon: "rusk", name: "Tin of Rusks", tip: "Dunk in coffee for +3 to patience. Not shared with Fleefers." },
     ],
     personality:
-      "Artemis to the realm, Arty to exactly one person. A sharp-eyed adventurer from the sun-drenched south, where Christmas comes in summer and the braai is sacred. Arty is the brains, the bottomless loot bag and the long-suffering voice of reason in a two-person party with no reason at all. She will roast you, revive you and roast you again for needing the revive. Loves butterflies, starry skies and the moon, and will deny being sentimental about any of them.",
+      "Artemis to the realm, Arty to everyone who knows her, and Birdie to exactly one person. A sharp-eyed adventurer from the sun-drenched south, where Christmas comes in summer and the braai is sacred. Arty is the brains, the bottomless loot bag and the long-suffering voice of reason in a two-person party with no reason at all. She will roast you, revive you and roast you again for needing the revive. Loves butterflies, starry skies and the moon, and will deny being sentimental about any of them.",
     quote: "Good boy. You managed not to get us killed.",
     quoteReply: "Bra, that was ONE time.",
   },
