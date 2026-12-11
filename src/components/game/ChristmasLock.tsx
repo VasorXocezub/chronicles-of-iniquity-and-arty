@@ -6,7 +6,7 @@ import { Butterfly } from "@/components/art/Butterfly";
 import { Goose } from "@/components/art/Creatures";
 import { Atmosphere } from "@/components/ui/Atmosphere";
 import { sound } from "@/lib/audio";
-import { exitPreview, rememberPreview, unlockTime } from "@/lib/preview";
+import { exitPreview, hasEarlyUnlock, rememberPreview, tryEarlyUnlock, unlockTime } from "@/lib/preview";
 
 type Gate = "checking" | "locked" | "open";
 
@@ -27,7 +27,7 @@ export function ChristmasLock({ children }: { children: ReactNode }) {
     const tick = () => {
       const t = Date.now();
       setNow(t);
-      if (preview || t >= unlockTime()) {
+      if (preview || hasEarlyUnlock() || t >= unlockTime()) {
         setPreviewing(preview && t < unlockTime());
         setGate("open");
         return true;
@@ -42,7 +42,7 @@ export function ChristmasLock({ children }: { children: ReactNode }) {
     return () => window.clearInterval(id);
   }, []);
 
-  if (gate === "locked") return <LockedCover now={now} />;
+  if (gate === "locked") return <LockedCover now={now} onUnlock={() => setGate("open")} />;
   // While checking (server render and first paint) the page is rendered but hidden, so routes still prerender
   // and the tree doesn't remount when it opens.
   return (
@@ -65,8 +65,11 @@ export function ChristmasLock({ children }: { children: ReactNode }) {
   );
 }
 
-function LockedCover({ now }: { now: number }) {
+function LockedCover({ now, onUnlock }: { now: number; onUnlock: () => void }) {
   const [honk, setHonk] = useState(-1);
+  const [askPw, setAskPw] = useState(false);
+  const [pw, setPw] = useState("");
+  const [wrong, setWrong] = useState(0);
   const left = Math.max(0, unlockTime() - now);
   const parts = [
     { label: "Days", v: Math.floor(left / 86_400_000) },
@@ -76,7 +79,7 @@ function LockedCover({ now }: { now: number }) {
   ];
 
   return (
-    <div className="relative grid min-h-dvh place-items-center overflow-hidden bg-[radial-gradient(ellipse_at_top,#1c2f4f_0%,#0c1526_45%,#070d18_100%)] px-4 py-10 text-center">
+    <div className="relative grid min-h-dvh grid-cols-[minmax(0,1fr)] place-items-center overflow-hidden bg-[radial-gradient(ellipse_at_top,#1c2f4f_0%,#0c1526_45%,#070d18_100%)] px-4 py-10 text-center">
       <Atmosphere snow={160} motes={14} />
       <div className="relative w-full max-w-md">
         <motion.div initial={{ opacity: 0, y: 16, rotate: -1 }} animate={{ opacity: 1, y: 0, rotate: 0 }} transition={{ duration: 1.2, ease: "easeOut" }}>
@@ -187,6 +190,55 @@ function LockedCover({ now }: { now: number }) {
         <p className="mt-2 min-h-[1.75rem] font-hand text-xl text-gold-300" aria-live="polite">
           {honk >= 0 ? HONKS[honk] : ""}
         </p>
+
+        {/* early unlock, if Arty hands over the password */}
+        <div className="mt-4">
+          {!askPw ? (
+            <button
+              type="button"
+              onClick={() => setAskPw(true)}
+              className="font-heading text-[11px] font-bold uppercase tracking-[0.25em] text-gold-300/80 underline underline-offset-4 hover:text-gold-100"
+            >
+              Have a password?
+            </button>
+          ) : (
+            <form
+              className="mx-auto max-w-sm rounded-lg border border-gold-500/40 bg-midnight-950/85 p-4 shadow-lg"
+              onSubmit={(e) => {
+                e.preventDefault();
+                if (tryEarlyUnlock(pw)) {
+                  sound.play("chest");
+                  onUnlock();
+                } else {
+                  sound.play("honk");
+                  setWrong((n) => n + 1);
+                }
+              }}
+            >
+              <label htmlFor="early-pw" className="block font-heading text-[11px] font-bold uppercase tracking-[0.25em] text-teal-300">
+                The secret word
+              </label>
+              <motion.div key={wrong} animate={wrong ? { x: [0, -8, 8, -5, 5, 0] } : {}} transition={{ duration: 0.4 }} className="mt-2 flex gap-2">
+                <input
+                  id="early-pw"
+                  type="password"
+                  autoComplete="off"
+                  autoFocus
+                  value={pw}
+                  onChange={(e) => setPw(e.target.value)}
+                  size={1}
+                  className="min-w-0 flex-1 rounded-md border border-gold-600/70 bg-midnight-900 px-3 py-2 font-serif text-lg text-cream outline-none focus:border-gold-300"
+                />
+                <button type="submit" className="rounded-md border border-gold-400 bg-gradient-to-b from-gold-300 to-gold-600 px-4 font-heading text-xs font-bold uppercase tracking-[0.2em] text-ink">
+                  Unlock
+                </button>
+              </motion.div>
+              <p className="mt-2 min-h-[1.5rem] font-serif text-base text-cream/80" aria-live="polite">
+                {wrong ? "HONK. (Wrong word. Ask Arty nicely.)" : "Only if Arty gave it to you."}
+              </p>
+            </form>
+          )}
+        </div>
       </div>
     </div>
   );

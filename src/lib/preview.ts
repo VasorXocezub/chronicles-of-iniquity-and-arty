@@ -26,3 +26,27 @@ export function exitPreview() {
     localStorage.removeItem(STORE);
   } catch {}
 }
+
+/**
+ * Early-unlock password, for Ian, if Arty decides to let him in before Christmas Eve.
+ * Not case sensitive; spaces at the ends are ignored. Change it here.
+ */
+export const EARLY_PASSWORD = "fleefer";
+const EARLY_STORE = "chronicles:early";
+
+export function hasEarlyUnlock(): boolean {
+  try {
+    return localStorage.getItem(EARLY_STORE) === "1";
+  } catch {
+    return false;
+  }
+}
+
+/** Returns true (and remembers it in this browser) when the password is right. */
+export function tryEarlyUnlock(guess: string): boolean {
+  if (guess.trim().toLowerCase() !== EARLY_PASSWORD.toLowerCase()) return false;
+  try {
+    localStorage.setItem(EARLY_STORE, "1");
+  } catch {}
+  return true;
+}
