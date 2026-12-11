@@ -309,7 +309,7 @@ export function Heroes() {
           <h1 className="gilded-text font-display text-4xl sm:text-6xl">The Heroes</h1>
           <Divider className="mt-2" />
           <p className="mx-auto mt-3 max-w-2xl font-fell text-lg italic text-cream/90 sm:text-xl">
-            One from the frozen north. One from the sun-drenched south. Between them: an ocean, a big time difference, and an alarming amount of banter.
+            One from the frozen north. One from the sun-drenched south. Between them: a big time difference and an alarming amount of banter.
           </p>
         </motion.header>
 

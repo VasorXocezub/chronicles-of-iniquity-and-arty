@@ -31,7 +31,7 @@ const CREW: [string, string][] = [
   ["Loot Management", "Arty"],
   ["Complaints Department", "Iniquity"],
   ["Hydration Consultant", "Arty (“Monster counts”)"],
-  ["Lag", "Provided by the ocean between them"],
+  ["Lag", "Provided by Arty's ping"],
   ["Time Zone Maths", "Nobody. Nobody can do it."],
   ["Catering", "Elixir of the Green Claw"],
   ["Ping", "140, on a good day"],

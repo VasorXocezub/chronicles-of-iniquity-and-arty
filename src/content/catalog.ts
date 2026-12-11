@@ -4,7 +4,7 @@ export const ITEMS: Record<string, Item> = {
   bracelet: {
     id: "bracelet",
     name: "Friendship Bracelet of Unreasonable Range",
-    description: "Works across any distance, any ocean and any time zone. Ping not included.",
+    description: "Works across any distance and any time zone. Ping not included.",
     lore: "Woven from lobby music and mutual sarcasm. Cannot be removed, mostly because nobody has tried.",
     rarity: "legendary",
   },
@@ -103,7 +103,7 @@ export const ITEMS: Record<string, Item> = {
     id: "elixir",
     name: "Elixir of the Green Claw",
     description: "A tall, fizzing flask marked with a glowing green claw print. +5 to staying up far too late. +10 to ‘one more game’.",
-    lore: "Brewed in both the north and the south. They always crack one open at the start of a game, one on each side of the ocean.",
+    lore: "Brewed in both the north and the south. They always crack one open at the start of a game, one in the north and one in the south.",
     rarity: "uncommon",
   },
   "golden-claw": {

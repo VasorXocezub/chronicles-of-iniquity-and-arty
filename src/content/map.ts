@@ -155,7 +155,7 @@ export const MARKERS: MapMarker[] = [
     title: "The Sea of Ping",
     realm: "sea",
     kind: "landmark",
-    lore: "An enormous magical ocean between the two realms. Messages crossing it arrive slightly late and sometimes sound like a robot. Still, they always arrive.",
+    lore: "The sea between the two realms. This is where the ping comes from.",
   },
   {
     id: "zero-build-lands",
