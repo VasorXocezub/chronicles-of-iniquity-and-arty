@@ -6,7 +6,7 @@ import { Butterfly } from "@/components/art/Butterfly";
 import { Goose } from "@/components/art/Creatures";
 import { Atmosphere } from "@/components/ui/Atmosphere";
 import { sound } from "@/lib/audio";
-import { rememberPreview, unlockTime } from "@/lib/preview";
+import { exitPreview, rememberPreview, unlockTime } from "@/lib/preview";
 
 type Gate = "checking" | "locked" | "open";
 
@@ -20,6 +20,7 @@ const HONKS = [
 export function ChristmasLock({ children }: { children: ReactNode }) {
   const [gate, setGate] = useState<Gate>("checking");
   const [now, setNow] = useState(0);
+  const [previewing, setPreviewing] = useState(false);
 
   useEffect(() => {
     const preview = rememberPreview();
@@ -27,6 +28,7 @@ export function ChristmasLock({ children }: { children: ReactNode }) {
       const t = Date.now();
       setNow(t);
       if (preview || t >= unlockTime()) {
+        setPreviewing(preview && t < unlockTime());
         setGate("open");
         return true;
       }
@@ -47,6 +49,18 @@ export function ChristmasLock({ children }: { children: ReactNode }) {
     <>
       {gate === "checking" && <div className="fixed inset-0 z-[100] bg-midnight-950" aria-busy="true" />}
       <div style={{ display: gate === "open" ? "contents" : "none" }}>{children}</div>
+      {previewing && (
+        <button
+          type="button"
+          onClick={() => {
+            exitPreview();
+            window.location.href = "/";
+          }}
+          className="fixed bottom-2 left-1/2 z-[90] -translate-x-1/2 rounded-full border border-teal-300/60 bg-midnight-950/90 px-3 py-1 font-heading text-[10px] uppercase tracking-[0.2em] text-teal-200"
+        >
+          Preview mode (lock skipped) · Exit
+        </button>
+      )}
     </>
   );
 }

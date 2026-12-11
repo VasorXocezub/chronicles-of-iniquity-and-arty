@@ -8,6 +8,7 @@ export function rememberPreview(): boolean {
   try {
     const p = new URL(window.location.href).searchParams.get(PREVIEW_KEY);
     if (p === PREVIEW_TOKEN) localStorage.setItem(STORE, PREVIEW_TOKEN);
+    if (p === "off") localStorage.removeItem(STORE);
     return localStorage.getItem(STORE) === PREVIEW_TOKEN;
   } catch {
     return false;
@@ -17,4 +18,11 @@ export function rememberPreview(): boolean {
 /** Christmas Eve (24 Dec), midnight, in the visitor's own time zone. */
 export function unlockTime() {
   return new Date(2026, 11, 24, 0, 0, 0, 0).getTime();
+}
+
+/** Forget the preview in this browser, so it sees the lock exactly as Ian will. */
+export function exitPreview() {
+  try {
+    localStorage.removeItem(STORE);
+  } catch {}
 }
