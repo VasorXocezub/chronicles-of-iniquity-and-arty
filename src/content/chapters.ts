@@ -221,7 +221,7 @@ const ch1: Chapter = {
     {
       id: "c1-loot-complain",
       lines: [
-        { speaker: "iniquity", text: "Seriously? I do the fighting, and you do the shopping. Out of MY inventory.", mood: "annoyed" },
+        { speaker: "iniquity", text: "Seriously? I do the fighting, and you do the shopping. Out of MY earned loot.", mood: "annoyed" },
         { speaker: "iniquity", text: "And now you're dancing. On my loot. Do you know how disrespectful the dancing is?", mood: "annoyed" },
         { speaker: "arty", text: "Mm-hm. Keep going, I'm emoting to the rhythm of your complaining.", mood: "emote" },
         { speaker: "narrator", text: "He kept going. Over the next three hundred days, he would never really stop." },
