@@ -273,9 +273,8 @@ const ch1: Chapter = {
       id: "c1-birdie",
       lines: [
         { speaker: "arty", text: "Birdie?", mood: "shocked" },
-        { speaker: "iniquity", text: "Birdie. It suits you. Deal with it.", mood: "smug" },
+        { speaker: "iniquity", text: "Yep. Birdie.", mood: "smug" },
         { speaker: "arty", text: "…I'll allow it.", mood: "soft" },
-        { speaker: "narrator", text: "It stuck." },
       ],
       next: "c1-montage",
     },
@@ -286,7 +285,6 @@ const ch1: Chapter = {
         { speaker: "arty", text: "Okay, Fleefer.", mood: "smug" },
         { speaker: "iniquity", text: "Don't.", mood: "annoyed" },
         { speaker: "arty", text: "Fleefer.", mood: "laugh" },
-        { speaker: "narrator", text: "It stuck." },
       ],
       next: "c1-montage",
     },
@@ -298,8 +296,8 @@ const ch1: Chapter = {
           speaker: "narrator",
           text: (s) =>
             s.flags.c1_birdie
-              ? "*Day 120.* Iniquity complains about one stolen shield potion too many. Arty sighs: ‘Okay, Fleefer.’ It sticks."
-              : "*Day 120.* Somewhere in the middle of a game, Iniquity calls her ‘Birdie’ for the first time. It sticks.",
+              ? "*Day 120.* Iniquity complains about one stolen shield potion too many. Arty sighs: ‘Okay, Fleefer.’"
+              : "*Day 120.* Somewhere in the middle of a game, Iniquity calls her ‘Birdie’.",
         },
         { speaker: "narrator", text: "*Day 140.* Iniquity is ‘just finishing one episode’. It has been three episodes." },
         { speaker: "arty", text: "HOP ON THE GAAAAME. I'M WAITING.", mood: "annoyed" },
