@@ -67,7 +67,6 @@ export function ChristmasLock({ children }: { children: ReactNode }) {
 
 function LockedCover({ now, onUnlock }: { now: number; onUnlock: () => void }) {
   const [honk, setHonk] = useState(-1);
-  const [askPw, setAskPw] = useState(false);
   const [pw, setPw] = useState("");
   const [wrong, setWrong] = useState(0);
   const left = Math.max(0, unlockTime() - now);
@@ -79,11 +78,11 @@ function LockedCover({ now, onUnlock }: { now: number; onUnlock: () => void }) {
   ];
 
   return (
-    <div className="relative grid min-h-dvh grid-cols-[minmax(0,1fr)] place-items-center overflow-hidden bg-[radial-gradient(ellipse_at_top,#1c2f4f_0%,#0c1526_45%,#070d18_100%)] px-4 py-10 text-center">
+    <div className="relative grid h-dvh grid-cols-[minmax(0,1fr)] place-items-center overflow-hidden bg-[radial-gradient(ellipse_at_top,#1c2f4f_0%,#0c1526_45%,#070d18_100%)] px-4 py-3 text-center">
       <Atmosphere snow={160} motes={14} />
       <div className="relative w-full max-w-md">
         <motion.div initial={{ opacity: 0, y: 16, rotate: -1 }} animate={{ opacity: 1, y: 0, rotate: 0 }} transition={{ duration: 1.2, ease: "easeOut" }}>
-          <svg viewBox="0 0 400 520" className="mx-auto w-full max-w-[340px] drop-shadow-[0_24px_40px_rgba(0,0,0,.6)]" role="img" aria-label="A leather storybook, chained shut with a golden padlock, guarded by a goose in a scarf">
+          <svg viewBox="0 0 400 520" className="mx-auto h-[34dvh] max-h-[420px] w-auto drop-shadow-[0_24px_40px_rgba(0,0,0,.6)]" role="img" aria-label="A leather storybook, chained shut with a golden padlock, guarded by a goose in a scarf">
             <defs>
               <linearGradient id="lk-leather" x1="0" y1="0" x2="1" y2="1">
                 <stop offset="0" stopColor="#7a2c38" />
@@ -172,38 +171,27 @@ function LockedCover({ now, onUnlock }: { now: number; onUnlock: () => void }) {
           </svg>
         </motion.div>
 
-        <h1 className="gilded-text mt-6 font-display text-3xl sm:text-4xl">Sealed until Christmas Eve</h1>
-        <p className="mt-2 font-fell text-lg italic text-cream/90">No peeking, Fleefer.</p>
+        <h1 className="gilded-text mt-3 font-display text-2xl sm:text-4xl">Sealed until Christmas Eve</h1>
+        <p className="mt-1 min-h-[1.75rem] font-fell text-lg italic text-cream/90" aria-live="polite">
+          {honk >= 0 ? HONKS[honk] : "No peeking, Fleefer."}
+        </p>
 
-        <div className="mt-5 grid grid-cols-4 gap-2 sm:gap-3" role="timer" aria-live="off" aria-label={`${parts[0].v} days, ${parts[1].v} hours, ${parts[2].v} minutes until Christmas Eve`}>
+        <div className="mt-3 grid grid-cols-4 gap-2 sm:gap-3" role="timer" aria-live="off" aria-label={`${parts[0].v} days, ${parts[1].v} hours, ${parts[2].v} minutes until Christmas Eve`}>
           {parts.map((p) => (
-            <div key={p.label} className="rounded-md border-2 border-gold-600/80 bg-midnight-900/80 px-1 py-2 shadow-[inset_0_0_14px_rgba(201,162,74,.15)]">
-              <div className="font-display text-2xl tabular-nums text-gold-200 sm:text-3xl">{String(p.v).padStart(2, "0")}</div>
+            <div key={p.label} className="rounded-md border-2 border-gold-600/80 bg-midnight-900/80 px-1 py-1.5 shadow-[inset_0_0_14px_rgba(201,162,74,.15)]">
+              <div className="font-display text-xl tabular-nums text-gold-200 sm:text-3xl">{String(p.v).padStart(2, "0")}</div>
               <div className="font-heading text-[10px] uppercase tracking-widest text-gold-400/90">{p.label}</div>
             </div>
           ))}
         </div>
 
-        <p className="mt-5 font-serif text-base text-cream/75">
-          The clasp opens at midnight on Christmas Eve, wherever you are. Sir Honksworth is on guard until then.
-        </p>
-        <p className="mt-2 min-h-[1.75rem] font-hand text-xl text-gold-300" aria-live="polite">
-          {honk >= 0 ? HONKS[honk] : ""}
-        </p>
+        <p className="mt-2 font-serif text-sm text-cream/75 sm:text-base">Opens at midnight on Christmas Eve, wherever you are.</p>
 
         {/* early unlock, if Arty hands over the password */}
-        <div className="mt-4">
-          {!askPw ? (
-            <button
-              type="button"
-              onClick={() => setAskPw(true)}
-              className="font-heading text-[11px] font-bold uppercase tracking-[0.25em] text-gold-300/80 underline underline-offset-4 hover:text-gold-100"
-            >
-              Have a password?
-            </button>
-          ) : (
+        <div className="mt-3">
+          {(
             <form
-              className="mx-auto max-w-sm rounded-lg border border-gold-500/40 bg-midnight-950/85 p-4 shadow-lg"
+              className="mx-auto max-w-sm rounded-lg border border-gold-500/40 bg-midnight-950/85 px-4 py-3 shadow-lg"
               onSubmit={(e) => {
                 e.preventDefault();
                 if (tryEarlyUnlock(pw)) {
@@ -223,7 +211,6 @@ function LockedCover({ now, onUnlock }: { now: number; onUnlock: () => void }) {
                   id="early-pw"
                   type="password"
                   autoComplete="off"
-                  autoFocus
                   value={pw}
                   onChange={(e) => setPw(e.target.value)}
                   size={1}
@@ -233,8 +220,8 @@ function LockedCover({ now, onUnlock }: { now: number; onUnlock: () => void }) {
                   Unlock
                 </button>
               </motion.div>
-              <p className="mt-2 min-h-[1.5rem] font-serif text-base text-cream/80" aria-live="polite">
-                {wrong ? "HONK. (Wrong word. Ask Arty nicely.)" : "Only if Arty gave it to you."}
+              <p className="mt-1.5 font-serif text-sm text-cream/80" aria-live="polite">
+                {wrong ? "HONK. (Wrong word. Ask Arty nicely.)" : "Got a password from Arty? Enter it to open early."}
               </p>
             </form>
           )}
