@@ -80,8 +80,9 @@ const ch1: Chapter = {
     {
       id: "c1-meet-banter",
       lines: [
+        { speaker: "narrator", text: "Fifteen minutes later, the storm is closing in. Arty is standing right at its edge, calmly looting a chest." },
         { speaker: "arty", text: "I'm not in the storm. I'm *near* the storm. Strategically." },
-        { speaker: "iniquity", text: "You're on fire." },
+        { speaker: "iniquity", text: "Your health is going down." },
         { speaker: "arty", text: "…Strategically." },
         { speaker: "narrator", text: "It was the beginning of a beautiful, deeply argumentative friendship." },
       ],
@@ -805,7 +806,7 @@ const ch3: Chapter = {
       id: "c3-sprites-sincere",
       lines: [
         { speaker: "sprites", text: "…SINCERE. It is SINCERE. We are WEEPING." },
-        { speaker: "arty", text: "…Who are you and what have you done with Ian?" },
+        { speaker: "arty", text: "…Did you just say something nice? On purpose?" },
         { speaker: "iniquity", text: "Don't make it weird, Birdie." },
         { speaker: "arty", text: "You made it weird. In front of the sprites." },
         { speaker: "narrator", text: "Moved, the sprites gift them a lantern full of their own (slightly rude) light." },
@@ -1113,7 +1114,7 @@ const ch4: Chapter = {
     {
       id: "c4-yeti",
       lines: [
-        { speaker: "narrator", text: "Near the summit, behind a desk carved from ice, sits an enormous yeti in reading glasses." },
+        { speaker: "narrator", text: "Near the summit, behind a desk carved from ice, sits an enormous yeti in reading glasses, wrapped in an alarming number of scarves." },
         { speaker: "gary", text: "Name's Gary. Receptionist. You want to see the dragon, you need a Dragon Nap Permission Slip. Form 27B/Snooze." },
         { speaker: "arty", text: "There's… paperwork?" },
         { speaker: "gary", text: "There's always paperwork. But I'll make you a deal. Impress me, and the slip is yours." },
@@ -1437,7 +1438,7 @@ const ch5: Chapter = {
         { speaker: "narrator", text: "Iniquity unwraps the Sacred Snack, still warm somehow, and breaks it into three pieces. One for Crumble. One for Arty. One very small piece for Kevin." },
         { speaker: "crumble", text: "Nobody's ever shared a snack with me before. This is the best snack. This is the best day." },
         { speaker: "arty", text: "Look at you, sharing. Good boy." },
-        { speaker: "iniquity", text: "I contain multitudes, Birdie. I've told you." },
+        { speaker: "iniquity", text: "I have my moments, Birdie." },
         { speaker: "crumble", text: "Take the mistletoe. And… can I come to Christmas?" },
         { speaker: "arty", text: "You were always coming, Crumble." },
       ],
@@ -1526,7 +1527,7 @@ const ch6: Chapter = {
         { speaker: "narrator", text: "Iniquity climbs the tree and sets the Mistletoe at the very top. It flickers. Glows. Then dims again." },
         { speaker: "wizard", text: "Oh dear. It needs one last spark. A moment of genuine festive cheer!" },
         { speaker: "arty", text: "No pressure, then." },
-        { speaker: "iniquity", text: "Why am I always the one climbing the tree? My back, Birdie.", mood: "annoyed" },
+        { speaker: "iniquity", text: "Why am I the one climbing the tree? My back, Birdie.", mood: "annoyed" },
         { speaker: "arty", text: "Because I'm holding the cocoa. And the Green Claws. And your loot.", mood: "smug" },
       ],
       effects: [{ type: "count", key: "complaints" }],
@@ -1576,7 +1577,7 @@ const ch6: Chapter = {
       lines: [
         { speaker: "narrator", text: "Iniquity's voice rings out, and, to everyone's astonishment (especially Arty's), it's actually good. The whole town joins in. Even the wizard. Even the goose." },
         { speaker: "arty", text: "Since when can you SING?" },
-        { speaker: "iniquity", text: "I contain multitudes, Birdie!" },
+        { speaker: "iniquity", text: "Hidden talents, Birdie!" },
       ],
       effects: [{ type: "heart", amount: 1 }],
       next: "c6-spark",
@@ -1641,7 +1642,7 @@ const ch6: Chapter = {
       id: "c6-ending-heartfelt",
       lines: [
         { speaker: "narrator", text: "That night, Jinglevale throws the greatest Christmas feast in its history." },
-        { speaker: "narrator", text: (s) => (s.flags.crumble_invited ? "Crumble sleeps peacefully beneath the Great Tree, wrapped in seven blankets, snoring in perfect harmony with the carols. Kevin the rock has the best seat in the house." : "Far up the mountain, behind a brand-new soundproof door, Crumble sleeps soundly for the first time in three hundred years.") },
+        { speaker: "narrator", text: (s) => (s.flags.crumble_invited ? "Crumble sleeps peacefully beneath the Great Tree, wrapped in seven blankets, snoring in perfect harmony with the carols. Kevin the rock has the best seat in the house." : s.flags.nap_cave ? "Far up the mountain, behind a brand-new soundproof door, Crumble sleeps soundly for the first time in three hundred years." : "Far up the mountain, Crumble sleeps soundly for the first time in three hundred years.") },
         { speaker: "wizard", text: "By royal decree, I name you Heroes of Jinglevale! Probationary. Very probationary. But heroes!" },
         { speaker: "arty", text: "We did it, bro." },
         { speaker: "iniquity", text: "We did it, Birdie." },
@@ -1682,8 +1683,8 @@ const ch6: Chapter = {
         { speaker: "iniquity", text: "To you. Where else?", mood: "soft" },
         { speaker: "arty", text: "Same moon as back home, you know.", mood: "soft" },
         { speaker: "iniquity", text: "Same moon as mine too. That's the whole trick, Birdie.", mood: "soft" },
-        { speaker: "arty", text: "Good boy. You managed not to get us killed." },
-        { speaker: "iniquity", text: "Birdie, I have another plan." },
+        { speaker: "arty", text: "Look at us. We actually did it." },
+        { speaker: "iniquity", text: "Birdie, I have a plan for next year." },
         { speaker: "arty", text: "Absolutely not." },
         { speaker: "iniquity", text: "You haven't even heard it." },
         { speaker: "arty", text: "…Oki doki. Same time tomorrow?", mood: "soft" },
