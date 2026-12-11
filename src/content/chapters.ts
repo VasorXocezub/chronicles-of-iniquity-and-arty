@@ -53,7 +53,7 @@ const ch1: Chapter = {
       choices: [
         {
           id: "banter",
-          label: "“Wherever. Just try not to stand in the storm.”",
+          label: "“Wherever. Just try to keep up.”",
           hint: "+ Chaos",
           next: "c1-meet-banter",
           effects: [{ type: "chaos", amount: 1 }, { type: "flag", key: "c1_banter" }],
