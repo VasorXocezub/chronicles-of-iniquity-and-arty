@@ -8,7 +8,11 @@ export function rememberPreview(): boolean {
   try {
     const p = new URL(window.location.href).searchParams.get(PREVIEW_KEY);
     if (p === PREVIEW_TOKEN) localStorage.setItem(STORE, PREVIEW_TOKEN);
-    if (p === "off") localStorage.removeItem(STORE);
+    if (p === "off") {
+      // relock this browser completely: forget the preview and any early-unlock password
+      localStorage.removeItem(STORE);
+      localStorage.removeItem("chronicles:early");
+    }
     return localStorage.getItem(STORE) === PREVIEW_TOKEN;
   } catch {
     return false;
@@ -24,6 +28,7 @@ export function unlockTime() {
 export function exitPreview() {
   try {
     localStorage.removeItem(STORE);
+    localStorage.removeItem("chronicles:early");
   } catch {}
 }
 

@@ -263,7 +263,15 @@ export function ChapterPlayer({ chapterId }: { chapterId: string }) {
       >
         {/* backgrounds crossfade as the story moves */}
         <AnimatePresence initial={false}>
-          <motion.div key={sceneId} className="absolute inset-0" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 1.3, ease: "easeInOut" }}>
+          <motion.div
+            key={sceneId}
+            className="absolute inset-0"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            // the old scene stays fully visible underneath while the new one fades in on top, so there is no dark dip between them
+            exit={{ opacity: 0, transition: { delay: 1.3, duration: 0.01 } }}
+            transition={{ duration: 1.3, ease: "easeInOut" }}
+          >
             {sceneId === chapter.scene ? <ChapterScene scene={chapter.scene} eggs={eggs} beat={beat} /> : <BeatScene id={sceneId as BeatSceneKey} />}
           </motion.div>
         </AnimatePresence>

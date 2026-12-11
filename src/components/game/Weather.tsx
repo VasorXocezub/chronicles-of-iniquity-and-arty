@@ -57,28 +57,33 @@ export function Weather({ kind }: { kind: WeatherKey }) {
         <motion.div key={kind} className="absolute inset-0" style={{ background: TINTS[kind] }} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 2 }} />
       </AnimatePresence>
 
-      {kind === "mist" && (
-        <>
-          <div className="mist-band absolute inset-x-[-20%] bottom-[32%] h-[26%]" />
-          <div className="mist-band mist-slow absolute inset-x-[-20%] bottom-[52%] h-[20%] opacity-70" />
-        </>
-      )}
-      {kind === "blizzard" && <div className="gust absolute inset-0" />}
-      {kind === "dawn" && <div className="sunrise absolute inset-x-0 bottom-0 h-[70%]" />}
-      {kind === "christmas-morning" && <div className="sunrise sunrise-high absolute inset-x-0 top-0 h-[60%]" />}
+      {/* effects and particles fade between weathers instead of popping in and out */}
+      <AnimatePresence initial={false}>
+        <motion.div key={kind} className="absolute inset-0" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 1.6, ease: "easeInOut" }}>
+        {kind === "mist" && (
+          <>
+            <div className="mist-band absolute inset-x-[-20%] bottom-[32%] h-[26%]" />
+            <div className="mist-band mist-slow absolute inset-x-[-20%] bottom-[52%] h-[20%] opacity-70" />
+          </>
+        )}
+        {kind === "blizzard" && <div className="gust absolute inset-0" />}
+        {kind === "dawn" && <div className="sunrise absolute inset-x-0 bottom-0 h-[70%]" />}
+        {kind === "christmas-morning" && <div className="sunrise sunrise-high absolute inset-x-0 top-0 h-[60%]" />}
 
-      <div className="px-atmos absolute inset-0">
-        {kind === "dusk" && <Atmosphere snow={45} motes={18} warm />}
-        {kind === "night-snow" && <Atmosphere snow={120} motes={10} />}
-        {kind === "indoors" && <Atmosphere snow={0} motes={30} warm />}
-        {kind === "mist" && <Atmosphere snow={0} motes={40} />}
-        {kind === "blizzard" && <Atmosphere snow={320} motes={0} wind={2.4} speed={2.2} />}
-        {kind === "pre-dawn" && <Atmosphere snow={0} motes={26} warm />}
-        {kind === "in-cave" && <Atmosphere snow={0} motes={26} warm />}
-        {kind === "dawn" && <Atmosphere snow={0} motes={34} warm />}
-        {kind === "grey-morning" && <Atmosphere snow={70} motes={6} />}
-        {kind === "christmas-morning" && <Atmosphere snow={60} motes={40} warm />}
-      </div>
+        <div className="px-atmos absolute inset-0">
+          {kind === "dusk" && <Atmosphere snow={45} motes={18} warm />}
+          {kind === "night-snow" && <Atmosphere snow={120} motes={10} />}
+          {kind === "indoors" && <Atmosphere snow={0} motes={30} warm />}
+          {kind === "mist" && <Atmosphere snow={0} motes={40} />}
+          {kind === "blizzard" && <Atmosphere snow={320} motes={0} wind={2.4} speed={2.2} />}
+          {kind === "pre-dawn" && <Atmosphere snow={0} motes={26} warm />}
+          {kind === "in-cave" && <Atmosphere snow={0} motes={26} warm />}
+          {kind === "dawn" && <Atmosphere snow={0} motes={34} warm />}
+          {kind === "grey-morning" && <Atmosphere snow={70} motes={6} />}
+          {kind === "christmas-morning" && <Atmosphere snow={60} motes={40} warm />}
+        </div>
+        </motion.div>
+      </AnimatePresence>
 
       <AnimatePresence mode="wait">
         <motion.div
