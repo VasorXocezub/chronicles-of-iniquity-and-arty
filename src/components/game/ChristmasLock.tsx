@@ -155,10 +155,10 @@ function LockedCover({ now }: { now: number }) {
           </svg>
         </motion.div>
 
-        <h1 className="gilded-text mt-6 font-display text-3xl sm:text-4xl">Sealed until Christmas</h1>
+        <h1 className="gilded-text mt-6 font-display text-3xl sm:text-4xl">Sealed until Christmas Eve</h1>
         <p className="mt-2 font-fell text-lg italic text-cream/90">No peeking, Fleefer.</p>
 
-        <div className="mt-5 grid grid-cols-4 gap-2 sm:gap-3" role="timer" aria-live="off" aria-label={`${parts[0].v} days, ${parts[1].v} hours, ${parts[2].v} minutes until Christmas`}>
+        <div className="mt-5 grid grid-cols-4 gap-2 sm:gap-3" role="timer" aria-live="off" aria-label={`${parts[0].v} days, ${parts[1].v} hours, ${parts[2].v} minutes until Christmas Eve`}>
           {parts.map((p) => (
             <div key={p.label} className="rounded-md border-2 border-gold-600/80 bg-midnight-900/80 px-1 py-2 shadow-[inset_0_0_14px_rgba(201,162,74,.15)]">
               <div className="font-display text-2xl tabular-nums text-gold-200 sm:text-3xl">{String(p.v).padStart(2, "0")}</div>
@@ -168,7 +168,7 @@ function LockedCover({ now }: { now: number }) {
         </div>
 
         <p className="mt-5 font-serif text-base text-cream/75">
-          The clasp opens at midnight on Christmas Day, wherever you are. Sir Honksworth is on guard until then.
+          The clasp opens at midnight on Christmas Eve, wherever you are. Sir Honksworth is on guard until then.
         </p>
         <p className="mt-2 min-h-[1.75rem] font-hand text-xl text-gold-300" aria-live="polite">
           {honk >= 0 ? HONKS[honk] : ""}

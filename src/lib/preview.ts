@@ -14,7 +14,7 @@ export function rememberPreview(): boolean {
   }
 }
 
-/** Christmas Day, midnight, in the visitor's own time zone. */
+/** Christmas Eve (24 Dec), midnight, in the visitor's own time zone. */
 export function unlockTime() {
-  return new Date(2026, 11, 25, 0, 0, 0, 0).getTime();
+  return new Date(2026, 11, 24, 0, 0, 0, 0).getTime();
 }

@@ -80,7 +80,7 @@ Legend: ✅ implemented and tested · 🟡 implemented, needs your live credenti
 - ✅ Weather and time of day: dusk snow (Ch1), night snow outside the tavern (Ch2), forest mist (Ch3), a windy blizzard on the mountain (Ch4), dawn at the cave (Ch5), grey then golden Christmas morning (Ch6)
 - ✅ Fonts: Uncial Antiqua for titles, Alegreya for story text, Alegreya SC for labels (bolder and easier to read on scenes and parchment)
 - ✅ Preview links: `?peek=…` only gets past the Christmas lock (story starts fresh); `?peek=…&unlock=all` also opens the ending. Nothing on the site mentions the letter before the quest is done
-- ✅ Christmas lock: before midnight on 25 December (in the visitor's own time zone) every page shows a chained storybook cover with a live countdown, snow and a goose guard; it opens by itself at midnight. Tested in Toronto time, including the second it ticks over
+- ✅ Christmas lock: before midnight at the start of 24 December (Christmas Eve) (in the visitor's own time zone) every page shows a chained storybook cover with a live countdown, snow and a goose guard; it opens by itself at midnight. Tested in Toronto time, including the second it ticks over
 - ✅ Book of Memories shortcut in the top icon bar: glows until it has been opened once
 - ✅ First-time guidance: How to play (? button), Before-you-begin steps on the Heroes page, hints in Chapter I, above choices and on rolls
 
