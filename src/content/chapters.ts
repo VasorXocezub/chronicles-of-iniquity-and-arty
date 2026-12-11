@@ -242,16 +242,16 @@ const ch1: Chapter = {
     {
       id: "c1-after",
       lines: [
-        { speaker: "narrator", text: "*Day 1.* The game ends. The party chat goes quiet. Two strangers, one ocean apart, both waiting for the other to leave first." },
+        { speaker: "narrator", text: "*Day 1.* The game ends. The party chat goes quiet. Two strangers, one ocean apart." },
         { speaker: "arty", text: "GG. You're alright, I suppose.", mood: "soft" },
-        { speaker: "iniquity", text: "…Same time tomorrow?" },
-        { speaker: "narrator", text: "Neither of them expected to mean it." },
-        { speaker: "narrator", text: "*Day 2.* Same time. *Day 3.* Same time. A different time of day for each of them, and a whole ocean in between. They showed up anyway." },
-        { speaker: "narrator", text: "*Day 12.* The friend who introduced them is busy. They queue up anyway. Just the two of them." },
+        { speaker: "iniquity", text: "GG." },
+        { speaker: "narrator", text: "And as far as either of them knew, that was that." },
+        { speaker: "narrator", text: "*Day 9.* The same friend's party. The same two names in the lobby. Now and then, a few more games. A different time of day for each of them, and a whole ocean in between." },
+        { speaker: "narrator", text: "*Day 30.* The friend who introduced them is busy. For the first time, they queue up anyway. Just the two of them." },
         { speaker: "iniquity", text: "Bro, you can't just take all my loot.", mood: "annoyed" },
         { speaker: "arty", text: "Bro, I literally can.", mood: "smug" },
         { speaker: "narrator", text: "The first ‘bro’. There would be thousands more." },
-        { speaker: "narrator", text: "*Day 47.* Another evening, another lobby. By now neither of them even asks if the other is coming. They just are." },
+        { speaker: "narrator", text: "*Day 47.* The games come more often now. A couple of times a week. Then most evenings." },
       ],
       choices: [
         {
@@ -263,7 +263,7 @@ const ch1: Chapter = {
         },
         {
           id: "fleefer",
-          label: "Complain that she has stolen your loot for forty-seven days straight.",
+          label: "Complain that she has stolen your loot every game for forty-seven days.",
           hint: "+ Chaos",
           next: "c1-fleefer",
           effects: [{ type: "chaos", amount: 1 }, { type: "count", key: "complaints" }],
@@ -282,7 +282,7 @@ const ch1: Chapter = {
     {
       id: "c1-fleefer",
       lines: [
-        { speaker: "iniquity", text: "Forty-seven days. Every chest. Every drop. Every single shield potion. Do you know what that does to a man?", mood: "annoyed" },
+        { speaker: "iniquity", text: "Forty-seven days. Every game. Every chest. Every drop. Every single shield potion. Do you know what that does to a man?", mood: "annoyed" },
         { speaker: "arty", text: "Okay, Fleefer.", mood: "smug" },
         { speaker: "iniquity", text: "Don't.", mood: "annoyed" },
         { speaker: "arty", text: "Fleefer.", mood: "laugh" },
@@ -300,6 +300,7 @@ const ch1: Chapter = {
               ? "*Day 120.* Iniquity complains about one stolen shield potion too many. Arty sighs: ‘Okay, Fleefer.’"
               : "*Day 120.* Somewhere in the middle of a game, Iniquity calls her ‘Birdie’.",
         },
+        { speaker: "narrator", text: "*Day 130.* Most evenings has quietly turned into every day." },
         { speaker: "narrator", text: "*Day 140.* Iniquity is ‘just finishing one episode’. It has been three episodes." },
         { speaker: "arty", text: "HOP ON THE GAAAAME. I'M WAITING.", mood: "annoyed" },
         { speaker: "iniquity", text: "Kk. Give me a lil and I'll get on." },
