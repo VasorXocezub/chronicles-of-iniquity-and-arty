@@ -103,14 +103,14 @@ export const ITEMS: Record<string, Item> = {
     id: "elixir",
     name: "Elixir of the Green Claw",
     description: "A tall, fizzing flask marked with a glowing green claw print. +5 to staying up far too late. +10 to ‘one more game’.",
-    lore: "Brewed in both the north and the south. They always crack one open at the same moment, nine hours apart.",
+    lore: "Brewed in both the north and the south. They always crack one open at the start of a game, one on each side of the ocean.",
     rarity: "uncommon",
   },
   "golden-claw": {
     id: "golden-claw",
     name: "The Golden Claw",
     description: "A solid-gold can of Elixir of the Green Claw, awarded for finding every hidden can in the realm. Arty insists it counts as a glass of water.",
-    lore: "Somewhere, two flasks crack open at the same moment, nine hours apart. This one never runs out.",
+    lore: "Somewhere, two cans crack open at the start of a game. This one never runs out.",
     rarity: "legendary",
   },
   hiccups: {

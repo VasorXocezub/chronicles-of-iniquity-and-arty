@@ -154,7 +154,7 @@ const ch1: Chapter = {
       lines: [
         { speaker: "narrator", text: "Iniquity slides, confidently, in exactly the wrong direction: away from the rock and into the middle of an open field. The Sweaty Trio cannot believe their luck." },
         { speaker: "narrator", text: "Iniquity is knocked down. Crawling. Dramatic. Doomed." },
-        { speaker: "arty", text: "Get up, Ian." },
+        { speaker: "arty", text: "Get up. I've got you." },
         { speaker: "narrator", text: "And she revives him under fire, which, if you think about it, is the whole friendship in one sentence." },
       ],
       effects: [{ type: "heart", amount: 1 }, { type: "flag", key: "c1_revived" }],
@@ -163,9 +163,9 @@ const ch1: Chapter = {
     {
       id: "c1-ambush-nat1",
       lines: [
-        { speaker: "narrator", text: "NATURAL 1. Out of pure panic, Iniquity tries to place a wall. In the Zero Build Lands. Nothing happens. He presses it again. Still nothing." },
-        { speaker: "iniquity", text: "Why isn't it… where are my walls?" },
-        { speaker: "arty", text: "We don't BUILD. Nobody here builds. It's *Zero Build*." },
+        { speaker: "narrator", text: "NATURAL 1. Out of pure panic, Iniquity stops in the middle of the open field. And starts using a bandage. Mid-fight." },
+        { speaker: "iniquity", text: "I just need a second. It's fine. It's fine." },
+        { speaker: "arty", text: "A BANDAGE? NOW? There are THREE of them!" },
         { speaker: "narrator", text: "Arty wins the fight alone, then stands over him in silence for a very long time." },
       ],
       effects: [{ type: "chaos", amount: 1 }],
@@ -220,10 +220,10 @@ const ch1: Chapter = {
     {
       id: "c1-loot-complain",
       lines: [
-        { speaker: "iniquity", text: "Every time. EVERY time. I do the fighting, you do the shopping. Out of MY inventory.", mood: "annoyed" },
+        { speaker: "iniquity", text: "Seriously? I do the fighting, and you do the shopping. Out of MY inventory.", mood: "annoyed" },
         { speaker: "iniquity", text: "And now you're dancing. On my loot. Do you know how disrespectful the dancing is?", mood: "annoyed" },
         { speaker: "arty", text: "Mm-hm. Keep going, I'm emoting to the rhythm of your complaining.", mood: "emote" },
-        { speaker: "narrator", text: "He kept going. He has, technically, never stopped." },
+        { speaker: "narrator", text: "He kept going. Over the next three hundred days, he would never really stop." },
       ],
       next: "c1-after",
     },
@@ -293,7 +293,7 @@ const ch1: Chapter = {
     {
       id: "c1-montage",
       lines: [
-        { speaker: "narrator", text: "*Day 90.* They discover they both drink the same fizzing Elixir of the Green Claw. From then on, two flasks crack open at the same moment every evening, nine hours apart. A sacred ritual is born." },
+        { speaker: "narrator", text: "*Day 90.* They discover they both drink the same fizzing Elixir of the Green Claw. From then on, two cans crack open at the start of every game, one on each side of the ocean. A sacred ritual is born." },
         {
           speaker: "narrator",
           text: (s) =>
@@ -315,7 +315,7 @@ const ch1: Chapter = {
         { speaker: "iniquity", text: "My back is still sore. All that carrying this weekend.", mood: "annoyed" },
         { speaker: "arty", text: "Probably want a duo you don't have to carry, after all that complaining about your back.", mood: "smug" },
         { speaker: "iniquity", text: "Wow.", mood: "annoyed", react: { arty: "laugh" } },
-        { speaker: "narrator", text: "*Day 250.* A message arrives in the middle of the afternoon, which is the middle of the night for one of them." },
+        { speaker: "narrator", text: "*Day 250.* A message arrives out of nowhere, in the middle of the day." },
         { speaker: "iniquity", text: "Saw a butterfly today and thought of you.", mood: "soft" },
         { speaker: "arty", text: "…That's actually really sweet, bro.", mood: "soft" },
         { speaker: "iniquity", text: "Don't make it weird.", mood: "annoyed" },
@@ -332,7 +332,7 @@ const ch1: Chapter = {
       id: "c1-end",
       lines: [
         { speaker: "narrator", text: "Somewhere between all those games, the two of them each picked up a strange bracelet. Nobody remembers where it came from. It only works across very long distances." },
-        { speaker: "narrator", text: "And then, hundreds of games later, on one perfectly ordinary December evening (morning, for some), a royal summons arrived. Sealed with wax. Smelling faintly of gingerbread and panic." },
+        { speaker: "narrator", text: "And then, hundreds of games later, on one perfectly ordinary December evening, a royal summons arrived. Sealed with wax. Smelling faintly of gingerbread and panic." },
       ],
       effects: [
         { type: "item", id: "bracelet" },
@@ -914,7 +914,7 @@ const ch3: Chapter = {
       id: "c3-chase-fail",
       lines: [
         { speaker: "narrator", text: "The chase reverses. The goose is now chasing Iniquity. Iniquity is screaming. The goose is honking. The sprites are taking bets." },
-        { speaker: "arty", text: "Birdie's patience has limits, bro, and you are FINDING them." },
+        { speaker: "arty", text: "My patience has limits, bro, and you are FINDING them." },
         { speaker: "narrator", text: "Eventually the goose, satisfied that it has won, simply follows them. Smugly." },
       ],
       effects: [
@@ -1529,7 +1529,7 @@ const ch6: Chapter = {
         { speaker: "wizard", text: "Oh dear. It needs one last spark. A moment of genuine festive cheer!" },
         { speaker: "arty", text: "No pressure, then." },
         { speaker: "iniquity", text: "Why am I always the one climbing the tree? My back, Birdie.", mood: "annoyed" },
-        { speaker: "arty", text: "Because I'm holding the cocoa. And the Monsters. And your loot.", mood: "smug" },
+        { speaker: "arty", text: "Because I'm holding the cocoa. And the Green Claws. And your loot.", mood: "smug" },
       ],
       effects: [{ type: "count", key: "complaints" }],
       choices: [
